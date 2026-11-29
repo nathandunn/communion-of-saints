@@ -3212,7 +3212,7 @@ At the beginning of the upkeep of enchanted creature's controller, that player l
     <coloridentity>G</coloridentity>
     <pt>2/3</pt>
    </prop>
-   <set rarity="uncommon" num="189" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/St-Cuthbert-Incorrupt.png?width=600">COS</set>
+   <set rarity="uncommon" num="189">COS</set>
    <tablerow>2</tablerow>
   </card>
   <card>
