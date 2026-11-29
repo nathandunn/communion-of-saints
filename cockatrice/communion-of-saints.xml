@@ -1,0 +1,3436 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cockatrice_carddatabase version="4">
+ <sets>
+  <set>
+   <name>COS</name>
+   <longname>Communion of Saints</longname>
+   <settype>Custom</settype>
+   <releasedate>2026-11-28</releasedate>
+  </set>
+ </sets>
+ <cards>
+  <card>
+   <name>St. Peter, Keeper of the Keys</name>
+   <text>Vigilance
+Other Clerics you control get +1/+1.
+Binding and Loosing — {1}{W}, {T}: Tap or untap target creature.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Apostle Cleric</type>
+    <maintype>Creature</maintype>
+    <manacost>2WW</manacost>
+    <cmc>4</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>3/4</pt>
+   </prop>
+   <set rarity="mythic" num="1" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Pope-peter_pprubens.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Michael the Archangel</name>
+   <text>Flying, first strike, vigilance
+When St. Michael the Archangel enters the battlefield, destroy target Demon or target black creature.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Angel</type>
+    <maintype>Creature</maintype>
+    <manacost>3WW</manacost>
+    <cmc>5</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>5/5</pt>
+   </prop>
+   <set rarity="mythic" num="2" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Raffaello_e_Giulio_Romano_San_Michele_sconfigge_Satana.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Stephen, Protomartyr</name>
+   <text>When St. Stephen, Protomartyr dies, create a 4/4 white Angel creature token with flying named Angel of the Host.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>W</manacost>
+    <cmc>1</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>1/1</pt>
+   </prop>
+   <set rarity="rare" num="3" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Giorgio_Vasari_-_Martyrdom_of_St_Stephen_-_WGA24291.jpg?width=600">COS</set>
+   <related>Angel of the Host</related>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Lawrence, Deacon of Rome</name>
+   <text>Protection from red
+When St. Lawrence, Deacon of Rome dies, you gain 3 life and draw a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1W</manacost>
+    <cmc>2</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="rare" num="4" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Titian_-_Martyrdom_of_St_Lawrence_-_WGA22837.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Sebastian, Twice Martyred</name>
+   <text>First strike
+When St. Sebastian, Twice Martyred dies, if he had no martyr counters on him, return him to the battlefield with a martyr counter on him.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Soldier Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>2W</manacost>
+    <cmc>3</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="rare" num="5" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/St_Sebastian_3_Mantegna.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. George, Dragonslayer</name>
+   <text>First strike
+Whenever St. George, Dragonslayer blocks or becomes blocked by a creature with power 4 or greater, he gets +3/+3 until end of turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Knight Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>2WW</manacost>
+    <cmc>4</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>3/3</pt>
+   </prop>
+   <set rarity="rare" num="6" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Raphael_-_Saint_George_and_the_Dragon_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Benedict of Nursia</name>
+   <text>Ora et Labora — At the beginning of your upkeep, choose one —
+• You gain 2 life.
+• Target creature you control gets +1/+1 and gains vigilance until end of turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Monk</type>
+    <maintype>Creature</maintype>
+    <manacost>2W</manacost>
+    <cmc>3</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>2/4</pt>
+   </prop>
+   <set rarity="rare" num="7" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Pietro_Perugino_-_Saint_Benedict_-_WGA17310.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Nicholas of Myra</name>
+   <text>Secret Alms — {2}, {T}: Create an Alms token. (It's an artifact with "{T}, Sacrifice this artifact: Add one mana of any color.")</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric</type>
+    <maintype>Creature</maintype>
+    <manacost>2W</manacost>
+    <cmc>3</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>2/3</pt>
+   </prop>
+   <set rarity="rare" num="8" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Saint_Nicholas_%28Yaroslavl%2C_14th_c.%2C_GTG%29.jpg?width=600">COS</set>
+   <related>Alms</related>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Maximilian Kolbe</name>
+   <text>Sacrifice St. Maximilian Kolbe: Another target creature you control gains indestructible until end of turn. You gain 2 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Monk Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1W</manacost>
+    <cmc>2</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>1/2</pt>
+   </prop>
+   <set rarity="rare" num="9">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Agnes of Rome</name>
+   <text>Lifelink
+When St. Agnes of Rome dies, create a 1/1 white Sheep creature token named Lamb.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1W</manacost>
+    <cmc>2</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>1/3</pt>
+   </prop>
+   <set rarity="uncommon" num="10" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Bergognone%2C_sant%27agnese_da_san_satiro.jpg?width=600">COS</set>
+   <related>Lamb</related>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Cecilia, Patroness of Music</name>
+   <text>Whenever you cast an instant or enchantment spell, you gain 1 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1W</manacost>
+    <cmc>2</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>1/2</pt>
+   </prop>
+   <set rarity="uncommon" num="11" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Carlo_Dolci_-_St_Cecilia_at_the_Organ_-_WGA06373.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Martin of Tours</name>
+   <text>Split the Cloak — {T}: Prevent the next 2 damage that would be dealt to target creature this turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Soldier Cleric</type>
+    <maintype>Creature</maintype>
+    <manacost>1W</manacost>
+    <cmc>2</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>2/1</pt>
+   </prop>
+   <set rarity="uncommon" num="12" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Anthony_van_Dyck_-_Saint_Martin_sharing_his_cloak_with_a_beggar.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Swiss Guard</name>
+   <text>Vigilance</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Human Soldier</type>
+    <maintype>Creature</maintype>
+    <manacost>1W</manacost>
+    <cmc>2</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="common" num="13">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Parish Priest</name>
+   <text>When Parish Priest enters the battlefield, you gain 2 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Human Cleric</type>
+    <maintype>Creature</maintype>
+    <manacost>1W</manacost>
+    <cmc>2</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>1/2</pt>
+   </prop>
+   <set rarity="common" num="14">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Altar Server</name>
+   <text>{T}: Target Cleric you control gets +1/+1 until end of turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Human</type>
+    <maintype>Creature</maintype>
+    <manacost>W</manacost>
+    <cmc>1</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>1/1</pt>
+   </prop>
+   <set rarity="common" num="15">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Custodian Angel</name>
+   <text>Flash
+Flying
+When Custodian Angel enters the battlefield, prevent all damage that would be dealt to target creature this turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Angel</type>
+    <maintype>Creature</maintype>
+    <manacost>2W</manacost>
+    <cmc>3</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="common" num="16" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Cortona_Guardian_Angel_01.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Choir of Seraphim</name>
+   <text>Flying, vigilance
+Other Angels you control get +1/+1.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Angel</type>
+    <maintype>Creature</maintype>
+    <manacost>4WW</manacost>
+    <cmc>6</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>4/6</pt>
+   </prop>
+   <set rarity="uncommon" num="17" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Seraphim_-_Petites_Heures_de_Jean_de_Berry.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Canonization</name>
+   <text>Return target creature card from your graveyard to the battlefield with a halo counter on it. It has lifelink for as long as it has a halo counter on it.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Sorcery</type>
+    <maintype>Sorcery</maintype>
+    <manacost>3WW</manacost>
+    <cmc>5</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+   </prop>
+   <set rarity="rare" num="18" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Pintoricchio_018.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Seed of the Church</name>
+   <text>As an additional cost to cast this spell, sacrifice a creature.
+Create X 1/1 white Human Pilgrim creature tokens, where X is the sacrificed creature's toughness.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Instant</type>
+    <maintype>Instant</maintype>
+    <manacost>1W</manacost>
+    <cmc>2</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+   </prop>
+   <set rarity="rare" num="19" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Konstantin_Flavitsky_-_Christian_Martyrs_in_Colosseum.jpg?width=600">COS</set>
+   <related>Pilgrim</related>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Sacrament of the Eucharist</name>
+   <text>At the beginning of your upkeep, you gain 1 life for each creature you control.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Enchantment — Sacrament</type>
+    <maintype>Enchantment</maintype>
+    <manacost>3W</manacost>
+    <cmc>4</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+   </prop>
+   <set rarity="rare" num="20" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Giovanni_Battista_Tiepolo_-_The_Last_Supper_-_WGA22295.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Sacrament of Baptism</name>
+   <text>Enchant creature
+Enchanted creature gets +1/+1, is white, and has protection from Demons.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Enchantment — Aura Sacrament</type>
+    <maintype>Enchantment</maintype>
+    <manacost>W</manacost>
+    <cmc>1</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+   </prop>
+   <set rarity="common" num="21" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Verrocchio%2C_Leonardo_da_Vinci_-_Battesimo_di_Cristo_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Anointing of the Sick</name>
+   <text>Prevent all damage that would be dealt to target creature this turn. You gain 2 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Instant — Sacrament</type>
+    <maintype>Instant</maintype>
+    <manacost>W</manacost>
+    <cmc>1</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+   </prop>
+   <set rarity="common" num="22" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Nicolas_Poussin_-_Les_Sept_Sacrements_II-_L%27Extr%C3%AAme-Onction.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Excommunication</name>
+   <text>Enchant creature
+Enchanted creature can't attack or block, and its activated abilities can't be activated.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Enchantment — Aura</type>
+    <maintype>Enchantment</maintype>
+    <manacost>1W</manacost>
+    <cmc>2</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+   </prop>
+   <set rarity="common" num="23" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Laurens_excomunication_1875_orsay.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>St. Augustine of Hippo</name>
+   <text>Confessions — At the beginning of your upkeep, scry 2.
+{2}{U}, {T}: Draw a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>2UU</manacost>
+    <cmc>4</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>2/4</pt>
+   </prop>
+   <set rarity="mythic" num="24" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Sandro_Botticelli_050.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Thomas Aquinas, Angelic Doctor</name>
+   <text>Summa — Whenever you cast your first spell each turn, draw a card.
+Objection and Reply — {2}{U}, {T}: Counter target spell unless its controller pays {2}.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Monk Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>3UU</manacost>
+    <cmc>5</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>3/5</pt>
+   </prop>
+   <set rarity="mythic" num="25" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Polittico_del_1476%2C_s._tommaso_d%27aquino.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Jerome, Translator</name>
+   <text>Vulgate — {T}: Draw a card, then discard a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Hermit Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>1U</manacost>
+    <cmc>2</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>1/3</pt>
+   </prop>
+   <set rarity="rare" num="26" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Caravaggio_-_San_Gerolamo.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Ambrose of Milan</name>
+   <text>Honey-Tongued — Spells your opponents cast that target creatures you control cost {1} more to cast.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>2U</manacost>
+    <cmc>3</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>2/3</pt>
+   </prop>
+   <set rarity="rare" num="27" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Francisco_de_Zurbar%C3%A1n_032.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Teresa of Ávila</name>
+   <text>Interior Castle — {1}{U}, {T}: Put a mansion counter on St. Teresa of Ávila. Then if she has seven or more mansion counters on her, remove them all and draw seven cards.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Nun Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>2U</manacost>
+    <cmc>3</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>1/4</pt>
+   </prop>
+   <set rarity="rare" num="28" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Peter_Paul_Rubens_138.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Anthony of Padua</name>
+   <text>Finder of Lost Things — When St. Anthony of Padua enters the battlefield, return target artifact or enchantment card from your graveyard to your hand.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Monk Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>1U</manacost>
+    <cmc>2</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>1/2</pt>
+   </prop>
+   <set rarity="rare" num="29" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/San_Antonio_de_Padua_con_Ni%C3%B1o_%28Murillo%29.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Thérèse of Lisieux</name>
+   <text>The Little Way — Whenever you cast a spell with mana value 1, put a +1/+1 counter on St. Thérèse of Lisieux.
+Shower of Roses — When she dies, draw two cards.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Nun Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>U</manacost>
+    <cmc>1</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>0/1</pt>
+   </prop>
+   <set rarity="rare" num="30">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Catherine of Siena</name>
+   <text>When St. Catherine of Siena enters the battlefield, return target creature to its owner's hand.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Nun Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>1U</manacost>
+    <cmc>2</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>2/1</pt>
+   </prop>
+   <set rarity="uncommon" num="31" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Giovanni_Battista_Tiepolo_096FXD.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Albert the Great</name>
+   <text>Artifact spells you cast cost {1} less to cast.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>2U</manacost>
+    <cmc>3</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="uncommon" num="32" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Alberto_Magn_%28Alberto_Magno%29_-_Studiolo_di_Federico_da_Montefeltro.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Anselm of Canterbury</name>
+   <text>When St. Anselm of Canterbury enters the battlefield, scry 2.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>1U</manacost>
+    <cmc>2</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>1/2</pt>
+   </prop>
+   <set rarity="uncommon" num="33" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Anselm_%C3%BCbergibt_Mathilde_sein_Werk.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Bonaventure, Seraphic Doctor</name>
+   <text>Flying
+Whenever St. Bonaventure, Seraphic Doctor deals combat damage to a player, draw a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Monk Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>2U</manacost>
+    <cmc>3</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="uncommon" num="34" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Fran%C3%A7ois%2C_Claude_%28dit_Fr%C3%A8re_Luc%29_-_Saint_Bonaventure.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Francis de Sales</name>
+   <text>Gentle Persuasion — {U}, {T}: Target creature gets -2/-0 until end of turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>2U</manacost>
+    <cmc>3</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="uncommon" num="35" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Franz_von_Sales_Heimsuchung.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Bede the Venerable</name>
+   <text>When St. Bede the Venerable enters the battlefield, look at the top three cards of your library. Put one back and the rest on the bottom in any order.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Monk Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>2U</manacost>
+    <cmc>3</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="common" num="36" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Bede_dictating_to_a_scribe.JPG?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Scriptorium Monk</name>
+   <text>{1}{U}, {T}: Draw a card, then discard a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Human Monk</type>
+    <maintype>Creature</maintype>
+    <manacost>1U</manacost>
+    <cmc>2</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>1/1</pt>
+   </prop>
+   <set rarity="common" num="37">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Seminarian</name>
+   <text>When Seminarian enters the battlefield, scry 1.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Human</type>
+    <maintype>Creature</maintype>
+    <manacost>U</manacost>
+    <cmc>1</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>1/1</pt>
+   </prop>
+   <set rarity="common" num="38">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Ecumenical Council</name>
+   <text>Draw two cards, then draw a card for each legendary creature you control.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Sorcery</type>
+    <maintype>Sorcery</maintype>
+    <manacost>3UU</manacost>
+    <cmc>5</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+   </prop>
+   <set rarity="rare" num="39">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Nicene Creed</name>
+   <text>As Nicene Creed enters the battlefield, choose a card name.
+Spells with the chosen name can't be cast.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Enchantment</type>
+    <maintype>Enchantment</maintype>
+    <manacost>1U</manacost>
+    <cmc>2</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+   </prop>
+   <set rarity="rare" num="40">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Anathema Sit</name>
+   <text>Counter target spell.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Instant</type>
+    <maintype>Instant</maintype>
+    <manacost>UU</manacost>
+    <cmc>2</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+   </prop>
+   <set rarity="common" num="41" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Anthonis_van_Dyck_005.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Dogmatic Definition</name>
+   <text>Counter target noncreature spell. Draw a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Instant</type>
+    <maintype>Instant</maintype>
+    <manacost>2U</manacost>
+    <cmc>3</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="42" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Andrea_di_bonaiuto%2C_cappellone_degli_spagnoli_08.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Lectio Divina</name>
+   <text>Scry 2, then draw a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Sorcery</type>
+    <maintype>Sorcery</maintype>
+    <manacost>U</manacost>
+    <cmc>1</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+   </prop>
+   <set rarity="common" num="43" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Ognissanti%2C_ghirlandaio%2C_san_girolamo.JPG?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Exile to Patmos</name>
+   <text>Return target nonland permanent to its owner's hand.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Instant</type>
+    <maintype>Instant</maintype>
+    <manacost>1U</manacost>
+    <cmc>2</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+   </prop>
+   <set rarity="common" num="44" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Master_of_the_Rotterdam_Saint_John_on_Patmos_001.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Transubstantiation</name>
+   <text>Until end of turn, target creature has base power and toughness 5/5. (The substance changes; the appearances remain.)</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Instant</type>
+    <maintype>Instant</maintype>
+    <manacost>1U</manacost>
+    <cmc>2</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="45" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Jacopo_Tintoretto_-_The_Last_Supper_-_WGA22649.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>St. Dismas, the Good Thief</name>
+   <text>This Day in Paradise — When St. Dismas, the Good Thief dies, exile him. You gain 3 life and draw a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Rogue</type>
+    <maintype>Creature</maintype>
+    <manacost>B</manacost>
+    <cmc>1</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+    <pt>1/1</pt>
+   </prop>
+   <set rarity="rare" num="46">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Longinus, Centurion of the Lance</name>
+   <text>Deathtouch
+Whenever St. Longinus, Centurion of the Lance deals combat damage to a player, you gain 2 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Soldier</type>
+    <maintype>Creature</maintype>
+    <manacost>2B</manacost>
+    <cmc>3</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+    <pt>3/2</pt>
+   </prop>
+   <set rarity="rare" num="47">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Matthew, the Tax Collector</name>
+   <text>When St. Matthew, the Tax Collector enters the battlefield, each opponent loses 1 life and you create an Alms token.
+Leave the Counting Table — {T}, Sacrifice an Alms: Draw a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Apostle</type>
+    <maintype>Creature</maintype>
+    <manacost>1B</manacost>
+    <cmc>2</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+    <pt>2/1</pt>
+   </prop>
+   <set rarity="rare" num="48">COS</set>
+   <related>Alms</related>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Mary of Egypt</name>
+   <text>Penance — At the beginning of your upkeep, you may pay 1 life. If you do, put a +1/+1 counter on St. Mary of Egypt.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Hermit</type>
+    <maintype>Creature</maintype>
+    <manacost>1B</manacost>
+    <cmc>2</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+    <pt>1/3</pt>
+   </prop>
+   <set rarity="uncommon" num="49">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Camillus de Lellis</name>
+   <text>Lifelink
+Whenever another creature you control dies, you gain 1 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric</type>
+    <maintype>Creature</maintype>
+    <manacost>2B</manacost>
+    <cmc>3</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+    <pt>2/3</pt>
+   </prop>
+   <set rarity="uncommon" num="50" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Saint_Camille_de_Lellis_se_livre_aux_soins_des_infirmes.gif?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Margaret of Cortona</name>
+   <text>When St. Margaret of Cortona enters the battlefield, return target creature card with mana value 2 or less from your graveyard to your hand.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human</type>
+    <maintype>Creature</maintype>
+    <manacost>2B</manacost>
+    <cmc>3</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="common" num="51">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Angel of the Passover</name>
+   <text>Flying, deathtouch
+When Angel of the Passover enters the battlefield, destroy target creature that isn't enchanted.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Angel</type>
+    <maintype>Creature</maintype>
+    <manacost>3BB</manacost>
+    <cmc>5</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+    <pt>4/4</pt>
+   </prop>
+   <set rarity="rare" num="52" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Foster_Bible_Pictures_0062-1_The_Angel_of_Death_and_the_First_Passover.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Catacomb Fossor</name>
+   <text>When Catacomb Fossor enters the battlefield, return target creature card from your graveyard to your hand.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Human</type>
+    <maintype>Creature</maintype>
+    <manacost>3B</manacost>
+    <cmc>4</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="common" num="53">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Poor Soul</name>
+   <text>Flying
+Poor Soul can't block.
+{3}{W}, Exile Poor Soul: You gain 4 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Spirit</type>
+    <maintype>Creature</maintype>
+    <manacost>1B</manacost>
+    <cmc>2</cmc>
+    <colors>B</colors>
+    <coloridentity>WB</coloridentity>
+    <pt>2/1</pt>
+   </prop>
+   <set rarity="common" num="54" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Las_%C3%81nimas_del_Purgatorio%2C_Alonso_Cano.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Penitent Pilgrim</name>
+   <text>When Penitent Pilgrim dies, you gain 2 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Human Pilgrim</type>
+    <maintype>Creature</maintype>
+    <manacost>B</manacost>
+    <cmc>1</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+    <pt>1/1</pt>
+   </prop>
+   <set rarity="common" num="55" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Pietro_Bellotti_-_Old_Pilgrim.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Flagellant</name>
+   <text>At the beginning of your upkeep, you lose 1 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Human</type>
+    <maintype>Creature</maintype>
+    <manacost>1B</manacost>
+    <cmc>2</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+    <pt>3/1</pt>
+   </prop>
+   <set rarity="common" num="56" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Francisco_de_Goya_y_Lucientes_025.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>The Tempter</name>
+   <text>Whenever The Tempter deals combat damage to a player, that player discards a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Demon</type>
+    <maintype>Creature</maintype>
+    <manacost>2B</manacost>
+    <cmc>3</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+    <pt>3/3</pt>
+   </prop>
+   <set rarity="uncommon" num="57" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Duccio_-_The_Temptation_on_the_Mount.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Legion</name>
+   <text>Flying, trample
+At the beginning of your upkeep, sacrifice another creature. If you can't, Legion deals 6 damage to you.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Demon</type>
+    <maintype>Creature</maintype>
+    <manacost>4BB</manacost>
+    <cmc>6</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+    <pt>6/6</pt>
+   </prop>
+   <set rarity="rare" num="58" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/The_Miracle_of_the_Gadarene_Swine_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Memento Mori</name>
+   <text>Target creature gets -2/-2 until end of turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Instant</type>
+    <maintype>Instant</maintype>
+    <manacost>B</manacost>
+    <cmc>1</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+   </prop>
+   <set rarity="common" num="59" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Philippe_de_Champaigne_Still-Life_with_a_Skull.JPG?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Hour of Death</name>
+   <text>Destroy target creature.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Instant — Last Thing</type>
+    <maintype>Instant</maintype>
+    <manacost>1BB</manacost>
+    <cmc>3</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="60" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Hieronymus_Bosch_-_Death_and_the_Miser_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Particular Judgment</name>
+   <text>Target opponent sacrifices a creature. You gain life equal to that creature's toughness.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Sorcery — Last Thing</type>
+    <maintype>Sorcery</maintype>
+    <manacost>2B</manacost>
+    <cmc>3</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="61" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Das_J%C3%BCngste_Gericht_%28Memling%29.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Gehenna</name>
+   <text>Creature cards in graveyards can't leave the graveyard.
+Whenever a creature dies, its controller loses 1 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Enchantment — Last Thing</type>
+    <maintype>Enchantment</maintype>
+    <manacost>3BB</manacost>
+    <cmc>5</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+   </prop>
+   <set rarity="rare" num="62" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Jheronimus_Bosch_Fall_of_the_Damned.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Fires of Purgatory</name>
+   <text>If a nontoken creature you control would die, exile it instead.
+{3}, Pay 2 life: Return a creature card exiled with Fires of Purgatory to the battlefield. Activate only as a sorcery.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Enchantment</type>
+    <maintype>Enchantment</maintype>
+    <manacost>1B</manacost>
+    <cmc>2</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+   </prop>
+   <set rarity="rare" num="63" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Carracci-Purgatory.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Sacrament of Reconciliation</name>
+   <text>Discard any number of cards, then draw that many cards. You gain 1 life for each card discarded this way.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Instant — Sacrament</type>
+    <maintype>Instant</maintype>
+    <manacost>B</manacost>
+    <cmc>1</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="64" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Artgate_Fondazione_Cariplo_-_Molteni_Giuseppe%2C_La_confessione.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Ash Wednesday</name>
+   <text>Each player sacrifices a creature. (Remember that you are dust.)</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Sorcery</type>
+    <maintype>Sorcery</maintype>
+    <manacost>2B</manacost>
+    <cmc>3</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="65" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Fa%C5%82at_Julian%2C_Popielec.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Dies Irae</name>
+   <text>Destroy all creatures.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Sorcery</type>
+    <maintype>Sorcery</maintype>
+    <manacost>3BB</manacost>
+    <cmc>5</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+   </prop>
+   <set rarity="rare" num="66" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Stefan_Lochner_-_Last_Judgement_-_circa_1435.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Requiem Mass</name>
+   <text>Return up to two target creature cards from your graveyard to your hand.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Sorcery</type>
+    <maintype>Sorcery</maintype>
+    <manacost>2B</manacost>
+    <cmc>3</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+   </prop>
+   <set rarity="common" num="67" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Les_fun%C3%A9railles_d_%C3%89tienne_Chevalier_%28cropped%29_%28cropped%29.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Elijah, Prophet of Fire</name>
+   <text>Fire from Heaven — {R}{R}, {T}: Elijah, Prophet of Fire deals 3 damage to target creature.
+Chariot of Fire — If Elijah would die, return him to his owner's hand instead.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Prophet</type>
+    <maintype>Creature</maintype>
+    <manacost>2RR</manacost>
+    <cmc>4</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>3/3</pt>
+   </prop>
+   <set rarity="mythic" num="68" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Iliya_prorok_ikona_Pskov.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. John the Baptist</name>
+   <text>Haste
+Prepare the Way — Legendary creature spells you cast cost {1} less to cast.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Prophet Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1R</manacost>
+    <cmc>2</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>2/1</pt>
+   </prop>
+   <set rarity="rare" num="69" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_Saint_John_the_Baptist_C2RMF_retouched.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Francis Xavier</name>
+   <text>Haste
+Whenever St. Francis Xavier attacks, create a 1/1 white Human Pilgrim creature token.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric</type>
+    <maintype>Creature</maintype>
+    <manacost>2R</manacost>
+    <cmc>3</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="rare" num="70" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Andrea_Pozzo_-_Saint_Francis_Xavier_-_WGA18362.jpg?width=600">COS</set>
+   <related>Pilgrim</related>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Patrick, Apostle of Ireland</name>
+   <text>When St. Patrick, Apostle of Ireland enters the battlefield, destroy all Snakes. Then he deals 1 damage to each creature your opponents control.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric</type>
+    <maintype>Creature</maintype>
+    <manacost>2R</manacost>
+    <cmc>3</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>2/3</pt>
+   </prop>
+   <set rarity="rare" num="71">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. James the Greater</name>
+   <text>First strike
+Son of Thunder — Pilgrims you control get +1/+0 and have haste.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Apostle Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>2R</manacost>
+    <cmc>3</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>3/2</pt>
+   </prop>
+   <set rarity="rare" num="72" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_-_Sankt_Jakobus_der_%C3%84ltere.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Judas Maccabeus, the Hammer</name>
+   <text>Haste
+Whenever Judas Maccabeus, the Hammer attacks, other attacking creatures get +1/+0 until end of turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Warrior</type>
+    <maintype>Creature</maintype>
+    <manacost>2RR</manacost>
+    <cmc>4</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>4/3</pt>
+   </prop>
+   <set rarity="rare" num="73" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/145.Judas_Maccabeus_before_the_Army_of_Nicanor.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Seraph of the Burning Coal</name>
+   <text>Flying
+When Seraph of the Burning Coal enters the battlefield, it deals 3 damage to any target.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Angel</type>
+    <maintype>Creature</maintype>
+    <manacost>3RR</manacost>
+    <cmc>5</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>4/4</pt>
+   </prop>
+   <set rarity="rare" num="74" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Seraphim_-_Petites_Heures_de_Jean_de_Berry.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Boniface, Apostle of the Germans</name>
+   <text>Fell the Oak — When St. Boniface, Apostle of the Germans enters the battlefield, destroy target artifact.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>2R</manacost>
+    <cmc>3</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>3/2</pt>
+   </prop>
+   <set rarity="uncommon" num="75" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/St_Boniface_-_Baptising-Martyrdom_-_Sacramentary_of_Fulda_-_11Century.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Catherine of Alexandria</name>
+   <text>Breaking Wheel — Whenever St. Catherine of Alexandria becomes the target of a spell or ability an opponent controls, she deals 2 damage to that player.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1R</manacost>
+    <cmc>2</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="uncommon" num="76" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Caravaggio_-_Saint_Catherine_of_Alexandria_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Barbara, Patroness of Artillery</name>
+   <text>{2}{R}, {T}: St. Barbara, Patroness of Artillery deals 2 damage to any target.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>2R</manacost>
+    <cmc>3</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="uncommon" num="77" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Lucas_Cranach_d.%C3%84._-_Die_heilige_Barbara_in_einer_bewaldeten_Landschaft.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Philip Neri</name>
+   <text>Holy Mirth — Whenever St. Philip Neri attacks, target creature can't block this turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric</type>
+    <maintype>Creature</maintype>
+    <manacost>1R</manacost>
+    <cmc>2</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>2/1</pt>
+   </prop>
+   <set rarity="common" num="78" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Guido_Reni_-_St_Filippo_Neri_in_Ecstasy_-_WGA19295.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Jesuit Missionary</name>
+   <text>Haste</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Human Cleric</type>
+    <maintype>Creature</maintype>
+    <manacost>1R</manacost>
+    <cmc>2</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>2/1</pt>
+   </prop>
+   <set rarity="common" num="79" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Jos%C3%A9_de_Ribera_-_Portrait_of_a_Jesuit_Missionary_-_WGA19384.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Zealous Preacher</name>
+   <text>{R}: Zealous Preacher gets +1/+0 until end of turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Human Cleric</type>
+    <maintype>Creature</maintype>
+    <manacost>R</manacost>
+    <cmc>1</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>1/1</pt>
+   </prop>
+   <set rarity="common" num="80" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/St_Bernardino_preaching_in_the_Campo.Sano_di_Pietro.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Knight of Malta</name>
+   <text>Menace</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Human Knight</type>
+    <maintype>Creature</maintype>
+    <manacost>2R</manacost>
+    <cmc>3</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>3/2</pt>
+   </prop>
+   <set rarity="common" num="81" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Antonio_Martelli%2C_Cavaliere_di_Malta_-_Caravaggio.JPG?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Pentecost</name>
+   <text>Until end of turn, creatures you control get +2/+1 and gain haste. Draw a card for each Apostle you control.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Sorcery</type>
+    <maintype>Sorcery</maintype>
+    <manacost>2RR</manacost>
+    <cmc>4</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+   </prop>
+   <set rarity="rare" num="82" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/El_Greco_-_The_Pentecost_-_WGA10533.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Tongues of Fire</name>
+   <text>Tongues of Fire deals 2 damage to any target.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Instant</type>
+    <maintype>Instant</maintype>
+    <manacost>R</manacost>
+    <cmc>1</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+   </prop>
+   <set rarity="common" num="83" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Tiziano_Pentecost%C3%A9s.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Fire from Heaven</name>
+   <text>Fire from Heaven deals 4 damage to target creature and 2 damage to that creature's controller.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Sorcery</type>
+    <maintype>Sorcery</maintype>
+    <manacost>3R</manacost>
+    <cmc>4</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="84">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Cleansing of the Temple</name>
+   <text>Destroy target artifact and all Alms tokens.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Instant</type>
+    <maintype>Instant</maintype>
+    <manacost>1R</manacost>
+    <cmc>2</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="85" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/El_Greco_-_The_Purification_of_the_Temple_-_WGA10541.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Road to Damascus</name>
+   <text>Gain control of target creature until end of turn. Untap it. Until end of turn, it gains haste and is white.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Instant</type>
+    <maintype>Instant</maintype>
+    <manacost>1R</manacost>
+    <cmc>2</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="86" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Caravaggio-The_Conversion_on_the_Way_to_Damascus.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Burning Bush</name>
+   <text>At the beginning of your upkeep, Burning Bush deals 1 damage to any target. (It burns and is not consumed.)</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Enchantment</type>
+    <maintype>Enchantment</maintype>
+    <manacost>1R</manacost>
+    <cmc>2</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="87" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Bouts_moses.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Sacrament of Confirmation</name>
+   <text>Enchant creature
+Enchanted creature gets +2/+1 and has haste.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Enchantment — Aura Sacrament</type>
+    <maintype>Enchantment</maintype>
+    <manacost>1R</manacost>
+    <cmc>2</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+   </prop>
+   <set rarity="common" num="88" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Seven_Sacraments_-_Confirmation_II_%281645%29_Nicolas_Poussin.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Missionary Journey</name>
+   <text>Discard a card, then draw two cards.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Sorcery</type>
+    <maintype>Sorcery</maintype>
+    <manacost>1R</manacost>
+    <cmc>2</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+   </prop>
+   <set rarity="common" num="89" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Saint_Paul_preaching_in_Athens%2C_after_Raphael_MET_DP872698.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>St. Francis of Assisi</name>
+   <text>When St. Francis of Assisi enters the battlefield, create a 2/2 green Wolf creature token named Brother Wolf and a 1/1 green Bird creature token with flying named Songbird.
+Canticle — Non-Human creatures you control get +1/+1.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Monk</type>
+    <maintype>Creature</maintype>
+    <manacost>1GG</manacost>
+    <cmc>3</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>2/3</pt>
+   </prop>
+   <set rarity="mythic" num="90" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Francis_of_Assisi_-_Cimabue.jpg?width=600">COS</set>
+   <related>Brother Wolf</related>
+   <related>Songbird</related>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Anthony the Great</name>
+   <text>Hexproof
+Solitude — At the beginning of your upkeep, if you control no other creatures, put a +1/+1 counter on St. Anthony the Great.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Hermit</type>
+    <maintype>Creature</maintype>
+    <manacost>2G</manacost>
+    <cmc>3</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>2/4</pt>
+   </prop>
+   <set rarity="rare" num="91" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/The_Temptation_of_St_Anthony_%28Bosch%29.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Clare of Assisi</name>
+   <text>Creatures attacking you get -1/-0.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Nun</type>
+    <maintype>Creature</maintype>
+    <manacost>1G</manacost>
+    <cmc>2</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>1/3</pt>
+   </prop>
+   <set rarity="rare" num="92">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Isidore the Farmer</name>
+   <text>You may play an additional land on each of your turns.
+Angels you control have "{T}: Add {G}."</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Peasant</type>
+    <maintype>Creature</maintype>
+    <manacost>1G</manacost>
+    <cmc>2</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>1/2</pt>
+   </prop>
+   <set rarity="rare" num="93">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Kateri Tekakwitha</name>
+   <text>Whenever a land enters the battlefield under your control, put a +1/+1 counter on St. Kateri Tekakwitha.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human</type>
+    <maintype>Creature</maintype>
+    <manacost>1G</manacost>
+    <cmc>2</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="rare" num="94">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Christopher, Bearer of Christ</name>
+   <text>Ferry — {T}: Target creature with power 2 or less can't be blocked this turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Giant Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>3G</manacost>
+    <cmc>4</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>4/4</pt>
+   </prop>
+   <set rarity="rare" num="95">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Brigid of Kildare</name>
+   <text>{2}, {T}: Create a Blessed Bread token. (It's an artifact with "{2}, {T}, Sacrifice this artifact: You gain 3 life.")</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Nun</type>
+    <maintype>Creature</maintype>
+    <manacost>1G</manacost>
+    <cmc>2</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>1/2</pt>
+   </prop>
+   <set rarity="rare" num="96">COS</set>
+   <related>Blessed Bread</related>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Hubert, Patron of Hunters</name>
+   <text>When St. Hubert, Patron of Hunters enters the battlefield, create a 3/3 green Elk creature token named Stag of the Vision.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric</type>
+    <maintype>Creature</maintype>
+    <manacost>3G</manacost>
+    <cmc>4</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>3/2</pt>
+   </prop>
+   <set rarity="uncommon" num="97">COS</set>
+   <related>Stag of the Vision</related>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Kevin of Glendalough</name>
+   <text>{T}: Add {G}.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Hermit</type>
+    <maintype>Creature</maintype>
+    <manacost>1G</manacost>
+    <cmc>2</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>1/2</pt>
+   </prop>
+   <set rarity="uncommon" num="98">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Rose of Lima</name>
+   <text>When St. Rose of Lima enters the battlefield, search your library for a basic land card, reveal it, put it into your hand, then shuffle.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human</type>
+    <maintype>Creature</maintype>
+    <manacost>1G</manacost>
+    <cmc>2</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>1/1</pt>
+   </prop>
+   <set rarity="uncommon" num="99">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Simeon Stylites</name>
+   <text>Defender, reach, hexproof</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Hermit</type>
+    <maintype>Creature</maintype>
+    <manacost>1G</manacost>
+    <cmc>2</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>0/5</pt>
+   </prop>
+   <set rarity="uncommon" num="100">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Wolf of Gubbio</name>
+   <text>Trample
+As long as you control a Monk, Wolf of Gubbio gets +0/+2 and has vigilance.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Wolf</type>
+    <maintype>Creature</maintype>
+    <manacost>2G</manacost>
+    <cmc>3</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>4/2</pt>
+   </prop>
+   <set rarity="uncommon" num="101">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Fiacre, Patron of Gardeners</name>
+   <text>{T}: Add {G}.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Hermit</type>
+    <maintype>Creature</maintype>
+    <manacost>G</manacost>
+    <cmc>1</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>0/2</pt>
+   </prop>
+   <set rarity="common" num="102">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Paul the First Hermit</name>
+   <text>Raven's Bread — At the beginning of your upkeep, you gain 1 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Hermit</type>
+    <maintype>Creature</maintype>
+    <manacost>2G</manacost>
+    <cmc>3</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>1/4</pt>
+   </prop>
+   <set rarity="common" num="103" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Jusepe_de_Ribera_-_Saint_Paul_the_Hermit_-_Walters_37278.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Roch</name>
+   <text>When St. Roch enters the battlefield, create a 1/1 green Dog creature token named Faithful Dog.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Pilgrim</type>
+    <maintype>Creature</maintype>
+    <manacost>1G</manacost>
+    <cmc>2</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>2/1</pt>
+   </prop>
+   <set rarity="common" num="104" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Pittoni%2C_Giambattista_-_Saint_Roch_-_1727.jpg?width=600">COS</set>
+   <related>Faithful Dog</related>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Franciscan Friar</name>
+   <text>When Franciscan Friar dies, put a +1/+1 counter on target creature you control.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Human Monk</type>
+    <maintype>Creature</maintype>
+    <manacost>1G</manacost>
+    <cmc>2</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="common" num="105" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Francisco_de_Zurbar%C3%A1n_%281651-1653%29_San_Diego_de_Alcal%C3%A1.png?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Desert Hermit</name>
+   <text>Solitude — Desert Hermit gets +2/+2 as long as you control no other creatures.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Human Hermit</type>
+    <maintype>Creature</maintype>
+    <manacost>G</manacost>
+    <cmc>1</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>1/1</pt>
+   </prop>
+   <set rarity="common" num="106" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/David_Teniers_%28II%29_-_Landsape_with_an_hermit.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Lion of St. Jerome</name>
+   <text>Trample</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Creature — Cat</type>
+    <maintype>Creature</maintype>
+    <manacost>3G</manacost>
+    <cmc>4</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>4/3</pt>
+   </prop>
+   <set rarity="common" num="107" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Vittore_carpaccio%2C_San_Girolamo_e_il_leone_nel_convento_02.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Canticle of the Sun</name>
+   <text>Lands you control have "{T}: Add one mana of any color."
+Creatures you control get +0/+1.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Enchantment</type>
+    <maintype>Enchantment</maintype>
+    <manacost>2G</manacost>
+    <cmc>3</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+   </prop>
+   <set rarity="rare" num="108" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Giovanni_Bellini_St_Francis_in_Ecstasy.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Loaves and Fishes</name>
+   <text>For each token you control, create a token that's a copy of it.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Sorcery</type>
+    <maintype>Sorcery</maintype>
+    <manacost>3GG</manacost>
+    <cmc>5</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+   </prop>
+   <set rarity="rare" num="109" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Juan_de_Flandes%2C_%27Multiplicaci%C3%B3n_de_los_panes_y_los_peces%27%2C_Palacio_Real_de_Madrid.png?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Forty Days in the Desert</name>
+   <text>Search your library for up to two basic land cards. Put one onto the battlefield tapped and the other into your hand, then shuffle.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Sorcery</type>
+    <maintype>Sorcery</maintype>
+    <manacost>2G</manacost>
+    <cmc>3</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="110" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Ivan_Kramskoy_-_%D0%A5%D1%80%D0%B8%D1%81%D1%82%D0%BE%D1%81_%D0%B2_%D0%BF%D1%83%D1%81%D1%82%D1%8B%D0%BD%D0%B5_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Sermon to the Birds</name>
+   <text>Create two 1/1 green Bird creature tokens with flying named Songbird.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Sorcery</type>
+    <maintype>Sorcery</maintype>
+    <manacost>1G</manacost>
+    <cmc>2</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+   </prop>
+   <set rarity="common" num="111" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Giotto_di_Bondone_-_Legend_of_St_Francis_-_15._Sermon_to_the_Birds_-_WGA09139.jpg?width=600">COS</set>
+   <related>Songbird</related>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Manna from Heaven</name>
+   <text>Create two Blessed Bread tokens.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Instant</type>
+    <maintype>Instant</maintype>
+    <manacost>G</manacost>
+    <cmc>1</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+   </prop>
+   <set rarity="common" num="112" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Gathering_of_the_Manna.jpg?width=600">COS</set>
+   <related>Blessed Bread</related>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>Mary, Queen of All Saints</name>
+   <text>Protection from black
+Other legendary creatures you control get +1/+1.
+Intercession — {T}: Prevent all damage that would be dealt to target creature this turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human</type>
+    <maintype>Creature</maintype>
+    <manacost>2WU</manacost>
+    <cmc>4</cmc>
+    <colors>WU</colors>
+    <coloridentity>WU</coloridentity>
+    <pt>3/5</pt>
+   </prop>
+   <set rarity="mythic" num="113" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Fra%27_Angelico_-_Incoronazione_della_Vergine_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Joseph, Terror of Demons</name>
+   <text>Vigilance
+Demons can't attack you.
+Guardian — {T}: Another target legendary creature you control gains hexproof and indestructible until end of turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Artificer</type>
+    <maintype>Creature</maintype>
+    <manacost>1GW</manacost>
+    <cmc>3</cmc>
+    <colors>WG</colors>
+    <coloridentity>WG</coloridentity>
+    <pt>3/3</pt>
+   </prop>
+   <set rarity="mythic" num="114" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Guido_Reni_-_Saint_Joseph_and_the_Christ_Child_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Paul, Apostle to the Gentiles</name>
+   <text>Epistles — Whenever you cast a noncreature spell, create a 1/1 white Human Pilgrim creature token.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Apostle Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1RW</manacost>
+    <cmc>3</cmc>
+    <colors>WR</colors>
+    <coloridentity>WR</coloridentity>
+    <pt>3/2</pt>
+   </prop>
+   <set rarity="mythic" num="115" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/El_Greco_-_St._Paul.jpg?width=600">COS</set>
+   <related>Pilgrim</related>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. John the Evangelist</name>
+   <text>Flying
+Revelation — At the beginning of your upkeep, look at the top card of your library. You may put it on the bottom.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Apostle</type>
+    <maintype>Creature</maintype>
+    <manacost>1WU</manacost>
+    <cmc>3</cmc>
+    <colors>WU</colors>
+    <coloridentity>WU</coloridentity>
+    <pt>2/3</pt>
+   </prop>
+   <set rarity="rare" num="116" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Master_of_the_Rotterdam_Saint_John_on_Patmos_001.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Gabriel, Herald of the Annunciation</name>
+   <text>Flash
+Flying
+When St. Gabriel, Herald of the Annunciation enters the battlefield, search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Angel</type>
+    <maintype>Creature</maintype>
+    <manacost>2WU</manacost>
+    <cmc>4</cmc>
+    <colors>WU</colors>
+    <coloridentity>WU</coloridentity>
+    <pt>3/3</pt>
+   </prop>
+   <set rarity="rare" num="117" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Luca_Signorelli_-_The_Archangel_Gabriel_-_Walters_37520.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Raphael, Healer and Guide</name>
+   <text>Flying
+When St. Raphael, Healer and Guide enters the battlefield, you gain 4 life.
+{T}: Untap another target creature.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Angel</type>
+    <maintype>Creature</maintype>
+    <manacost>2GW</manacost>
+    <cmc>4</cmc>
+    <colors>WG</colors>
+    <coloridentity>WG</coloridentity>
+    <pt>3/4</pt>
+   </prop>
+   <set rarity="rare" num="118" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Titian_-_L%27arcangelo_Raffaele_e_Tobiolo.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Mary Magdalene</name>
+   <text>Lifelink
+Witness — Whenever a creature enters the battlefield from a graveyard, draw a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human</type>
+    <maintype>Creature</maintype>
+    <manacost>1WB</manacost>
+    <cmc>3</cmc>
+    <colors>WB</colors>
+    <coloridentity>WB</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="rare" num="119" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Titian_-_The_penitent_magdalene_%281565%29.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. John of the Cross</name>
+   <text>Dark Night of the Soul — At the beginning of your upkeep, if you have no cards in hand, draw two cards.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Monk Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>1UB</manacost>
+    <cmc>3</cmc>
+    <colors>UB</colors>
+    <coloridentity>UB</coloridentity>
+    <pt>1/4</pt>
+   </prop>
+   <set rarity="rare" num="120" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Diego_de_Sanabria_-_Saint_John_of_the_Cross_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Ignatius of Loyola</name>
+   <text>Spiritual Exercises — Whenever you cast an instant or sorcery spell, scry 1.
+Other Clerics you control have haste.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Soldier Cleric</type>
+    <maintype>Creature</maintype>
+    <manacost>1UR</manacost>
+    <cmc>3</cmc>
+    <colors>UR</colors>
+    <coloridentity>UR</coloridentity>
+    <pt>3/2</pt>
+   </prop>
+   <set rarity="rare" num="121" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/St_Ignatius_of_Loyola_%281491-1556%29_Founder_of_the_Jesuits.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Joan of Arc</name>
+   <text>First strike, haste
+Whenever St. Joan of Arc attacks, other attacking creatures get +1/+0 until end of turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Knight Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1RW</manacost>
+    <cmc>3</cmc>
+    <colors>WR</colors>
+    <coloridentity>WR</coloridentity>
+    <pt>3/2</pt>
+   </prop>
+   <set rarity="rare" num="122" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Dante_Gabriel_Rossetti_-_Joan_of_Arc_%281882%29.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Hildegard of Bingen</name>
+   <text>Viriditas — {T}: Add {G} or {U}.
+Whenever you cast an enchantment spell, draw a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Nun Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>1GU</manacost>
+    <cmc>3</cmc>
+    <colors>UG</colors>
+    <coloridentity>UG</coloridentity>
+    <pt>1/3</pt>
+   </prop>
+   <set rarity="rare" num="123" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Hildegard_von_Bingen_Liber_Divinorum_Operum.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Gregory the Great</name>
+   <text>Other Clerics and Monks you control get +1/+1.
+{W}{U}, {T}: Draw a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>2WU</manacost>
+    <cmc>4</cmc>
+    <colors>WU</colors>
+    <coloridentity>WU</coloridentity>
+    <pt>2/4</pt>
+   </prop>
+   <set rarity="rare" num="124" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Pedro_Berruguete_-_Saint_Gregory_the_Pope_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Dominic, Hound of the Lord</name>
+   <text>Whenever you cast an instant or sorcery spell, St. Dominic, Hound of the Lord deals 1 damage to target opponent or Demon.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Monk</type>
+    <maintype>Creature</maintype>
+    <manacost>1RW</manacost>
+    <cmc>3</cmc>
+    <colors>WR</colors>
+    <coloridentity>WR</coloridentity>
+    <pt>2/3</pt>
+   </prop>
+   <set rarity="rare" num="125" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Ambrosius_Benson_-_Santo_Domingo_de_Guzman%2C_Museo_del_Prado%2C_Madrid.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Padre Pio</name>
+   <text>Stigmata — Whenever St. Padre Pio is dealt damage, you gain that much life.
+Bilocation — St. Padre Pio can block an additional creature each combat.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Monk</type>
+    <maintype>Creature</maintype>
+    <manacost>2WB</manacost>
+    <cmc>4</cmc>
+    <colors>WB</colors>
+    <coloridentity>WB</coloridentity>
+    <pt>2/4</pt>
+   </prop>
+   <set rarity="rare" num="126">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Martin de Porres</name>
+   <text>{T}: You gain 1 life.
+Non-Human creature tokens you control have lifelink.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Monk</type>
+    <maintype>Creature</maintype>
+    <manacost>GW</manacost>
+    <cmc>2</cmc>
+    <colors>WG</colors>
+    <coloridentity>WG</coloridentity>
+    <pt>1/2</pt>
+   </prop>
+   <set rarity="uncommon" num="127">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Sacrament of Holy Orders</name>
+   <text>Enchant creature
+Enchanted creature gets +1/+2, is a Cleric in addition to its other types, and has "{T}: You gain 1 life."</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Enchantment — Aura Sacrament</type>
+    <maintype>Enchantment</maintype>
+    <manacost>WU</manacost>
+    <cmc>2</cmc>
+    <colors>WU</colors>
+    <coloridentity>WU</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="128" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Seven_Sacraments_Rogier.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Sacrament of Matrimony</name>
+   <text>As Sacrament of Matrimony enters the battlefield, choose two creatures you control.
+As long as both chosen creatures are on the battlefield, each gets +1/+1 and has lifelink.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Enchantment — Sacrament</type>
+    <maintype>Enchantment</maintype>
+    <manacost>GW</manacost>
+    <cmc>2</cmc>
+    <colors>WG</colors>
+    <coloridentity>WG</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="129" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Raffaello_-_Spozalizio_-_Web_Gallery_of_Art.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Ark of the Covenant</name>
+   <text>Legendary creatures you control get +1/+1.
+Whenever a creature an opponent controls deals combat damage to you, destroy that creature.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Artifact</type>
+    <maintype>Artifact</maintype>
+    <manacost>5</manacost>
+    <cmc>5</cmc>
+   </prop>
+   <set rarity="mythic" num="130" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Benjamin_West_-_Joshua_passing_the_River_Jordan_with_the_Ark_of_the_Covenant_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Keys of the Kingdom</name>
+   <text>{2}, {T}: Choose one —
+• Target creature can't block this turn.
+• Untap target creature.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Artifact</type>
+    <maintype>Artifact</maintype>
+    <manacost>3</manacost>
+    <cmc>3</cmc>
+   </prop>
+   <set rarity="rare" num="131" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Entrega_de_las_llaves_a_San_Pedro_%28Perugino%29.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Reliquary of the True Cross</name>
+   <text>Whenever a legendary creature you control dies, draw a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Artifact</type>
+    <maintype>Artifact</maintype>
+    <manacost>4</manacost>
+    <cmc>4</cmc>
+   </prop>
+   <set rarity="rare" num="132" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Reliquienkruz.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Sword of St. Michael</name>
+   <text>Equipped creature gets +2/+2 and has first strike and protection from Demons.
+Equip {2}</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Artifact — Equipment</type>
+    <maintype>Artifact</maintype>
+    <manacost>3</manacost>
+    <cmc>3</cmc>
+   </prop>
+   <set rarity="rare" num="133" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/GuidoReni_MichaelDefeatsSatan.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Monstrance</name>
+   <text>Adoration — Tap an untapped creature you control: You gain 1 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Artifact</type>
+    <maintype>Artifact</maintype>
+    <manacost>3</manacost>
+    <cmc>3</cmc>
+   </prop>
+   <set rarity="rare" num="134">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Rosary</name>
+   <text>{1}, {T}: Put a bead counter on Rosary.
+Remove five bead counters from Rosary: You gain 5 life and draw a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Artifact</type>
+    <maintype>Artifact</maintype>
+    <manacost>1</manacost>
+    <cmc>1</cmc>
+   </prop>
+   <set rarity="uncommon" num="135" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Rosary_MET_DP302526.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Thurible</name>
+   <text>{T}: Add {C}.
+Whenever you cast an enchantment spell, you gain 1 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Artifact</type>
+    <maintype>Artifact</maintype>
+    <manacost>2</manacost>
+    <cmc>2</cmc>
+   </prop>
+   <set rarity="uncommon" num="136" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/German_-_Censer_-_Walters_57699_-_View_B.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Chalice and Paten</name>
+   <text>{T}: Add one mana of any color.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Artifact</type>
+    <maintype>Artifact</maintype>
+    <manacost>2</manacost>
+    <cmc>2</cmc>
+   </prop>
+   <set rarity="uncommon" num="137" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Chalice%2C_Paten_and_Straw_MET.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Brown Scapular</name>
+   <text>When equipped creature dies, return that card to its owner's hand.
+Equip {2}</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Artifact — Equipment</type>
+    <maintype>Artifact</maintype>
+    <manacost>1</manacost>
+    <cmc>1</cmc>
+   </prop>
+   <set rarity="uncommon" num="138" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Scuola_Grande_dei_Carmini_%28Venice%29_-_Sala_capitolare_-_Madonna_del_carmelo_che_d%C3%A0_lo_scapolare_a_san_Simone_Stock_-_Giambattista_Tiepolo.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Illuminated Gospel</name>
+   <text>{2}, {T}: Draw a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Artifact</type>
+    <maintype>Artifact</maintype>
+    <manacost>3</manacost>
+    <cmc>3</cmc>
+   </prop>
+   <set rarity="uncommon" num="139" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/KellsFol292rIncipJohn.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Crosier</name>
+   <text>Equipped creature gets +1/+1 and is a Cleric in addition to its other types.
+Equip {1}</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Artifact — Equipment</type>
+    <maintype>Artifact</maintype>
+    <manacost>2</manacost>
+    <cmc>2</cmc>
+   </prop>
+   <set rarity="common" num="140">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Miraculous Medal</name>
+   <text>Equipped creature gets +0/+2 and has ward {1}.
+Equip {1}</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Artifact — Equipment</type>
+    <maintype>Artifact</maintype>
+    <manacost>2</manacost>
+    <cmc>2</cmc>
+   </prop>
+   <set rarity="common" num="141">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Holy Water Font</name>
+   <text>{T}, Sacrifice Holy Water Font: Choose one —
+• Destroy target Demon or Spirit.
+• You gain 3 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Artifact</type>
+    <maintype>Artifact</maintype>
+    <manacost>1</manacost>
+    <cmc>1</cmc>
+   </prop>
+   <set rarity="common" num="142">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>St. Peter's Basilica</name>
+   <text>{T}: Add {C}.
+{T}: Add one mana of any color. Spend this mana only to cast legendary spells.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Land</type>
+    <maintype>Land</maintype>
+    <cmc>0</cmc>
+   </prop>
+   <set rarity="rare" num="143" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/St-peters-basilica-interior-pannini-1731.jpg?width=600">COS</set>
+   <tablerow>0</tablerow>
+  </card>
+  <card>
+   <name>Shrine of Lourdes</name>
+   <text>{T}: Add {C}.
+{2}, {T}: You gain 1 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Land</type>
+    <maintype>Land</maintype>
+    <cmc>0</cmc>
+   </prop>
+   <set rarity="uncommon" num="144">COS</set>
+   <tablerow>0</tablerow>
+  </card>
+  <card>
+   <name>University of Paris</name>
+   <text>University of Paris enters the battlefield tapped.
+{T}: Add {W} or {U}.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Land</type>
+    <maintype>Land</maintype>
+    <cmc>0</cmc>
+    <coloridentity>WU</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="145">COS</set>
+   <tablerow>0</tablerow>
+  </card>
+  <card>
+   <name>Roman Catacombs</name>
+   <text>Roman Catacombs enters the battlefield tapped.
+{T}: Add {W} or {B}.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Land</type>
+    <maintype>Land</maintype>
+    <cmc>0</cmc>
+    <coloridentity>WB</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="146">COS</set>
+   <tablerow>0</tablerow>
+  </card>
+  <card>
+   <name>Camino de Santiago</name>
+   <text>Camino de Santiago enters the battlefield tapped.
+{T}: Add {R} or {W}.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Land</type>
+    <maintype>Land</maintype>
+    <cmc>0</cmc>
+    <coloridentity>WR</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="147">COS</set>
+   <tablerow>0</tablerow>
+  </card>
+  <card>
+   <name>Monte Cassino</name>
+   <text>Monte Cassino enters the battlefield tapped.
+{T}: Add {G} or {W}.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Land</type>
+    <maintype>Land</maintype>
+    <cmc>0</cmc>
+    <coloridentity>WG</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="148">COS</set>
+   <tablerow>0</tablerow>
+  </card>
+  <card>
+   <name>Mount Carmel</name>
+   <text>Mount Carmel enters the battlefield tapped.
+{T}: Add {U} or {B}.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Land</type>
+    <maintype>Land</maintype>
+    <cmc>0</cmc>
+    <coloridentity>UB</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="149">COS</set>
+   <tablerow>0</tablerow>
+  </card>
+  <card>
+   <name>La Verna</name>
+   <text>La Verna enters the battlefield tapped.
+{T}: Add {R} or {G}.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Land</type>
+    <maintype>Land</maintype>
+    <cmc>0</cmc>
+    <coloridentity>RG</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="150">COS</set>
+   <tablerow>0</tablerow>
+  </card>
+  <card>
+   <name>Plains</name>
+   <text>({T}: Add {W}.)</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Basic Land — Plains</type>
+    <maintype>Land</maintype>
+    <cmc>0</cmc>
+    <coloridentity>W</coloridentity>
+   </prop>
+   <set rarity="common" num="151">COS</set>
+   <tablerow>0</tablerow>
+  </card>
+  <card>
+   <name>Island</name>
+   <text>({T}: Add {U}.)</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Basic Land — Island</type>
+    <maintype>Land</maintype>
+    <cmc>0</cmc>
+    <coloridentity>U</coloridentity>
+   </prop>
+   <set rarity="common" num="152">COS</set>
+   <tablerow>0</tablerow>
+  </card>
+  <card>
+   <name>Swamp</name>
+   <text>({T}: Add {B}.)</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Basic Land — Swamp</type>
+    <maintype>Land</maintype>
+    <cmc>0</cmc>
+    <coloridentity>B</coloridentity>
+   </prop>
+   <set rarity="common" num="153">COS</set>
+   <tablerow>0</tablerow>
+  </card>
+  <card>
+   <name>Mountain</name>
+   <text>({T}: Add {R}.)</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Basic Land — Mountain</type>
+    <maintype>Land</maintype>
+    <cmc>0</cmc>
+    <coloridentity>R</coloridentity>
+   </prop>
+   <set rarity="common" num="154" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Albert_Bierstadt_-_A_Storm_in_the_Rocky_Mountains%2C_Mt._Rosalie_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>0</tablerow>
+  </card>
+  <card>
+   <name>Forest</name>
+   <text>({T}: Add {G}.)</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Basic Land — Forest</type>
+    <maintype>Land</maintype>
+    <cmc>0</cmc>
+    <coloridentity>G</coloridentity>
+   </prop>
+   <set rarity="common" num="155" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Shishkin%2C_Ivan_-_Morning_in_a_Pine_Forest.jpg?width=600">COS</set>
+   <tablerow>0</tablerow>
+  </card>
+  <card>
+   <name>God the Father, Creator</name>
+   <text>Hexproof, indestructible
+Let There Be Light — Lands you control have "{T}: Add one mana of any color."
+At the beginning of your upkeep, choose one —
+• Create a 1/1 white Human Pilgrim creature token.
+• Draw a card.
+• You gain 3 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Enchantment — God</type>
+    <maintype>Enchantment</maintype>
+    <manacost>WUBRG</manacost>
+    <cmc>5</cmc>
+    <colors>WUBRG</colors>
+    <coloridentity>WUBRG</coloridentity>
+   </prop>
+   <set rarity="mythic" num="156" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Cima_da_Conegliano%2C_God_the_Father.jpg?width=600">COS</set>
+   <related>Pilgrim</related>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Jesus Christ, Son of God</name>
+   <text>Lifelink, protection from Demons
+Other creatures you control get +1/+1.
+Resurrection — When Jesus Christ, Son of God dies, exile him with three day counters on him. At the beginning of your upkeep, remove a day counter from him. When the last is removed, return him to the battlefield and return all creature cards from your graveyard to your hand.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — God Human</type>
+    <maintype>Creature</maintype>
+    <manacost>2WW</manacost>
+    <cmc>4</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>4/4</pt>
+   </prop>
+   <set rarity="mythic" num="157" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Spas_vsederzhitel_sinay.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>The Holy Spirit, Paraclete</name>
+   <text>Flying, hexproof, indestructible
+Gifts of the Spirit — Other creatures you control have vigilance and lifelink.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — God Spirit</type>
+    <maintype>Creature</maintype>
+    <manacost>2WU</manacost>
+    <cmc>4</cmc>
+    <colors>WU</colors>
+    <coloridentity>WU</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="mythic" num="158">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>The Most Holy Trinity</name>
+   <text>Creatures you control have protection from Demons.
+As long as you control three Gods, creatures you control get +3/+3.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Enchantment</type>
+    <maintype>Enchantment</maintype>
+    <manacost>WWW</manacost>
+    <cmc>3</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+   </prop>
+   <set rarity="mythic" num="159" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/La_Trinidad_%28El_Greco%2C_1577-1579%29.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>St. Andrew, the First-Called</name>
+   <text>Fisher of Men — When St. Andrew, the First-Called enters the battlefield, search your library for an Apostle card, reveal it, put it into your hand, then shuffle.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Apostle Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1U</manacost>
+    <cmc>2</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="rare" num="160" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/San_Andres_Ribera_%28Prado%29.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Thomas, the Doubter</name>
+   <text>Unless I See — {1}{U}, {T}: Counter target spell unless its controller reveals their hand.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Apostle Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1U</manacost>
+    <cmc>2</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="rare" num="161" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/The_Incredulity_of_Saint_Thomas-Caravaggio_%281601-2%29.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Jude Thaddeus</name>
+   <text>Patron of Lost Causes — As long as your life total is 5 or less, creatures you control get +2/+2.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Apostle Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1W</manacost>
+    <cmc>2</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="rare" num="162" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Anthony_van_Dyck_-_The_Apostle_Judas_Thaddeus_20455.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Philip the Apostle</name>
+   <text>Come and See — When St. Philip the Apostle enters the battlefield, look at the top four cards of your library. You may reveal a legendary creature card from among them and put it into your hand. Put the rest on the bottom in any order.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Apostle Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1W</manacost>
+    <cmc>2</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="uncommon" num="163" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Rubens_apostel_philippus.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Bartholomew</name>
+   <text>Hexproof from black
+When St. Bartholomew dies, put two +1/+1 counters on target creature you control.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Apostle Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1G</manacost>
+    <cmc>2</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="uncommon" num="164" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_Harmensz._van_Rijn_%28Dutch_-_St._Bartholomew%29_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Simon the Zealot</name>
+   <text>First strike
+Zeal — Whenever St. Simon the Zealot attacks, he gets +2/+0 until end of turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Apostle Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1R</manacost>
+    <cmc>2</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="uncommon" num="165" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Rubens_apostel_simon.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Matthias, Chosen by Lot</name>
+   <text>Whenever another Apostle you control dies, you may return St. Matthias, Chosen by Lot from your graveyard to the battlefield.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Apostle Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1W</manacost>
+    <cmc>2</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="uncommon" num="166">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. James the Less</name>
+   <text>Vigilance
+Other Apostles you control get +0/+1.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Apostle Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>W</manacost>
+    <cmc>1</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>1/2</pt>
+   </prop>
+   <set rarity="common" num="167" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/El_Greco_-_St._James_the_Lesser_-_Cathedral_of_Toledo_-_1.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Judas Iscariot</name>
+   <text>Thirty Pieces of Silver — Sacrifice another creature: Create three Alms tokens.
+At the beginning of your end step, if you control three or more Alms, sacrifice Judas Iscariot.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Apostle Rogue</type>
+    <maintype>Creature</maintype>
+    <manacost>1B</manacost>
+    <cmc>2</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="rare" num="168" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Giotto_-_Scrovegni_-_-31-_-_Kiss_of_Judas.jpg?width=600">COS</set>
+   <related>Alms</related>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Our Lady of Guadalupe</name>
+   <text>Creatures you control have protection from Snakes and from Demons.
+Whenever a nontoken creature enters the battlefield under your control, create a 1/1 white Human Pilgrim creature token.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Enchantment — Apparition</type>
+    <maintype>Enchantment</maintype>
+    <manacost>1GW</manacost>
+    <cmc>3</cmc>
+    <colors>WG</colors>
+    <coloridentity>WG</coloridentity>
+   </prop>
+   <set rarity="rare" num="169" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Our_Lady_of_Guadalupe_-_Cabrera.jpg?width=600">COS</set>
+   <related>Pilgrim</related>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Our Lady of Sorrows</name>
+   <text>Whenever a creature you control dies, put a sorrow counter on Our Lady of Sorrows.
+Remove seven sorrow counters from Our Lady of Sorrows: Return all creature cards from your graveyard to your hand.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Enchantment</type>
+    <maintype>Enchantment</maintype>
+    <manacost>1WB</manacost>
+    <cmc>3</cmc>
+    <colors>WB</colors>
+    <coloridentity>WB</coloridentity>
+   </prop>
+   <set rarity="rare" num="170" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Mater_Dolorosa_by_Titian.jpg?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Our Lady of Fatima</name>
+   <text>At the beginning of your upkeep, scry 1.
+Whenever you cast your second spell each turn, you gain 2 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Enchantment — Apparition</type>
+    <maintype>Enchantment</maintype>
+    <manacost>1WU</manacost>
+    <cmc>3</cmc>
+    <colors>WU</colors>
+    <coloridentity>WU</coloridentity>
+   </prop>
+   <set rarity="rare" num="171">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>St. Anne, Mother of Mary</name>
+   <text>{T}: Add {W}. Spend this mana only to cast legendary creature spells.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human</type>
+    <maintype>Creature</maintype>
+    <manacost>1W</manacost>
+    <cmc>2</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>1/3</pt>
+   </prop>
+   <set rarity="uncommon" num="172" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/La_Tour_%28d%27apr%C3%A8s%29_-_L%27%C3%A9ducation_de_la_Vierge%2C_Louvre.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Moses, the Lawgiver</name>
+   <text>Part the Sea — {3}{U}, {T}: Creatures you control can't be blocked this turn.
+The Law — Each player can't cast more than two spells each turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Prophet</type>
+    <maintype>Creature</maintype>
+    <manacost>2WU</manacost>
+    <cmc>4</cmc>
+    <colors>WU</colors>
+    <coloridentity>WU</coloridentity>
+    <pt>3/4</pt>
+   </prop>
+   <set rarity="mythic" num="173" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>King David</name>
+   <text>Sling — {T}: King David deals 3 damage to target creature with power 4 or greater.
+Psalmist — Whenever you cast an enchantment spell, you gain 1 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Noble Warrior</type>
+    <maintype>Creature</maintype>
+    <manacost>1RW</manacost>
+    <cmc>3</cmc>
+    <colors>WR</colors>
+    <coloridentity>WR</coloridentity>
+    <pt>3/2</pt>
+   </prop>
+   <set rarity="rare" num="174" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Rubens_and_Jan_Boeckhorst_-_King_David_playing_the_Harp.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Polycarp of Smyrna</name>
+   <text>When St. Polycarp of Smyrna dies, you gain 4 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>3W</manacost>
+    <cmc>4</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>2/5</pt>
+   </prop>
+   <set rarity="common" num="175" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Burghers_michael_saintpolycarp.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Thomas Becket</name>
+   <text>When St. Thomas Becket dies, destroy target artifact or enchantment.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>2W</manacost>
+    <cmc>3</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>2/3</pt>
+   </prop>
+   <set rarity="uncommon" num="176" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Thomas_Becket_Murder.JPG?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Litany of the Saints</name>
+   <text>You gain 2 life for each legendary creature you control. Then put a +1/+1 counter on each legendary creature you control.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Sorcery</type>
+    <maintype>Sorcery</maintype>
+    <manacost>2WW</manacost>
+    <cmc>4</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+   </prop>
+   <set rarity="rare" num="177" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Albrecht_D%C3%BCrer_-_Adoration_of_the_Trinity_%28Landauer_Altar%29_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>St. Isidore of Seville</name>
+   <text>Etymologies — {T}: Choose a card name, then reveal the top card of your library. If it has that name, put it into your hand.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>1U</manacost>
+    <cmc>2</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>1/3</pt>
+   </prop>
+   <set rarity="uncommon" num="178" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Isidor_von_Sevilla.jpeg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Cyril of Alexandria</name>
+   <text>Flash
+When St. Cyril of Alexandria enters the battlefield, counter target spell unless its controller pays {2}.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Cleric Doctor</type>
+    <maintype>Creature</maintype>
+    <manacost>3U</manacost>
+    <cmc>4</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>3/3</pt>
+   </prop>
+   <set rarity="uncommon" num="179">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Brendan the Navigator</name>
+   <text>Islandwalk
+When St. Brendan the Navigator enters the battlefield, scry 1.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Monk</type>
+    <maintype>Creature</maintype>
+    <manacost>3U</manacost>
+    <cmc>4</cmc>
+    <colors>U</colors>
+    <coloridentity>U</coloridentity>
+    <pt>3/3</pt>
+   </prop>
+   <set rarity="common" num="180">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Benedict Joseph Labre</name>
+   <text>Whenever you discard a card, put a +1/+1 counter on St. Benedict Joseph Labre.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Pilgrim</type>
+    <maintype>Creature</maintype>
+    <manacost>B</manacost>
+    <cmc>1</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+    <pt>0/2</pt>
+   </prop>
+   <set rarity="common" num="181">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Pelagia the Penitent</name>
+   <text>When St. Pelagia the Penitent enters the battlefield, you may discard a card. If you do, draw a card.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Hermit</type>
+    <maintype>Creature</maintype>
+    <manacost>B</manacost>
+    <cmc>1</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+    <pt>1/1</pt>
+   </prop>
+   <set rarity="common" num="182">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Capital Vice</name>
+   <text>Enchant creature
+Enchanted creature gets +2/+0.
+At the beginning of the upkeep of enchanted creature's controller, that player loses 1 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Enchantment — Aura</type>
+    <maintype>Enchantment</maintype>
+    <manacost>1B</manacost>
+    <cmc>2</cmc>
+    <colors>B</colors>
+    <coloridentity>B</coloridentity>
+   </prop>
+   <set rarity="common" num="183" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Hieronymus_Bosch-_The_Seven_Deadly_Sins_and_the_Four_Last_Things.JPG?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>St. Florian</name>
+   <text>Prevent all damage that red sources would deal to St. Florian.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Soldier Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1R</manacost>
+    <cmc>2</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="common" num="184" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Albrecht_Altdorfer_-_congedo_di_San_Floriano.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Vincent Ferrer</name>
+   <text>Whenever you cast an instant or sorcery spell, St. Vincent Ferrer gets +2/+0 and gains first strike until end of turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Monk</type>
+    <maintype>Creature</maintype>
+    <manacost>3R</manacost>
+    <cmc>4</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+    <pt>3/3</pt>
+   </prop>
+   <set rarity="uncommon" num="185" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Joan_de_Joanes_-_St_Vincent_Ferrer_-_WGA12062.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Trumpets of Jericho</name>
+   <text>Destroy all creatures with defender. Creatures can't block this turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Sorcery</type>
+    <maintype>Sorcery</maintype>
+    <manacost>2R</manacost>
+    <cmc>3</cmc>
+    <colors>R</colors>
+    <coloridentity>R</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="186" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Tissot_The_Seven_Trumpets_of_Jericho.jpg?width=600">COS</set>
+   <tablerow>3</tablerow>
+  </card>
+  <card>
+   <name>St. Gall</name>
+   <text>When St. Gall enters the battlefield, create a 2/2 green Bear creature token named Bear of St. Gall.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Monk Hermit</type>
+    <maintype>Creature</maintype>
+    <manacost>2G</manacost>
+    <cmc>3</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set rarity="uncommon" num="187" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Gallus_Haselzweig.jpg?width=600">COS</set>
+   <related>Bear of St. Gall</related>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Giles</name>
+   <text>{1}{G}, {T}: Target creature gets +2/+2 until end of turn.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Hermit</type>
+    <maintype>Creature</maintype>
+    <manacost>2G</manacost>
+    <cmc>3</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>2/3</pt>
+   </prop>
+   <set rarity="common" num="188">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Cuthbert of Lindisfarne</name>
+   <text>Creature tokens you control have hexproof.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Monk Hermit</type>
+    <maintype>Creature</maintype>
+    <manacost>2G</manacost>
+    <cmc>3</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>2/3</pt>
+   </prop>
+   <set rarity="uncommon" num="189" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/St-Cuthbert-Incorrupt.png?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Mustard Seed</name>
+   <text>Enchant creature
+At the beginning of your upkeep, put a +1/+1 counter on enchanted creature.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Enchantment — Aura</type>
+    <maintype>Enchantment</maintype>
+    <manacost>G</manacost>
+    <cmc>1</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+   </prop>
+   <set rarity="uncommon" num="190" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Teachings_of_Jesus_5_of_40._parable_of_the_mustard_seed._Jan_Luyken_etching._Bowyer_Bible.gif?width=600">COS</set>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>St. Louis IX, Crusader King</name>
+   <text>Vigilance
+Other Knights you control get +1/+1.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Noble Knight</type>
+    <maintype>Creature</maintype>
+    <manacost>2RW</manacost>
+    <cmc>4</cmc>
+    <colors>WR</colors>
+    <coloridentity>WR</coloridentity>
+    <pt>3/4</pt>
+   </prop>
+   <set rarity="uncommon" num="191" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Saint_Louis_IX_by_El_Greco.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>St. Thomas More</name>
+   <text>Hexproof
+When St. Thomas More dies, target opponent loses 3 life.</text>
+   <prop>
+    <layout>normal</layout>
+    <side>front</side>
+    <type>Legendary Creature — Human Advisor Martyr</type>
+    <maintype>Creature</maintype>
+    <manacost>1WB</manacost>
+    <cmc>3</cmc>
+    <colors>WB</colors>
+    <coloridentity>WB</coloridentity>
+    <pt>2/3</pt>
+   </prop>
+   <set rarity="rare" num="192" picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Hans_Holbein%2C_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg?width=600">COS</set>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Angel of the Host</name>
+   <text>Flying</text>
+   <prop>
+    <layout>token</layout>
+    <side>front</side>
+    <type>Token Creature — Angel</type>
+    <maintype>Creature</maintype>
+    <cmc>0</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>4/4</pt>
+   </prop>
+   <set picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Guariento_di_Arpo_-_Armed_Angel_%28Principatus%29_-_1962.279_-_Fogg_Museum.jpg?width=600">COS</set>
+   <token>1</token>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Pilgrim</name>
+   <text></text>
+   <prop>
+    <layout>token</layout>
+    <side>front</side>
+    <type>Token Creature — Human Pilgrim</type>
+    <maintype>Creature</maintype>
+    <cmc>0</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>1/1</pt>
+   </prop>
+   <set picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Lucas_van_Leyden_Resting_Pilgrims.jpg?width=600">COS</set>
+   <token>1</token>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Lamb</name>
+   <text></text>
+   <prop>
+    <layout>token</layout>
+    <side>front</side>
+    <type>Token Creature — Sheep</type>
+    <maintype>Creature</maintype>
+    <cmc>0</cmc>
+    <colors>W</colors>
+    <coloridentity>W</coloridentity>
+    <pt>1/1</pt>
+   </prop>
+   <set picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Agnus_Dei%2C_por_Francisco_de_Zurbar%C3%A1n.jpg?width=600">COS</set>
+   <token>1</token>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Brother Wolf</name>
+   <text></text>
+   <prop>
+    <layout>token</layout>
+    <side>front</side>
+    <type>Token Creature — Wolf</type>
+    <maintype>Creature</maintype>
+    <cmc>0</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Sassetta%2C_san_francesco_e_il_lupo.jpg?width=600">COS</set>
+   <token>1</token>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Songbird</name>
+   <text>Flying</text>
+   <prop>
+    <layout>token</layout>
+    <side>front</side>
+    <type>Token Creature — Bird</type>
+    <maintype>Creature</maintype>
+    <cmc>0</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>1/1</pt>
+   </prop>
+   <set picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Fabritius-vink.jpg?width=600">COS</set>
+   <token>1</token>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Stag of the Vision</name>
+   <text></text>
+   <prop>
+    <layout>token</layout>
+    <side>front</side>
+    <type>Token Creature — Elk</type>
+    <maintype>Creature</maintype>
+    <cmc>0</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>3/3</pt>
+   </prop>
+   <set picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Jan_Brueghel_%28I%29_-_The_Vision_of_St_Hubert_-_WGA3589.jpg?width=600">COS</set>
+   <token>1</token>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Faithful Dog</name>
+   <text></text>
+   <prop>
+    <layout>token</layout>
+    <side>front</side>
+    <type>Token Creature — Dog</type>
+    <maintype>Creature</maintype>
+    <cmc>0</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>1/1</pt>
+   </prop>
+   <set picurl="https://commons.wikimedia.org/wiki/Special:FilePath/A_Distinguished_Member_of_the_Humane_Society_by_Sir_Edwin_Landseer.jpg?width=600">COS</set>
+   <token>1</token>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Bear of St. Gall</name>
+   <text></text>
+   <prop>
+    <layout>token</layout>
+    <side>front</side>
+    <type>Token Creature — Bear</type>
+    <maintype>Creature</maintype>
+    <cmc>0</cmc>
+    <colors>G</colors>
+    <coloridentity>G</coloridentity>
+    <pt>2/2</pt>
+   </prop>
+   <set picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Ursus_arctos_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%28white_background%29.jpg?width=600">COS</set>
+   <token>1</token>
+   <tablerow>2</tablerow>
+  </card>
+  <card>
+   <name>Alms</name>
+   <text>{T}, Sacrifice this artifact: Add one mana of any color.</text>
+   <prop>
+    <layout>token</layout>
+    <side>front</side>
+    <type>Token Artifact</type>
+    <maintype>Artifact</maintype>
+    <cmc>0</cmc>
+   </prop>
+   <set picurl="https://commons.wikimedia.org/wiki/Special:FilePath/Giovanni_Serodine_Saint_Lawrence_Distributing_Alms.jpg?width=600">COS</set>
+   <token>1</token>
+   <tablerow>1</tablerow>
+  </card>
+  <card>
+   <name>Blessed Bread</name>
+   <text>{2}, {T}, Sacrifice this artifact: You gain 3 life.</text>
+   <prop>
+    <layout>token</layout>
+    <side>front</side>
+    <type>Token Artifact</type>
+    <maintype>Artifact</maintype>
+    <cmc>0</cmc>
+   </prop>
+   <set picurl="https://commons.wikimedia.org/wiki/Special:FilePath/George_Flegel_Still-Life_with_Bread_and_Confectionary.jpg?width=600">COS</set>
+   <token>1</token>
+   <tablerow>1</tablerow>
+  </card>
+ </cards>
+</cockatrice_carddatabase>

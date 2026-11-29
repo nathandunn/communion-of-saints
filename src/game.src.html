@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communion of Saints Tabletop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one phone-width column; the table is three stacked bands (opponents, your field, your hand) with a fixed action bar. One visual world: lapis night, vellum cards, gold leaf, vermilion rubric. */
+:root{
+  color-scheme: dark;
+  --lapis:#131c3a; --lapis-2:#1d2a55; --lapis-3:#2a3a70;
+  --vellum:#efe4c8; --ink:#2a2016;
+  --gold:#d9b25c; --rubric:#c8452f; --mute:#a9b2d1;
+  --display:"Cinzel", "Trajan Pro", Georgia, serif;
+  --body:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --W:#e9dcae; --U:#8fbfe6; --B:#8a7f96; --R:#e3907a; --G:#93c690; --M:#d9b25c; --N:#b9b3a6; --L:#c7ab84;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--lapis);color:var(--vellum);font-family:var(--body);font-size:18px;line-height:1.3}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--vellum);border-radius:6px;padding:8px 12px;min-height:40px}
+button:hover{background:var(--lapis-3)}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.primary{background:var(--gold);color:var(--ink);font-weight:700}
+button.primary:hover{background:#e8c777}
+button.danger{border-color:var(--rubric);color:#f0a898}
+button.small{min-height:32px;padding:3px 9px;font-size:16px}
+button.on{background:var(--gold);color:var(--ink)}
+input,select{background:var(--lapis-2);border:1px solid var(--lapis-3);border-radius:6px;padding:8px 10px;min-height:40px;min-width:0}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:.03em}
+h1{font-size:30px;color:var(--gold)} h2{font-size:20px;color:var(--gold)} h3{font-size:15px;color:var(--mute);font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+p{margin:0}
+#app{max-width:720px;margin:0 auto;min-height:100%;padding:16px 16px 96px;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spread{justify-content:space-between}
+.col{display:flex;flex-direction:column;gap:10px}
+.panel{background:var(--lapis-2);border:1px solid var(--lapis-3);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.mute{color:var(--mute)} .rub{color:#f0a898}
+.num{font-variant-numeric:tabular-nums}
+/* tiles */
+.strip{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;min-height:20px;scroll-snap-type:x proximity}
+.wrapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.tile{flex:0 0 auto;width:98px;height:132px;border-radius:7px;background:var(--vellum);color:var(--ink);border:3px solid var(--N);padding:4px 5px;display:flex;flex-direction:column;gap:2px;text-align:left;position:relative;overflow:hidden;scroll-snap-align:start;min-height:0;font-size:13px;line-height:1.1}
+.tile:hover{background:#f7efd9}
+.wrapgrid .tile{width:auto}
+.tile .tn{font-weight:700;font-size:13.5px;overflow-wrap:anywhere}
+.tile .tt{font-size:11.5px;font-style:italic;opacity:.8}
+.tile .tx{font-size:11px;opacity:.85;overflow:hidden;flex:1}
+.tile .pt{position:absolute;right:3px;bottom:2px;background:var(--ink);color:var(--vellum);border-radius:4px;padding:0 5px;font-weight:700;font-size:13px}
+.tile .ctr{position:absolute;left:3px;bottom:2px;background:var(--rubric);color:#fff;border-radius:4px;padding:0 5px;font-weight:700;font-size:13px}
+.tile.tapped{transform:rotate(7deg) translateY(4px);opacity:.62}
+.tile.tapped::after{content:"TAPPED";position:absolute;top:44%;left:0;right:0;text-align:center;font-family:var(--display);font-size:12px;color:var(--rubric);background:rgba(239,228,200,.9)}
+.fW{border-color:var(--W)} .fU{border-color:var(--U)} .fB{border-color:var(--B)} .fR{border-color:var(--R)} .fG{border-color:var(--G)} .fM{border-color:var(--M)} .fN{border-color:var(--N)} .fL{border-color:var(--L)}
+.pips{display:inline-flex;gap:2px;vertical-align:middle}
+.pip{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:50%;font-size:.72em;font-weight:700;font-family:Georgia,serif;color:#1c1408;background:var(--N);border:1px solid rgba(0,0,0,.35);line-height:1}
+.pip.W{background:var(--W)} .pip.U{background:var(--U)} .pip.B{background:var(--B)} .pip.R{background:var(--R)} .pip.G{background:var(--G)}
+/* full card */
+.card{background:var(--vellum);color:var(--ink);border:6px solid var(--N);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;max-width:340px;width:100%;margin:0 auto}
+.card .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-family:var(--display);font-weight:700;font-size:17px}
+.card .art{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,var(--lapis-3),var(--lapis));display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:var(--display);font-size:54px}
+.card .art img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.card .ty{font-style:italic;font-weight:700;border-top:1px solid rgba(0,0,0,.25);border-bottom:1px solid rgba(0,0,0,.25);padding:3px 0;display:flex;justify-content:space-between;gap:8px}
+.card .tx{white-space:pre-line;font-size:17px;line-height:1.25}
+.card .ft{display:flex;justify-content:flex-end}
+.card .ft b{background:var(--ink);color:var(--vellum);border-radius:6px;padding:1px 10px;font-size:19px}
+/* players */
+.life{font-family:var(--display);font-size:26px;color:var(--gold);min-width:2ch;text-align:center}
+.you{border-color:var(--gold)}
+.dead{opacity:.55}
+.zonehd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+/* bars and sheets */
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(13,19,42,.97);border-top:1px solid var(--gold);padding:8px 12px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;z-index:5}
+.sheetbg{position:fixed;inset:0;background:rgba(5,8,20,.72);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--lapis-2);border:1px solid var(--gold);border-bottom:none;border-radius:14px 14px 0 0;width:100%;max-width:720px;max-height:92%;overflow-y:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:12px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.sheetbg.solid{background:var(--lapis)}
+.tile.sel{outline:4px solid var(--gold);outline-offset:-1px;box-shadow:0 0 0 2px var(--rubric)}
+.panel.inner{background:var(--lapis)}
+.trait{display:flex;flex-direction:column;gap:2px}
+input[type=range]{padding:0;min-height:28px;width:100%;accent-color:var(--gold);border:none;background:transparent}
+button:disabled{opacity:.45;cursor:default}
+.curtain{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:40px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border-radius:999px;min-height:36px;padding:4px 12px}
+.log{font-size:16px;display:flex;flex-direction:column;gap:3px}
+ul{margin:0;padding-left:20px}
+@media (prefers-reduced-motion:no-preference){.tile{transition:transform .12s,opacity .12s}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet"></div>
+<script>
+const CARDS = __CARDS__;
+const DB = Object.fromEntries(CARDS.map(c => [c.n, c]));
+const BASIC = {W:"Plains", U:"Island", B:"Swamp", R:"Mountain", G:"Forest"};
+const COLN = {W:"White", U:"Blue", B:"Black", R:"Red", G:"Green"};
+const COLTHEME = {W:"martyrs and clergy", U:"Doctors of the Church", B:"penitents and the Last Things", R:"the zealous and missionaries", G:"hermits and Franciscans"};
+
+const S = {view:"home", players:[], turn:0, round:1, log:[], sheet:null, uid:1,
+  setup:{n:2, seats:[["Player 1","W","crusader"],["Player 2","B","abbot"],["Player 3","R","inquisitor"],["Player 4","G","mendicant"]].map(([name,cols,preset])=>({name,cols,kind:"human",preset,t:null}))},
+  browse:{q:"", col:"", type:"", back:"home"}};
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function frame(c){ if(/Land/.test(c.t.split("—")[0])) return "fL"; if(c.k.length>1) return "fM"; return "f"+(c.k||"N"); }
+function pips(cost){ if(!cost) return ""; const parts = cost.match(/\d+|[WUBRGC]/g)||[]; return '<span class="pips">'+parts.map(p=>`<span class="pip ${/[WUBRG]/.test(p)?p:""}">${p}</span>`).join("")+"</span>"; }
+function rules(x){ return esc(x).replace(/\{([^}]+)\}/g,(m,p)=> p==="T" ? '<span class="pip" title="tap">↻</span>' : `<span class="pip ${/^[WUBRG]$/.test(p)?p:""}">${p}</span>`); }
+function artUrl(c){ return c.a ? "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(c.a.replace(/ /g,"_"))+"?width=420" : ""; }
+function isType(c,t){ return c.t.split("—")[0].includes(t); }
+function log(msg){ (S.turnLog||(S.turnLog=[])).push(msg); S.log.unshift(`R${S.round} · ${msg}`); if(S.log.length>80) S.log.pop(); }
+function me(){ return S.players[S.turn]; }
+
+/* ---------- decks ---------- */
+function buildDeck(cols){
+  const ok = c => !c.tok && !isType(c,"Land") && (c.k==="" ? c.v<=3 : [...c.k].every(x=>cols.includes(x)));
+  const pool = CARDS.filter(ok);
+  const cre = shuffle(pool.filter(c=>isType(c,"Creature")));
+  const oth = shuffle(pool.filter(c=>!isType(c,"Creature")));
+  const pick = []; let big=0, art=0;
+  for(const c of cre){ if(pick.length>=15) break; if(c.v>=5){ if(big>=3) continue; big++; } pick.push(c); }
+  let n=0; for(const c of oth){ if(n>=8) break; if(c.k===""){ if(art>=3) continue; art++; } pick.push(c); n++; }
+  for(const c of [...cre,...oth]){ if(pick.length>=23) break; if(!pick.includes(c)) pick.push(c); }
+  const lands = [];
+  if(cols.length===2){
+    const dual = CARDS.find(c=>isType(c,"Land") && c.x.includes("{"+cols[0]+"}") && c.x.includes("{"+cols[1]+"}"));
+    if(dual) lands.push(dual.n, dual.n);
+    const rest = 17-lands.length;
+    for(let i=0;i<rest;i++) lands.push(BASIC[cols[i%2]]);
+  } else { for(let i=0;i<17;i++) lands.push(BASIC[cols[0]]); }
+  return shuffle([...pick.map(c=>c.n), ...lands]);
+}
+function inst(name, owner, tok){ return {id:S.uid++, n:name, owner, tapped:false, ctr:0, tok:!!tok, sick:false}; }
+
+/* ---------- game actions ---------- */
+function startGame(){
+  S.players = S.setup.seats.slice(0,S.setup.n).map((s,i)=>({name:s.name.trim()||("Player "+(i+1)), cols:s.cols, life:20, lib:[], hand:[], bf:[], gy:[], ex:[], lastHit:null,
+    ai: s.kind==="ai" ? {preset:s.preset, t:{...(s.t||PRESETS[s.preset].t)}} : null}));
+  S.players.forEach((p,i)=>{ const same=S.players.slice(0,i).filter(q=>q.name===p.name||q.name.startsWith(p.name+" ")).length; if(same) p.name+=" "+["II","III","IV"][same-1]; });
+  S.players.forEach((p,i)=>{ p.lib = buildDeck(p.cols).map(n=>inst(n,i)); draw(i,7,true); });
+  S.turn=0; S.round=1; S.log=[]; S.first=true; S.pend=null;
+  log("Game begins. Each player has 20 life and seven cards.");
+  enterTurn();
+}
+function draw(pi,n,quiet){ const p=S.players[pi]; let d=0; for(let i=0;i<n;i++){ const c=p.lib.shift(); if(!c) break; p.hand.push(c); d++; } if(!quiet) log(`${p.name} draws ${d===1?"a card":d+" cards"}${d<n?" (library is empty)":""}.`); return d; }
+function enterTurn(){
+  S.sheet=null; S.turnLog=[];
+  if(alive().length<=1){ S.view="over"; return render(); }
+  if(me().ai) return runAI();
+  if(S.players.filter(p=>!p.ai).length>1){ S.view="curtain"; return render(); }
+  beginTurn();
+}
+function upkeep(){
+  const p=me(); p.bf.forEach(c=>{ c.tapped=false; c.sick=false; });
+  if(S.first){ S.first=false; log(`${p.name} takes the first turn (no draw).`); }
+  else { log(`${p.name} begins the turn and untaps.`); draw(S.turn,1); }
+}
+function beginTurn(){ upkeep(); S.view="game"; render(); }
+function nextTurn(){
+  let t=S.turn; for(let i=0;i<S.players.length;i++){ t=(t+1)%S.players.length; if(t===0) S.round++; if(S.players[t].life>0) break; }
+  S.turn=t; enterTurn();
+}
+function endTurn(){ log(`${me().name} ends the turn.`); nextTurn(); }
+function find(id){ for(let pi=0;pi<S.players.length;pi++){ const p=S.players[pi]; for(const z of ["hand","bf","gy","ex","lib"]){ const i=p[z].findIndex(c=>c.id===id); if(i>=0) return {pi,z,i,c:p[z][i]}; } } return null; }
+const ZN = {hand:"hand", bf:"the battlefield", gy:"the graveyard", ex:"exile", lib:"the library"};
+function move(id, toZone, opt={}){
+  const f=find(id); if(!f) return; const c=f.c; S.players[f.pi][f.z].splice(f.i,1);
+  const dest = toZone==="bf" ? (opt.to ?? f.pi) : c.owner;
+  if(c.tok && toZone!=="bf"){ if(!opt.quiet) log(`${c.n} token leaves play.`); return; }
+  if(toZone!=="bf"){ c.tapped=false; c.ctr=0; } else if(f.z!=="bf") c.sick=true;
+  if(toZone==="lib" && !opt.bottom) S.players[dest].lib.unshift(c); else S.players[dest][toZone].push(c);
+  const hidden = (f.z==="hand"||f.z==="lib") && (toZone==="lib"||toZone==="hand");
+  if(!opt.quiet) log(`${me().name}: ${hidden?"a card":c.n} → ${S.players[dest].name}'s ${toZone==="lib"?(opt.bottom?"library bottom":"library top"):ZN[toZone].replace("the ","")}.`);
+}
+function token(name, pi){ const c=inst(name,pi,true); c.sick=true; S.players[pi].bf.push(c); log(`${S.players[pi].name} creates ${name}.`); }
+function life(pi,d){ const p=S.players[pi]; p.life+=d; log(`${p.name} ${d>0?"gains":"loses"} ${Math.abs(d)} life (${p.life}).`); if(p.life<=0) log(`${p.name} is defeated.`); }
+
+/* ---------- combat and computer players ---------- */
+const PRESETS = {
+  crusader:{name:"The Crusader", blurb:"Attacks early and often, and seldom holds anyone back.", t:{zeal:.9,prud:.15,amb:.35,wrath:.3}},
+  abbot:{name:"The Abbot", blurb:"Builds a wall and strikes only when it is safe.", t:{zeal:.25,prud:.9,amb:.65,wrath:.1}},
+  inquisitor:{name:"The Inquisitor", blurb:"Remembers who struck it and goes after them.", t:{zeal:.55,prud:.5,amb:.5,wrath:.95}},
+  mendicant:{name:"The Mendicant", blurb:"Spends every coin on cheap cards and swarms.", t:{zeal:.65,prud:.35,amb:.05,wrath:.2}},
+  scholar:{name:"The Scholar", blurb:"Saves its mana for the greatest card in hand.", t:{zeal:.4,prud:.6,amb:.95,wrath:.2}}
+};
+const TRAITS = [["zeal","Zeal","how readily it attacks"],["prud","Prudence","how many blockers it keeps home"],["amb","Ambition","dearest card first, or many cheap ones"],["wrath","Wrath","turns on whoever last attacked it"]];
+const KW = ["flying","first strike","vigilance","lifelink","deathtouch","trample","haste","defender","reach","menace","hexproof","flash","indestructible","islandwalk"];
+function kws(d){ if(d._k) return d._k; const s=new Set(); for(const line of d.x.split("\n")){ const parts=line.toLowerCase().split(/,\s*/).map(p=>p.trim()); if(parts.every(p=>KW.includes(p))) parts.forEach(p=>s.add(p)); } return d._k=s; }
+const has = (c,k) => kws(DB[c.n]).has(k);
+const isCre = c => isType(DB[c.n],"Creature");
+const pw = c => Math.max(0, +DB[c.n].p.split("/")[0] + c.ctr);
+const tf = c => +DB[c.n].p.split("/")[1] + c.ctr;
+const val = c => isCre(c) ? pw(c)+tf(c)+DB[c.n].v*0.5 : DB[c.n].v+1;
+const alive = () => S.players.filter(p=>p.life>0);
+const foes = pi => S.players.map((_,i)=>i).filter(i=>i!==pi && S.players[i].life>0);
+function canAttack(c){ return isCre(c) && !c.tapped && pw(c)>0 && !has(c,"defender") && (!c.sick || has(c,"haste")); }
+function canBlock(b,a){ return isCre(b) && !b.tapped && (!has(a,"flying") || has(b,"flying") || has(b,"reach")); }
+function kill(c){ move(c.id,"gy",{quiet:true}); }
+
+function resolveCombat(ai, di, pairs){
+  const A=S.players[ai], D=S.players[di], rep=[]; let toPlayer=0, gainA=0, gainD=0; const dead=[];
+  D.lastHit=ai;
+  for(const {a,b} of pairs){
+    if(!has(a,"vigilance")) a.tapped=true;
+    if(!b){ const n=pw(a); toPlayer+=n; if(has(a,"lifelink")) gainA+=n; rep.push(`${a.n} is not blocked and deals ${n} to ${D.name}.`); continue; }
+    let da=0, db=0, dtA=false, dtB=false;
+    const strikeA=()=>{ const p=pw(a); if(p<=0) return; let toB=p; if(has(a,"trample")){ const need=has(a,"deathtouch")?1:Math.max(0,tf(b)-db); toB=Math.min(p,need); toPlayer+=p-toB; } db+=toB; if(has(a,"deathtouch")&&toB>0) dtB=true; if(has(a,"lifelink")) gainA+=p; };
+    const strikeB=()=>{ const p=pw(b); if(p<=0) return; da+=p; if(has(b,"deathtouch")) dtA=true; if(has(b,"lifelink")) gainD+=p; };
+    const deadA=()=>!has(a,"indestructible") && (da>=tf(a) || (dtA&&da>0));
+    const deadB=()=>!has(b,"indestructible") && (db>=tf(b) || (dtB&&db>0));
+    const fa=has(a,"first strike"), fb=has(b,"first strike");
+    if(fa&&!fb){ strikeA(); if(!deadB()) strikeB(); }
+    else if(fb&&!fa){ strikeB(); if(!deadA()) strikeA(); }
+    else { strikeA(); strikeB(); }
+    const xa=deadA(), xb=deadB();
+    rep.push(`${a.n} (${pw(a)}/${tf(a)}) is blocked by ${b.n} (${pw(b)}/${tf(b)}): ${xa&&xb?"both die":xa?a.n+" dies":xb?b.n+" dies":"neither dies"}.`);
+    if(xa) dead.push(a); if(xb) dead.push(b);
+  }
+  rep.forEach(r=>log(r));
+  dead.forEach(kill);
+  if(toPlayer>0) life(di,-toPlayer);
+  if(gainA>0) life(ai,gainA);
+  if(gainD>0) life(di,gainD);
+  if(toPlayer>0) rep.push(`${D.name} takes ${toPlayer} and is at ${D.life}.`);
+  if(D.life<=0) rep.push(`${D.name} is defeated.`);
+  return rep;
+}
+
+function aiBlocks(di, attackers){
+  const D=S.players[di], t=D.ai.t, avail=D.bf.filter(c=>isCre(c)&&!c.tapped);
+  const pairs=attackers.map(a=>({a,b:null}));
+  const dies=(b,a)=>!has(b,"indestructible") && (pw(a)>=tf(b) || (has(a,"deathtouch")&&pw(a)>0));
+  const kills=(b,a)=>!has(a,"indestructible") && (pw(b)>=tf(a) || (has(b,"deathtouch")&&pw(b)>0)) && !(has(a,"first strike")&&!has(b,"first strike")&&dies(b,a));
+  const take=(pr,b)=>{ pr.b=b; avail.splice(avail.indexOf(b),1); };
+  for(const pr of [...pairs].sort((x,y)=>pw(y.a)-pw(x.a))){
+    const c=avail.filter(b=>canBlock(b,pr.a)).sort((x,y)=>val(x)-val(y));
+    let pick=c.find(b=>kills(b,pr.a)&&!dies(b,pr.a));
+    if(!pick && t.prud>0.3) pick=c.find(b=>!dies(b,pr.a));
+    if(!pick && t.prud>0.5) pick=c.find(b=>kills(b,pr.a)&&val(b)<=val(pr.a));
+    if(pick) take(pr,pick);
+  }
+  const incoming=()=>pairs.filter(x=>!x.b).reduce((s,x)=>s+pw(x.a),0);
+  while(incoming()>=D.life && avail.length){
+    const pr=pairs.filter(x=>!x.b && avail.some(b=>canBlock(b,x.a))).sort((x,y)=>pw(y.a)-pw(x.a))[0]; if(!pr) break;
+    take(pr, avail.filter(b=>canBlock(b,pr.a)).sort((x,y)=>val(x)-val(y))[0]);
+  }
+  return pairs;
+}
+
+function pickFoe(pi){
+  const P=S.players[pi], t=P.ai.t;
+  return foes(pi).map(i=>({i, s:(20-S.players[i].life)*(0.3+t.zeal) + (P.lastHit===i ? t.wrath*25 : 0) - S.players[i].bf.filter(isCre).length*(1-t.zeal) + Math.random()*4})).sort((a,b)=>b.s-a.s)[0]?.i;
+}
+function aiAttack(pi){
+  const P=S.players[pi], t=P.ai.t, di=pickFoe(pi); if(di===undefined) return null;
+  const D=S.players[di], can=P.bf.filter(canAttack); if(!can.length) return null;
+  const blockers=D.bf.filter(c=>isCre(c)&&!c.tapped);
+  const through=can.map(pw).sort((a,b)=>b-a).slice(blockers.length).reduce((s,n)=>s+n,0);
+  const allIn = through>=D.life;
+  const threat=foes(pi).reduce((s,i)=>s+S.players[i].bf.filter(isCre).reduce((q,c)=>q+pw(c),0),0);
+  const hold=Math.round(t.prud*Math.min(can.length, threat>=P.life ? can.length : Math.ceil(threat/3)));
+  const stay=new Set(can.filter(c=>!has(c,"vigilance")).sort((a,b)=>tf(b)-tf(a)).slice(0,hold));
+  const att=can.filter(c=>{ if(allIn) return true; if(stay.has(c)) return false;
+    const safe=!blockers.some(b=>canBlock(b,c) && (pw(b)>=tf(c) || has(b,"deathtouch")));
+    return safe || Math.random()<t.zeal*0.8; });
+  return att.length ? {di, att} : null;
+}
+
+/* lands and payment */
+function landCols(c){ const d=DB[c.n]; if(d._lc) return d._lc; const s=new Set(); for(const m of d.x.matchAll(/Add ([^.]*)\./g)) for(const k of m[1].matchAll(/\{([WUBRGC])\}/g)) s.add(k[1]); if(!s.size) s.add("C"); return d._lc=s; }
+function payPlan(P,cost){
+  const free=P.bf.filter(c=>isType(DB[c.n],"Land")&&!c.tapped).sort((a,b)=>landCols(a).size-landCols(b).size);
+  let generic=0; const use=[];
+  for(const p of (cost.match(/\d+|[WUBRG]/g)||[])){
+    if(/\d/.test(p)){ generic+=+p; continue; }
+    const i=free.findIndex(l=>landCols(l).has(p)); if(i<0) return null; use.push(free.splice(i,1)[0]);
+  }
+  if(free.length<generic) return null;
+  return use.concat(free.slice(0,generic));
+}
+
+/* the handful of card effects the computer knows how to carry out */
+const NUM={a:1,an:1,one:1,two:2,three:3};
+function clause(d){ if(isType(d,"Instant")||isType(d,"Sorcery")) return d.x; const m=d.x.match(/When [^\n]*? enters the battlefield, ([^\n]*)/); return m?m[1]:""; }
+function enemyCreatures(pi, f, targeted=true){ const out=[]; for(const i of foes(pi)) for(const c of S.players[i].bf) if(isCre(c) && (!targeted||!has(c,"hexproof")) && (!f||f(c))) out.push(c); return out.sort((a,b)=>val(b)-val(a)); }
+function effect(d, pi, run){
+  const P=S.players[pi], t=P.ai.t, x=clause(d); if(!x) return 0;
+  if(/gets? \+|gain control|counter target|can't block|additional cost|base power|with defender/i.test(x)) return 0;
+  let v=0, m; const say=s=>{ if(run) log(s); };
+  if(/destroy all creatures/i.test(x)){
+    const sum=q=>q.bf.filter(isCre).reduce((s,c)=>s+val(c),0), mine=sum(P), theirs=foes(pi).reduce((s,i)=>s+sum(S.players[i]),0);
+    if(theirs-mine>6){ v+=theirs-mine; if(run){ for(const q of S.players) for(const c of [...q.bf]) if(isCre(c)&&!has(c,"indestructible")) kill(c); say("Every creature is destroyed."); } }
+  }
+  if((m=x.match(/deals (\d+) damage to (any target|target creature)/i))){
+    const n=+m[1], tg=enemyCreatures(pi,c=>tf(c)<=n&&!has(c,"indestructible"))[0];
+    if(tg){ v+=val(tg)+2; if(run){ const own=find(tg.id).pi; say(`${d.n} deals ${n} damage to ${tg.n}, which dies.`); kill(tg); const m2=x.match(/and (\d+) damage to that creature's controller/); if(m2) life(own,-m2[1]); } }
+    else if(m[2].toLowerCase()==="any target"){ const o=pickFoe(pi); if(o!==undefined){ v+=n*(0.4+t.zeal); if(run){ say(`${d.n} deals ${n} damage to ${S.players[o].name}.`); life(o,-n); } } }
+  }
+  if((m=x.match(/deals (\d+) damage to each creature your opponents control/i))){
+    const tg=enemyCreatures(pi,c=>tf(c)<=+m[1]&&!has(c,"indestructible"),false); v+=tg.reduce((s,c)=>s+val(c),0);
+    if(run&&tg.length){ say(`${d.n} destroys ${tg.map(c=>c.n).join(", ")}.`); tg.forEach(kill); }
+  }
+  if((m=x.match(/destroy target ([^.\n]*)/i))){
+    const w=m[1].toLowerCase(); let tg;
+    if(/artifact|enchantment/.test(w) && !/creature/.test(w)){
+      const ok=c=>!isCre(c) && ((/artifact/.test(w)&&isType(DB[c.n],"Artifact")) || (/enchantment/.test(w)&&isType(DB[c.n],"Enchantment"))) && !has(c,"hexproof") && !has(c,"indestructible");
+      tg=foes(pi).flatMap(i=>S.players[i].bf.filter(ok)).sort((a,b)=>val(b)-val(a))[0];
+    } else tg=enemyCreatures(pi,c=>!has(c,"indestructible") && (!/demon or target black/.test(w) || /Demon/.test(DB[c.n].t) || DB[c.n].k.includes("B")))[0];
+    if(tg){ v+=val(tg)+2; if(run){ say(`${d.n} destroys ${tg.n}.`); kill(tg); } }
+  }
+  if(/return target (creature|nonland permanent) to its owner's hand/i.test(x)){
+    const tg=enemyCreatures(pi)[0]; if(tg){ v+=val(tg)*0.6; if(run){ say(`${d.n} returns ${tg.n} to its owner's hand.`); move(tg.id,"hand",{quiet:true}); } }
+  }
+  if((m=x.match(/target creature gets -(\d+)\/-(\d+)/i))){
+    const tg=enemyCreatures(pi,c=>tf(c)<=+m[2]&&!has(c,"indestructible"))[0]; if(tg){ v+=val(tg)+2; if(run){ say(`${d.n} shrinks ${tg.n}, which dies.`); kill(tg); } }
+  }
+  if((m=x.match(/(target opponent|each player) sacrifices a creature/i))){
+    const weakest=i=>S.players[i].bf.filter(isCre).sort((a,b)=>val(a)-val(b))[0];
+    const each=/each/i.test(m[1]), o=pickFoe(pi), who=each?[...foes(pi),pi]:(o===undefined?[]:[o]);
+    const vic=who.map(i=>({i,c:weakest(i)})).filter(q=>q.c);
+    const gain=vic.reduce((s,q)=>s+(q.i===pi?-val(q.c):val(q.c)),0);
+    if(gain>0){ v+=gain+1; if(run){ for(const q of vic){ say(`${S.players[q.i].name} sacrifices ${q.c.n}.`); if(/gain life equal to that creature's toughness/.test(x)&&q.i!==pi) life(pi,tf(q.c)); kill(q.c); } } }
+  }
+  if((m=x.match(/each opponent loses (\d+) life/i))){ v+=+m[1]*foes(pi).length*0.5; if(run) foes(pi).forEach(i=>life(i,-m[1])); }
+  if((m=x.match(/you gain (\d+) life/i))){ v+=+m[1]*(P.life<=10?0.6:0.25); if(run) life(pi,+m[1]); }
+  if((m=x.match(/draw (a|two|three|\d+) cards?/i))){ const n=NUM[m[1].toLowerCase()]||+m[1]; v+=n*1.6; if(run){ if(/^discard a card/i.test(x)&&P.hand.length){ const w=[...P.hand].sort((a,b)=>DB[b.n].v-DB[a.n].v)[0]; move(w.id,"gy",{quiet:true}); } draw(pi,n); } }
+  if(d.rel && d.rel.length && /create/i.test(x)){
+    const each=(d.rel.length===1 && /create two/i.test(x))?2:1; v+=2*each*d.rel.length;
+    if(run) for(const r of d.rel) for(let i=0;i<each;i++) token(r,pi);
+  }
+  if((m=x.match(/return (up to two )?target creature cards? [^.]*from your graveyard to your hand/i))){
+    const g=P.gy.filter(isCre).sort((a,b)=>val(b)-val(a)).slice(0,m[1]?2:1); v+=g.reduce((s,c)=>s+val(c)*0.5,0);
+    if(run) g.forEach(c=>{ say(`${P.name} returns ${c.n} from the graveyard to hand.`); move(c.id,"hand",{quiet:true}); });
+  }
+  if(/return target creature card from your graveyard to the battlefield/i.test(x)){
+    const c=P.gy.filter(isCre).sort((a,b)=>val(b)-val(a))[0]; if(c){ v+=val(c); if(run){ say(`${c.n} returns to the battlefield.`); move(c.id,"bf",{quiet:true}); } }
+  }
+  if((m=x.match(/search your library for (an?|up to two) ([^,.]*?) cards?\b/i))){
+    const w=m[2].toLowerCase();
+    const ok=c=>{ const q=DB[c.n]; return w.includes("basic land")?/Basic Land/.test(q.t): w.includes("legendary creature")?(/Legendary/.test(q.t)&&isType(q,"Creature")): q.t.toLowerCase().includes(w); };
+    const got=P.lib.filter(ok).sort((a,b)=>DB[b.n].v-DB[a.n].v).slice(0,/two/.test(m[1])?2:1); v+=got.length*1.5;
+    if(run){ got.forEach((c,i)=>{ if(i===0&&/onto the battlefield tapped/.test(x)){ move(c.id,"bf",{quiet:true}); c.tapped=true; } else move(c.id,"hand",{quiet:true}); }); if(got.length) say(`${P.name} searches the library and takes ${got.length===1?"a card":"two cards"}.`); shuffle(P.lib); }
+  }
+  return v;
+}
+
+function aiMain(pi){
+  const P=S.players[pi], t=P.ai.t;
+  const lands=P.hand.filter(c=>isType(DB[c.n],"Land"));
+  if(lands.length){
+    const have=new Set(); P.bf.forEach(c=>{ if(isType(DB[c.n],"Land")) landCols(c).forEach(k=>have.add(k)); });
+    const need=new Set(P.hand.flatMap(c=>[...DB[c.n].k]));
+    const slow=l=>/enters the battlefield tapped/.test(DB[l.n].x);
+    const pick=lands.find(l=>[...landCols(l)].some(k=>need.has(k)&&!have.has(k))) || lands.find(l=>!slow(l)) || lands[0];
+    move(pick.id,"bf",{quiet:true}); if(slow(pick)) pick.tapped=true; log(`${P.name} plays ${pick.n}.`);
+  }
+  for(let guard=0; guard<12; guard++){
+    let best=null;
+    for(const c of P.hand){
+      const d=DB[c.n]; if(isType(d,"Land")) continue;
+      const plan=payPlan(P,d.c); if(!plan) continue;
+      const spell=isType(d,"Instant")||isType(d,"Sorcery"); let base;
+      if(spell){ base=effect(d,pi,false); if(base<1.5) continue; }
+      else if(/Aura/.test(d.t)) continue;
+      else if(/Equipment/.test(d.t)) base=0.5;
+      else base=(d.p ? +d.p.split("/")[0] + +d.p.split("/")[1] : 2) + d.v*0.5 + effect(d,pi,false);
+      const s=t.amb*base + (1-t.amb)*3*base/(d.v+1) + Math.random()*0.3;
+      if(!best||s>best.s) best={c,d,plan,s,spell};
+    }
+    if(!best) break;
+    best.plan.forEach(l=>l.tapped=true);
+    log(`${P.name} casts ${best.d.n}.`);
+    move(best.c.id, best.spell?"gy":"bf", {quiet:true});
+    effect(best.d,pi,true);
+  }
+}
+function runAI(){
+  const pi=S.turn; S.view="ai"; upkeep(); aiMain(pi);
+  const a=aiAttack(pi);
+  if(a){
+    const D=S.players[a.di];
+    log(`${me().name} attacks ${D.name} with ${a.att.map(c=>c.n).join(", ")}.`);
+    if(D.ai) resolveCombat(pi,a.di,aiBlocks(a.di,a.att));
+    else { S.pend={ai:pi,di:a.di,att:a.att.map(c=>c.id),blocks:{}}; S.sheet={kind:"block"}; return render(); }
+  }
+  aiEnd();
+}
+function aiEnd(){
+  const P=me();
+  while(P.hand.length>7){ const w=[...P.hand].sort((a,b)=>DB[b.n].v-DB[a.n].v)[0]; move(w.id,"gy",{quiet:true}); log(`${P.name} discards a card.`); }
+  render();
+}
+
+/* ---------- views ---------- */
+function tile(c, o={}){
+  const d=DB[c.n||c]; const i=o.inst;
+  return `<button class="tile ${frame(d)} ${i&&i.tapped?"tapped":""} ${o.cls||""}" data-act="${o.act||"card"}" data-id="${i?i.id:""}" data-n="${esc(d.n)}" aria-label="${esc(d.n)}">
+    <span class="row spread" style="gap:2px;flex-wrap:nowrap;align-items:flex-start"><span class="tn">${esc(d.n)}</span></span>
+    <span>${pips(d.c)}</span><span class="tt">${esc(d.t.replace("Legendary ","").replace("Token ",""))}</span>
+    <span class="tx">${o.text===false?"":esc(d.x.split("\n")[0]).slice(0,60)}</span>
+    ${d.p?`<span class="pt">${i&&i.ctr?ptWith(d.p,i.ctr):d.p}</span>`:""}${i&&i.ctr?`<span class="ctr">${i.ctr>0?"+":""}${i.ctr}/${i.ctr>0?"+":""}${i.ctr}</span>`:""}</button>`;
+}
+function ptWith(pt,ctr){ const [a,b]=pt.split("/").map(Number); return (a+ctr)+"/"+(b+ctr); }
+function fullCard(d){
+  const u=artUrl(d);
+  return `<div class="card ${frame(d)}"><div class="hd"><span>${esc(d.n)}</span><span>${pips(d.c)}</span></div>
+  <div class="art">${u?`<img src="${esc(u)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('✠'))">`:"✠"}</div>
+  <div class="ty"><span>${esc(d.t)}</span><span>${({c:"Common",u:"Uncommon",r:"Rare",m:"Mythic",t:"Token"})[d.r]}</span></div>
+  <div class="tx">${rules(d.x)||'<span style="opacity:.6">No rules text.</span>'}</div>
+  ${d.p?`<div class="ft"><b>${d.p}</b></div>`:""}</div>`;
+}
+function vHome(){
+  const n=CARDS.filter(c=>!c.tok).length;
+  return `<div class="col" style="gap:6px"><h3>A hot-seat card table</h3><h1>Communion of Saints</h1>
+  <p class="mute">${n} cards of saints, angels, sacraments and holy places. Two to four seats, each a person or a computer with its own temperament. People share this device and pass it at the end of each turn.</p></div>
+  <div class="row"><button class="primary" data-act="go" data-v="setup">New game</button><button data-act="browse">Browse all cards</button></div>
+  <div class="panel"><h2>How it plays</h2><ul>
+  <li>Each player gets a 40-card deck built from the colours they choose, 20 life and seven cards.</li>
+  <li>The table moves the cards; the players keep the rules. Tap your lands, play your card, and adjust life yourselves, as at a real table.</li>
+  <li>Tap any card to read it and to move, tap or put counters on it.</li>
+  <li>Use Attack to fight. The table works out blocks and damage from power, toughness, counters and keywords; all other card text is yours to apply.</li>
+  <li>Computer players pay mana, cast what they can, attack and block. They carry out simple effects themselves and leave the subtler text alone.</li>
+  <li>Reduce every other player to 0 life to win.</li></ul></div>
+  <div class="panel"><h2>The five colours</h2>${Object.keys(COLN).map(k=>`<div class="row" style="flex-wrap:nowrap"><span class="pip ${k}">${k}</span><span><b>${COLN[k]}</b> <span class="mute">${COLTHEME[k]}</span></span></div>`).join("")}</div>`;
+}
+function vSetup(){
+  const st=S.setup;
+  return `<div class="row spread"><h1>New game</h1><button data-act="go" data-v="home">Back</button></div>
+  <div class="panel"><h2>Players</h2><div class="chips">${[2,3,4].map(n=>`<button class="chip ${st.n===n?"on":""}" data-act="np" data-n="${n}">${n} players</button>`).join("")}</div></div>
+  ${st.seats.slice(0,st.n).map((s,i)=>`<div class="panel"><div class="row"><label for="nm${i}" class="mute">Seat ${i+1}</label><input id="nm${i}" data-seat="${i}" value="${esc(s.name)}" maxlength="18" style="flex:1">
+  <button class="chip small ${s.kind!=="ai"?"on":""}" data-act="kind" data-seat="${i}" data-k="human">Person</button><button class="chip small ${s.kind==="ai"?"on":""}" data-act="kind" data-seat="${i}" data-k="ai">Computer</button></div>
+  ${s.kind==="ai"?`<div class="chips">${Object.entries(PRESETS).map(([k,p])=>`<button class="chip small ${s.preset===k?"on":""}" data-act="preset" data-seat="${i}" data-k="${k}">${p.name}</button>`).join("")}</div>
+  <p class="mute">${PRESETS[s.preset].blurb}</p>
+  ${TRAITS.map(([k,l,h])=>`<div class="trait"><label for="tr${i}${k}"><b>${l}</b> <span class="mute">${h}</span></label><input type="range" id="tr${i}${k}" min="0" max="100" value="${Math.round((s.t||PRESETS[s.preset].t)[k]*100)}" data-tr="${i}:${k}"></div>`).join("")}`:""}
+  <div class="chips">${Object.keys(COLN).map(k=>`<button class="chip ${s.cols.includes(k)?"on":""}" data-act="col" data-seat="${i}" data-k="${k}">${COLN[k]}</button>`).join("")}</div>
+  <p class="mute">${[...s.cols].map(k=>COLTHEME[k]).join(" and ")}. Choose one or two colours.</p></div>`).join("")}
+  <div class="row"><button class="primary" data-act="start">Deal the cards</button></div>`;
+}
+function vCurtain(){
+  const p=me();
+  return `<div class="curtain"><h3>Round ${S.round}</h3><h1>Pass the device to ${esc(p.name)}</h1>
+  <p class="mute">Everyone else, look away. ${esc(p.name)}'s hand is shown next.</p>
+  <button class="primary" data-act="begin">I am ${esc(p.name)}. Begin my turn</button></div>`;
+}
+function playerHead(p,pi,mine){
+  return `<div class="row spread"><div class="row"><h2>${esc(p.name)}</h2>${p.ai?'<span class="mute">computer</span>':""}${p.life<=0?'<span class="rub">defeated</span>':""}</div>
+  <div class="row" style="flex-wrap:nowrap"><button class="small" data-act="life" data-p="${pi}" data-d="-1" aria-label="Lose 1 life">−</button><span class="life num">${p.life}</span><button class="small" data-act="life" data-p="${pi}" data-d="1" aria-label="Gain 1 life">+</button></div></div>
+  <div class="row mute num" style="font-size:16px"><span>Hand ${p.hand.length}</span><span>Library ${p.lib.length}</span>
+  <button class="small" data-act="zone" data-p="${pi}" data-z="gy">Graveyard ${p.gy.length}</button><button class="small" data-act="zone" data-p="${pi}" data-z="ex">Exile ${p.ex.length}</button></div>`;
+}
+function field(p){
+  const lands=p.bf.filter(c=>isType(DB[c.n],"Land")), rest=p.bf.filter(c=>!isType(DB[c.n],"Land"));
+  if(!p.bf.length) return `<p class="mute">Nothing on the battlefield.</p>`;
+  return (rest.length?`<div class="strip">${rest.map(c=>tile(c,{inst:c})).join("")}</div>`:"")+(lands.length?`<div class="strip">${lands.map(c=>tile(c,{inst:c,text:false})).join("")}</div>`:"");
+}
+function vGame(){
+  const p=me(), pi=S.turn;
+  const others=S.players.map((o,i)=>i===pi?"":`<div class="panel ${o.life<=0?"dead":""}">${playerHead(o,i)}${field(o)}</div>`).join("");
+  return `<div class="row spread"><h3>Round ${S.round} · ${esc(p.name)}'s turn</h3><div class="row"><button class="small" data-act="browse">Cards</button><button class="small" data-act="showlog">Log</button><button class="small danger" data-act="quit">Quit</button></div></div>
+  ${alive().length<=1?`<div class="panel"><h2>${esc((alive()[0]||p).name)} wins</h2><button class="primary" data-act="end">See the result</button></div>`:""}
+  ${others}
+  <div class="panel you">${playerHead(p,pi,true)}<div class="zonehd"><h3>Your battlefield</h3><button class="small" data-act="untap">Untap all</button></div>${field(p)}</div>
+  <div class="col"><div class="zonehd"><h3>Your hand</h3><span class="mute">Tap a card to play it</span></div>
+  ${p.hand.length?`<div class="strip">${p.hand.map(c=>tile(c,{inst:c})).join("")}</div>`:`<p class="mute">Your hand is empty.</p>`}</div>
+  <div class="bar"><button data-act="draw">Draw</button><button data-act="attack">Attack</button><button data-act="tokens">Token</button><button data-act="library">Library</button><button data-act="mull">Mulligan</button><button class="primary" data-act="end">End turn</button></div>`;
+}
+function vAi(){
+  const p=me(), over=alive().length<=1;
+  return `<div class="row spread"><h3>Round ${S.round} · computer's turn</h3><div class="row"><button class="small" data-act="browse">Cards</button><button class="small" data-act="showlog">Log</button><button class="small danger" data-act="quit">Quit</button></div></div>
+  <div class="panel you"><h2>${esc(p.name)}</h2><p class="mute">${esc(PRESETS[p.ai.preset].blurb)}</p><div class="log">${S.turnLog.map(l=>`<span>${esc(l)}</span>`).join("")}</div></div>
+  ${S.players.map((o,i)=>`<div class="panel ${o.life<=0?"dead":""}">${playerHead(o,i)}${field(o)}</div>`).join("")}
+  <div class="bar"><button class="primary" data-act="aicont">${over?"See the result":"Continue"}</button></div>`;
+}
+function vOver(){
+  const w=alive()[0];
+  return `<div class="curtain"><h3>After ${S.round} ${S.round===1?"round":"rounds"}</h3><h1>${w?esc(w.name)+" wins":"No one is left standing"}</h1>
+  <div class="row"><button class="primary" data-act="go" data-v="setup">New game</button><button data-act="showlog">Read the log</button></div></div>`;
+}
+function vBrowse(){
+  const b=S.browse; const q=b.q.toLowerCase();
+  const list=CARDS.filter(c=>(!q||(c.n+" "+c.t+" "+c.x).toLowerCase().includes(q)) && (!b.col||(b.col==="M"?c.k.length>1:b.col==="N"?c.k==="":c.k===b.col)) && (!b.type||(b.type==="Token"?c.tok:(!c.tok&&isType(c,b.type)))));
+  return `<div class="row spread"><h1>All cards</h1><button data-act="go" data-v="${b.back}">Back</button></div>
+  <div class="row"><input id="q" type="search" placeholder="Search name, type or rules" value="${esc(b.q)}" style="flex:1" aria-label="Search cards">
+  <select id="ty" aria-label="Card type">${["","Creature","Instant","Sorcery","Enchantment","Artifact","Land","Token"].map(t=>`<option value="${t}" ${b.type===t?"selected":""}>${t||"Every type"}</option>`).join("")}</select></div>
+  <div class="chips">${[["","All"],["W","White"],["U","Blue"],["B","Black"],["R","Red"],["G","Green"],["M","Gold"],["N","Colourless"]].map(([k,l])=>`<button class="chip small ${b.col===k?"on":""}" data-act="bcol" data-k="${k}">${l}</button>`).join("")}</div>
+  <p class="mute num" id="count">${list.length} of ${CARDS.length} shown</p>
+  <div class="wrapgrid" id="grid">${list.map(c=>tile(c,{act:"view"})).join("")}</div>`;
+}
+
+/* ---------- sheets ---------- */
+function sheetCard(id){
+  const f=find(id); if(!f) return ""; const d=DB[f.c.n], c=f.c, own=S.players[f.pi], mine=f.pi===S.turn;
+  const A=(act,label,cls="",extra="")=>`<button class="${cls}" data-act="${act}" data-id="${id}" ${extra}>${label}</button>`;
+  let acts=[];
+  if(f.z==="hand"){
+    const spell=isType(d,"Instant")||isType(d,"Sorcery");
+    acts.push(spell?A("mv","Cast, then to graveyard","primary",'data-z="gy"'):A("mv",isType(d,"Land")?"Play land":"Play to battlefield","primary",'data-z="bf"'));
+    if(spell) acts.push(A("mv","Put on battlefield","",'data-z="bf"'));
+    acts.push(A("mv","Discard","",'data-z="gy"'),A("mv","Exile","",'data-z="ex"'),A("mv","Top of library","",'data-z="lib"'),A("mv","Bottom of library","",'data-z="lib" data-b="1"'));
+  } else if(f.z==="bf"){
+    acts.push(A("tap",c.tapped?"Untap":"Tap","primary"),A("ctr","Add +1/+1 counter","",'data-d="1"'),A("ctr","Add −1/−1 counter","",'data-d="-1"'));
+    (d.rel||[]).forEach(t=>acts.push(`<button data-act="mk" data-n="${esc(t)}" data-p="${f.pi}">Create ${esc(t)}</button>`));
+    acts.push(A("mv","To graveyard","",'data-z="gy"'),A("mv","Exile","",'data-z="ex"'),A("mv","Return to hand","",'data-z="hand"'),A("mv","Top of library","",'data-z="lib"'));
+    if(!mine) acts.push(A("ctl","Take control","",`data-p="${S.turn}"`));
+    else if(c.owner!==f.pi) acts.push(A("ctl","Give back to owner","",`data-p="${c.owner}"`));
+  } else {
+    acts.push(A("mv","Return to hand","primary",'data-z="hand"'),A("mv","Put on battlefield","",'data-z="bf"'));
+    if(f.z!=="gy") acts.push(A("mv","To graveyard","",'data-z="gy"'));
+    if(f.z!=="ex") acts.push(A("mv","Exile","",'data-z="ex"'));
+    acts.push(A("mv","Top of library","",'data-z="lib"'),A("mv","Bottom of library","",'data-z="lib" data-b="1"'));
+  }
+  return `<div class="row spread"><h3>${esc(own.name)} · ${ZN[f.z].replace("the ","")}${c.ctr?` · ${c.ctr>0?"+":""}${c.ctr} counters`:""}</h3><button class="small" data-act="close">Close</button></div>${fullCard(d)}<div class="acts">${acts.join("")}</div>`;
+}
+function sheetView(n){ return `<div class="row spread"><h3>Card</h3><button class="small" data-act="close">Close</button></div>${fullCard(DB[n])}`; }
+function sheetZone(pi,z){ const p=S.players[pi]; return `<div class="row spread"><h2>${esc(p.name)}'s ${z==="gy"?"graveyard":"exile"}</h2><button class="small" data-act="close">Close</button></div>${p[z].length?`<div class="wrapgrid">${p[z].map(c=>tile(c,{inst:c})).join("")}</div>`:`<p class="mute">Empty.</p>`}`; }
+function sheetTokens(){ return `<div class="row spread"><h2>Create a token</h2><button class="small" data-act="close">Close</button></div><div class="wrapgrid">${CARDS.filter(c=>c.tok).map(c=>tile(c,{act:"mk"})).join("")}</div>`; }
+function sheetLibrary(){
+  const p=me(); const L=S.sheet;
+  let body="";
+  if(L.mode==="top") body=`<h3>Top ${Math.min(3,p.lib.length)} cards, top first</h3><div class="wrapgrid">${p.lib.slice(0,3).map(c=>tile(c,{inst:c})).join("")}</div>`;
+  if(L.mode==="search") body=`<h3>Whole library. It is shuffled when you close this.</h3><div class="wrapgrid">${[...p.lib].sort((a,b)=>a.n.localeCompare(b.n)).map(c=>tile(c,{inst:c})).join("")}</div>`;
+  return `<div class="row spread"><h2>Your library · ${p.lib.length}</h2><button class="small" data-act="closelib">Close</button></div>
+  <div class="acts"><button data-act="lib" data-m="top">Look at top three</button><button data-act="lib" data-m="search">Search library</button><button data-act="shuf">Shuffle</button></div>${body}`;
+}
+function sheetAttack(){
+  const sh=S.sheet, p=me(), opp=foes(S.turn); if(!opp.includes(sh.di)) sh.di=opp[0];
+  const can=p.bf.filter(canAttack);
+  return `<div class="row spread"><h2>Declare attackers</h2><button class="small" data-act="close">Cancel</button></div>
+  ${opp.length>1?`<div class="chips">${opp.map(i=>`<button class="chip ${sh.di===i?"on":""}" data-act="atkdef" data-p="${i}">Attack ${esc(S.players[i].name)}</button>`).join("")}</div>`:opp.length?`<p class="mute">Attacking ${esc(S.players[opp[0]].name)}.</p>`:""}
+  ${can.length&&opp.length?`<div class="wrapgrid">${can.map(c=>tile(c,{inst:c,act:"atksel",cls:sh.sel.includes(c.id)?"sel":""})).join("")}</div><p class="mute">Tap each creature that attacks. A creature that arrived this turn cannot attack unless it has haste.</p>`:`<p class="mute">You have no creature able to attack.</p>`}
+  <div class="acts"><button class="primary" data-act="atkgo" ${sh.sel.length?"":"disabled"}>Attack with ${sh.sel.length}</button></div>`;
+}
+function sheetBlock(){
+  const pd=S.pend; if(!pd) return ""; const A=S.players[pd.ai], D=S.players[pd.di], mine=D.bf.filter(c=>isCre(c)&&!c.tapped);
+  return `${S.players.filter(p=>!p.ai).length>1?`<h3>Pass the device to ${esc(D.name)}</h3>`:""}<h2>${esc(A.name)} attacks ${esc(D.name)}</h2>
+  <p class="mute">Choose a blocker for each attacker, or let it through. A creature can block one attacker.</p>
+  ${pd.att.map(id=>{ const a=find(id).c, opts=mine.filter(b=>canBlock(b,a));
+    return `<div class="panel inner"><div class="row spread"><b>${esc(a.n)} ${pw(a)}/${tf(a)}</b><span class="mute">${[...kws(DB[a.n])].join(", ")}</span></div>
+    <select data-att="${id}" id="bl${id}" aria-label="Blocker for ${esc(a.n)}"><option value="">No block</option>${opts.map(b=>`<option value="${b.id}" ${pd.blocks[id]==b.id?"selected":""}>${esc(b.n)} ${pw(b)}/${tf(b)}</option>`).join("")}</select></div>`; }).join("")}
+  <div class="acts"><button class="primary" data-act="blockgo">Resolve combat</button></div>`;
+}
+function sheetReport(){ return `<h2>Combat</h2><div class="log">${S.sheet.lines.map(l=>`<span>${esc(l)}</span>`).join("")}</div><div class="acts"><button class="primary" data-act="close">${esc(S.sheet.label||"Close")}</button></div>`; }
+function sheetLog(){ return `<div class="row spread"><h2>Game log</h2><button class="small" data-act="close">Close</button></div><div class="log">${S.log.map(l=>`<span>${esc(l)}</span>`).join("")}</div>`; }
+function sheetConfirm(){ return `<h2>${esc(S.sheet.title)}</h2><p class="mute">${esc(S.sheet.text)}</p><div class="acts"><button class="danger" data-act="${S.sheet.yes}">${esc(S.sheet.label)}</button><button data-act="close">Cancel</button></div>`; }
+
+function render(){
+  const v={home:vHome,setup:vSetup,curtain:vCurtain,game:vGame,browse:vBrowse,ai:vAi,over:vOver}[S.view];
+  document.getElementById("app").innerHTML=v();
+  const sh=S.sheet, el=document.getElementById("sheet");
+  if(!sh){ el.innerHTML=""; return; }
+  const inner={card:()=>sheetCard(sh.id),view:()=>sheetView(sh.n),zone:()=>sheetZone(sh.p,sh.z),tokens:sheetTokens,library:sheetLibrary,log:sheetLog,confirm:sheetConfirm,attack:sheetAttack,block:sheetBlock,report:sheetReport}[sh.kind]();
+  if(!inner){ S.sheet=null; el.innerHTML=""; return; }
+  el.innerHTML=`<div class="sheetbg ${sh.solid?"solid":""}" data-act="bg"><div class="sheet" role="dialog" aria-modal="true">${inner}</div></div>`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e=>{
+  const t=e.target.closest("[data-act]"); if(!t) return;
+  const a=t.dataset.act, d=t.dataset;
+  if(a==="bg"){ if(e.target!==t || S.sheet.kind==="block") return; if(S.sheet&&S.sheet.kind==="library"&&S.sheet.mode==="search"){ shuffle(me().lib); log(`${me().name} shuffles.`);} S.sheet=null; return render(); }
+  switch(a){
+    case "go": S.view=d.v; S.sheet=null; break;
+    case "browse": S.browse.back = S.view==="browse" ? S.browse.back : S.view; S.view="browse"; S.sheet=null; break;
+    case "np": S.setup.n=+d.n; break;
+    case "col": { const s=S.setup.seats[+d.seat]; if(s.cols.includes(d.k)){ if(s.cols.length>1) s.cols=s.cols.replace(d.k,""); } else s.cols=(s.cols.length>=2?s.cols.slice(1):s.cols)+d.k; s.cols=[..."WUBRG"].filter(k=>s.cols.includes(k)).join(""); break; }
+    case "start": return startGame();
+    case "begin": return beginTurn();
+    case "end": return endTurn();
+    case "life": life(+d.p,+d.d); break;
+    case "draw": draw(S.turn,1); break;
+    case "untap": me().bf.forEach(c=>c.tapped=false); log(`${me().name} untaps everything.`); break;
+    case "mull": S.sheet={kind:"confirm",title:"Mulligan?",text:"Your hand is shuffled into your library and you draw seven new cards.",yes:"mullyes",label:"Shuffle and redraw"}; break;
+    case "mullyes": { const p=me(); p.lib.push(...p.hand); p.hand=[]; shuffle(p.lib); draw(S.turn,7,true); log(`${p.name} takes a mulligan.`); S.sheet=null; break; }
+    case "quit": S.sheet={kind:"confirm",title:"Quit this game?",text:"The game is not saved.",yes:"quityes",label:"Quit to the title page"}; break;
+    case "quityes": S.sheet=null; S.view="home"; break;
+    case "card": if(d.id) S.sheet={kind:"card",id:+d.id,ret:S.sheet&&S.sheet.kind!=="card"?S.sheet:null}; break;
+    case "view": S.sheet={kind:"view",n:d.n}; break;
+    case "zone": S.sheet={kind:"zone",p:+d.p,z:d.z}; break;
+    case "tokens": S.sheet={kind:"tokens"}; break;
+    case "mk": token(d.n, d.p!==undefined?+d.p:S.turn); S.sheet=null; break;
+    case "library": S.sheet={kind:"library",mode:""}; break;
+    case "lib": S.sheet={kind:"library",mode:d.m}; if(d.m==="top") log(`${me().name} looks at the top of the library.`); else log(`${me().name} searches the library.`); break;
+    case "shuf": shuffle(me().lib); log(`${me().name} shuffles.`); S.sheet={kind:"library",mode:""}; break;
+    case "closelib": if(S.sheet.mode==="search"){ shuffle(me().lib); log(`${me().name} shuffles.`);} S.sheet=null; break;
+    case "showlog": S.sheet={kind:"log"}; break;
+    case "close": S.sheet = S.sheet&&S.sheet.ret ? S.sheet.ret : null; break;
+    case "tap": { const f=find(+d.id); f.c.tapped=!f.c.tapped; log(`${me().name} ${f.c.tapped?"taps":"untaps"} ${f.c.n}.`); S.sheet=null; break; }
+    case "ctr": { const f=find(+d.id); f.c.ctr+=+d.d; log(`${f.c.n} gets a ${+d.d>0?"+1/+1":"−1/−1"} counter.`); break; }
+    case "mv": { const ret=S.sheet&&S.sheet.ret; move(+d.id,d.z,{bottom:!!d.b}); S.sheet=ret||null; break; }
+    case "ctl": { const f=find(+d.id); S.players[f.pi].bf.splice(f.i,1); S.players[+d.p].bf.push(f.c); log(`${S.players[+d.p].name} takes control of ${f.c.n}.`); S.sheet=null; break; }
+    case "bcol": S.browse.col=d.k; break;
+    case "kind": { const s=S.setup.seats[+d.seat], isPreset=Object.values(PRESETS).some(p=>p.name===s.name); s.kind=d.k;
+      if(d.k==="ai"){ s.t={...PRESETS[s.preset].t}; if(/^Player \d$/.test(s.name)||isPreset) s.name=PRESETS[s.preset].name; }
+      else if(isPreset) s.name="Player "+(+d.seat+1); break; }
+    case "preset": { const s=S.setup.seats[+d.seat]; if(Object.values(PRESETS).some(p=>p.name===s.name)) s.name=PRESETS[d.k].name; s.preset=d.k; s.t={...PRESETS[d.k].t}; break; }
+    case "aicont": return nextTurn();
+    case "attack": S.sheet={kind:"attack",di:null,sel:[]}; break;
+    case "atkdef": S.sheet.di=+d.p; break;
+    case "atksel": { const sel=S.sheet.sel, id=+d.id, i=sel.indexOf(id); if(i>=0) sel.splice(i,1); else sel.push(id); break; }
+    case "atkgo": { const sh=S.sheet; if(!sh.sel.length) break; const att=sh.sel.map(id=>find(id).c), D=S.players[sh.di];
+      log(`${me().name} attacks ${D.name} with ${att.map(c=>c.n).join(", ")}.`);
+      if(D.ai) S.sheet={kind:"report",lines:resolveCombat(S.turn,sh.di,aiBlocks(sh.di,att))};
+      else { S.pend={ai:S.turn,di:sh.di,att:sh.sel.slice(),blocks:{}}; S.sheet={kind:"block",solid:true}; }
+      break; }
+    case "blockgo": { const pd=S.pend, used=new Set();
+      const pairs=pd.att.map(id=>{ const a=find(id).c; let b=null; const bid=pd.blocks[id]; if(bid&&!used.has(+bid)){ const f=find(+bid); if(f&&f.z==="bf"&&f.pi===pd.di){ b=f.c; used.add(+bid); } } return {a,b}; });
+      const lines=resolveCombat(pd.ai,pd.di,pairs), byAI=!!S.players[pd.ai].ai; S.pend=null;
+      S.sheet={kind:"report",lines,solid:!byAI,label:byAI?"Close":"Hand the device back to "+S.players[S.turn].name};
+      if(byAI) return aiEnd(); break; }
+  }
+  render();
+});
+document.addEventListener("input", e=>{
+  const t=e.target;
+  if(t.dataset.seat!==undefined && t.tagName==="INPUT"){ S.setup.seats[+t.dataset.seat].name=t.value; return; }
+  if(t.dataset.tr){ const [i,k]=t.dataset.tr.split(":"); const s=S.setup.seats[+i]; if(!s.t) s.t={...PRESETS[s.preset].t}; s.t[k]=+t.value/100; return; }
+  if(t.dataset.att){ if(S.pend) S.pend.blocks[t.dataset.att]=t.value; return; }
+  if(t.id==="q"||t.id==="ty"){ if(t.id==="q") S.browse.q=t.value; else S.browse.type=t.value; const pos=t.selectionStart; render(); if(t.id==="q"){ const q=document.getElementById("q"); q.focus(); try{ q.setSelectionRange(pos,pos); }catch(_){} } }
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && S.sheet && S.sheet.kind!=="block"){ S.sheet=null; render(); } });
+render();
+</script>
+</body>
+</html>

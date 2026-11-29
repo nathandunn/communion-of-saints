@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communion of Saints Tabletop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one phone-width column; the table is three stacked bands (opponents, your field, your hand) with a fixed action bar. One visual world: lapis night, vellum cards, gold leaf, vermilion rubric. */
+:root{
+  color-scheme: dark;
+  --lapis:#131c3a; --lapis-2:#1d2a55; --lapis-3:#2a3a70;
+  --vellum:#efe4c8; --ink:#2a2016;
+  --gold:#d9b25c; --rubric:#c8452f; --mute:#a9b2d1;
+  --display:"Cinzel", "Trajan Pro", Georgia, serif;
+  --body:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --W:#e9dcae; --U:#8fbfe6; --B:#8a7f96; --R:#e3907a; --G:#93c690; --M:#d9b25c; --N:#b9b3a6; --L:#c7ab84;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--lapis);color:var(--vellum);font-family:var(--body);font-size:18px;line-height:1.3}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--vellum);border-radius:6px;padding:8px 12px;min-height:40px}
+button:hover{background:var(--lapis-3)}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.primary{background:var(--gold);color:var(--ink);font-weight:700}
+button.primary:hover{background:#e8c777}
+button.danger{border-color:var(--rubric);color:#f0a898}
+button.small{min-height:32px;padding:3px 9px;font-size:16px}
+button.on{background:var(--gold);color:var(--ink)}
+input,select{background:var(--lapis-2);border:1px solid var(--lapis-3);border-radius:6px;padding:8px 10px;min-height:40px;min-width:0}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:.03em}
+h1{font-size:30px;color:var(--gold)} h2{font-size:20px;color:var(--gold)} h3{font-size:15px;color:var(--mute);font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+p{margin:0}
+#app{max-width:720px;margin:0 auto;min-height:100%;padding:16px 16px 96px;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spread{justify-content:space-between}
+.col{display:flex;flex-direction:column;gap:10px}
+.panel{background:var(--lapis-2);border:1px solid var(--lapis-3);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.mute{color:var(--mute)} .rub{color:#f0a898}
+.num{font-variant-numeric:tabular-nums}
+/* tiles */
+.strip{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;min-height:20px;scroll-snap-type:x proximity}
+.wrapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.tile{flex:0 0 auto;width:98px;height:132px;border-radius:7px;background:var(--vellum);color:var(--ink);border:3px solid var(--N);padding:4px 5px;display:flex;flex-direction:column;gap:2px;text-align:left;position:relative;overflow:hidden;scroll-snap-align:start;min-height:0;font-size:13px;line-height:1.1}
+.tile:hover{background:#f7efd9}
+.wrapgrid .tile{width:auto}
+.tile .tn{font-weight:700;font-size:13.5px;overflow-wrap:anywhere}
+.tile .tt{font-size:11.5px;font-style:italic;opacity:.8}
+.tile .tx{font-size:11px;opacity:.85;overflow:hidden;flex:1}
+.tile .pt{position:absolute;right:3px;bottom:2px;background:var(--ink);color:var(--vellum);border-radius:4px;padding:0 5px;font-weight:700;font-size:13px}
+.tile .ctr{position:absolute;left:3px;bottom:2px;background:var(--rubric);color:#fff;border-radius:4px;padding:0 5px;font-weight:700;font-size:13px}
+.tile.tapped{transform:rotate(7deg) translateY(4px);opacity:.62}
+.tile.tapped::after{content:"TAPPED";position:absolute;top:44%;left:0;right:0;text-align:center;font-family:var(--display);font-size:12px;color:var(--rubric);background:rgba(239,228,200,.9)}
+.fW{border-color:var(--W)} .fU{border-color:var(--U)} .fB{border-color:var(--B)} .fR{border-color:var(--R)} .fG{border-color:var(--G)} .fM{border-color:var(--M)} .fN{border-color:var(--N)} .fL{border-color:var(--L)}
+.pips{display:inline-flex;gap:2px;vertical-align:middle}
+.pip{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:50%;font-size:.72em;font-weight:700;font-family:Georgia,serif;color:#1c1408;background:var(--N);border:1px solid rgba(0,0,0,.35);line-height:1}
+.pip.W{background:var(--W)} .pip.U{background:var(--U)} .pip.B{background:var(--B)} .pip.R{background:var(--R)} .pip.G{background:var(--G)}
+/* full card */
+.card{background:var(--vellum);color:var(--ink);border:6px solid var(--N);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;max-width:340px;width:100%;margin:0 auto}
+.card .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-family:var(--display);font-weight:700;font-size:17px}
+.card .art{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,var(--lapis-3),var(--lapis));display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:var(--display);font-size:54px}
+.card .art img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.card .ty{font-style:italic;font-weight:700;border-top:1px solid rgba(0,0,0,.25);border-bottom:1px solid rgba(0,0,0,.25);padding:3px 0;display:flex;justify-content:space-between;gap:8px}
+.card .tx{white-space:pre-line;font-size:17px;line-height:1.25}
+.card .ft{display:flex;justify-content:flex-end}
+.card .ft b{background:var(--ink);color:var(--vellum);border-radius:6px;padding:1px 10px;font-size:19px}
+/* players */
+.life{font-family:var(--display);font-size:26px;color:var(--gold);min-width:2ch;text-align:center}
+.you{border-color:var(--gold)}
+.dead{opacity:.55}
+.zonehd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+/* bars and sheets */
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(13,19,42,.97);border-top:1px solid var(--gold);padding:8px 12px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;z-index:5}
+.sheetbg{position:fixed;inset:0;background:rgba(5,8,20,.72);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--lapis-2);border:1px solid var(--gold);border-bottom:none;border-radius:14px 14px 0 0;width:100%;max-width:720px;max-height:92%;overflow-y:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:12px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.sheetbg.solid{background:var(--lapis)}
+.tile.sel{outline:4px solid var(--gold);outline-offset:-1px;box-shadow:0 0 0 2px var(--rubric)}
+.panel.inner{background:var(--lapis)}
+.trait{display:flex;flex-direction:column;gap:2px}
+input[type=range]{padding:0;min-height:28px;width:100%;accent-color:var(--gold);border:none;background:transparent}
+button:disabled{opacity:.45;cursor:default}
+.curtain{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:40px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border-radius:999px;min-height:36px;padding:4px 12px}
+.log{font-size:16px;display:flex;flex-direction:column;gap:3px}
+ul{margin:0;padding-left:20px}
+@media (prefers-reduced-motion:no-preference){.tile{transition:transform .12s,opacity .12s}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet"></div>
+<script>
+const CARDS = [{"n":"St. Peter, Keeper of the Keys","c":"2WW","t":"Legendary Creature — Human Apostle Cleric","p":"3/4","r":"m","x":"Vigilance\nOther Clerics you control get +1/+1.\nBinding and Loosing — {1}{W}, {T}: Tap or untap target creature.","k":"W","v":4,"a":"Pope-peter pprubens.jpg","rel":[]},{"n":"St. Michael the Archangel","c":"3WW","t":"Legendary Creature — Angel","p":"5/5","r":"m","x":"Flying, first strike, vigilance\nWhen St. Michael the Archangel enters the battlefield, destroy target Demon or target black creature.","k":"W","v":5,"a":"Raffaello e Giulio Romano San Michele sconfigge Satana.jpg","rel":[]},{"n":"St. Stephen, Protomartyr","c":"W","t":"Legendary Creature — Human Cleric Martyr","p":"1/1","r":"r","x":"When St. Stephen, Protomartyr dies, create a 4/4 white Angel creature token with flying named Angel of the Host.","k":"W","v":1,"a":"Giorgio Vasari - Martyrdom of St Stephen - WGA24291.jpg","rel":["Angel of the Host"]},{"n":"St. Lawrence, Deacon of Rome","c":"1W","t":"Legendary Creature — Human Cleric Martyr","p":"2/2","r":"r","x":"Protection from red\nWhen St. Lawrence, Deacon of Rome dies, you gain 3 life and draw a card.","k":"W","v":2,"a":"Titian - Martyrdom of St Lawrence - WGA22837.jpg","rel":[]},{"n":"St. Sebastian, Twice Martyred","c":"2W","t":"Legendary Creature — Human Soldier Martyr","p":"2/2","r":"r","x":"First strike\nWhen St. Sebastian, Twice Martyred dies, if he had no martyr counters on him, return him to the battlefield with a martyr counter on him.","k":"W","v":3,"a":"St Sebastian 3 Mantegna.jpg","rel":[]},{"n":"St. George, Dragonslayer","c":"2WW","t":"Legendary Creature — Human Knight Martyr","p":"3/3","r":"r","x":"First strike\nWhenever St. George, Dragonslayer blocks or becomes blocked by a creature with power 4 or greater, he gets +3/+3 until end of turn.","k":"W","v":4,"a":"Raphael - Saint George and the Dragon - Google Art Project.jpg","rel":[]},{"n":"St. Benedict of Nursia","c":"2W","t":"Legendary Creature — Human Monk","p":"2/4","r":"r","x":"Ora et Labora — At the beginning of your upkeep, choose one —\n• You gain 2 life.\n• Target creature you control gets +1/+1 and gains vigilance until end of turn.","k":"W","v":3,"a":"Pietro Perugino - Saint Benedict - WGA17310.jpg","rel":[]},{"n":"St. Nicholas of Myra","c":"2W","t":"Legendary Creature — Human Cleric","p":"2/3","r":"r","x":"Secret Alms — {2}, {T}: Create an Alms token. (It's an artifact with \"{T}, Sacrifice this artifact: Add one mana of any color.\")","k":"W","v":3,"a":"Saint Nicholas (Yaroslavl, 14th c., GTG).jpg","rel":["Alms"]},{"n":"St. Maximilian Kolbe","c":"1W","t":"Legendary Creature — Human Monk Martyr","p":"1/2","r":"r","x":"Sacrifice St. Maximilian Kolbe: Another target creature you control gains indestructible until end of turn. You gain 2 life.","k":"W","v":2,"a":"","rel":[]},{"n":"St. Agnes of Rome","c":"1W","t":"Legendary Creature — Human Martyr","p":"1/3","r":"u","x":"Lifelink\nWhen St. Agnes of Rome dies, create a 1/1 white Sheep creature token named Lamb.","k":"W","v":2,"a":"Bergognone, sant'agnese da san satiro.jpg","rel":["Lamb"]},{"n":"St. Cecilia, Patroness of Music","c":"1W","t":"Legendary Creature — Human Martyr","p":"1/2","r":"u","x":"Whenever you cast an instant or enchantment spell, you gain 1 life.","k":"W","v":2,"a":"Carlo Dolci - St Cecilia at the Organ - WGA06373.jpg","rel":[]},{"n":"St. Martin of Tours","c":"1W","t":"Legendary Creature — Human Soldier Cleric","p":"2/1","r":"u","x":"Split the Cloak — {T}: Prevent the next 2 damage that would be dealt to target creature this turn.","k":"W","v":2,"a":"Anthony van Dyck - Saint Martin sharing his cloak with a beggar.jpg","rel":[]},{"n":"Swiss Guard","c":"1W","t":"Creature — Human Soldier","p":"2/2","r":"c","x":"Vigilance","k":"W","v":2,"a":"","rel":[]},{"n":"Parish Priest","c":"1W","t":"Creature — Human Cleric","p":"1/2","r":"c","x":"When Parish Priest enters the battlefield, you gain 2 life.","k":"W","v":2,"a":"","rel":[]},{"n":"Altar Server","c":"W","t":"Creature — Human","p":"1/1","r":"c","x":"{T}: Target Cleric you control gets +1/+1 until end of turn.","k":"W","v":1,"a":"","rel":[]},{"n":"Custodian Angel","c":"2W","t":"Creature — Angel","p":"2/2","r":"c","x":"Flash\nFlying\nWhen Custodian Angel enters the battlefield, prevent all damage that would be dealt to target creature this turn.","k":"W","v":3,"a":"Cortona Guardian Angel 01.jpg","rel":[]},{"n":"Choir of Seraphim","c":"4WW","t":"Creature — Angel","p":"4/6","r":"u","x":"Flying, vigilance\nOther Angels you control get +1/+1.","k":"W","v":6,"a":"Seraphim - Petites Heures de Jean de Berry.jpg","rel":[]},{"n":"Canonization","c":"3WW","t":"Sorcery","p":"","r":"r","x":"Return target creature card from your graveyard to the battlefield with a halo counter on it. It has lifelink for as long as it has a halo counter on it.","k":"W","v":5,"a":"Pintoricchio 018.jpg","rel":[]},{"n":"Seed of the Church","c":"1W","t":"Instant","p":"","r":"r","x":"As an additional cost to cast this spell, sacrifice a creature.\nCreate X 1/1 white Human Pilgrim creature tokens, where X is the sacrificed creature's toughness.","k":"W","v":2,"a":"Konstantin Flavitsky - Christian Martyrs in Colosseum.jpg","rel":["Pilgrim"]},{"n":"Sacrament of the Eucharist","c":"3W","t":"Enchantment — Sacrament","p":"","r":"r","x":"At the beginning of your upkeep, you gain 1 life for each creature you control.","k":"W","v":4,"a":"Giovanni Battista Tiepolo - The Last Supper - WGA22295.jpg","rel":[]},{"n":"Sacrament of Baptism","c":"W","t":"Enchantment — Aura Sacrament","p":"","r":"c","x":"Enchant creature\nEnchanted creature gets +1/+1, is white, and has protection from Demons.","k":"W","v":1,"a":"Verrocchio, Leonardo da Vinci - Battesimo di Cristo - Google Art Project.jpg","rel":[]},{"n":"Anointing of the Sick","c":"W","t":"Instant — Sacrament","p":"","r":"c","x":"Prevent all damage that would be dealt to target creature this turn. You gain 2 life.","k":"W","v":1,"a":"Nicolas Poussin - Les Sept Sacrements II- L'Extrême-Onction.jpg","rel":[]},{"n":"Excommunication","c":"1W","t":"Enchantment — Aura","p":"","r":"c","x":"Enchant creature\nEnchanted creature can't attack or block, and its activated abilities can't be activated.","k":"W","v":2,"a":"Laurens excomunication 1875 orsay.jpg","rel":[]},{"n":"St. Augustine of Hippo","c":"2UU","t":"Legendary Creature — Human Cleric Doctor","p":"2/4","r":"m","x":"Confessions — At the beginning of your upkeep, scry 2.\n{2}{U}, {T}: Draw a card.","k":"U","v":4,"a":"Sandro Botticelli 050.jpg","rel":[]},{"n":"St. Thomas Aquinas, Angelic Doctor","c":"3UU","t":"Legendary Creature — Human Monk Doctor","p":"3/5","r":"m","x":"Summa — Whenever you cast your first spell each turn, draw a card.\nObjection and Reply — {2}{U}, {T}: Counter target spell unless its controller pays {2}.","k":"U","v":5,"a":"Polittico del 1476, s. tommaso d'aquino.jpg","rel":[]},{"n":"St. Jerome, Translator","c":"1U","t":"Legendary Creature — Human Hermit Doctor","p":"1/3","r":"r","x":"Vulgate — {T}: Draw a card, then discard a card.","k":"U","v":2,"a":"Caravaggio - San Gerolamo.jpg","rel":[]},{"n":"St. Ambrose of Milan","c":"2U","t":"Legendary Creature — Human Cleric Doctor","p":"2/3","r":"r","x":"Honey-Tongued — Spells your opponents cast that target creatures you control cost {1} more to cast.","k":"U","v":3,"a":"Francisco de Zurbarán 032.jpg","rel":[]},{"n":"St. Teresa of Ávila","c":"2U","t":"Legendary Creature — Human Nun Doctor","p":"1/4","r":"r","x":"Interior Castle — {1}{U}, {T}: Put a mansion counter on St. Teresa of Ávila. Then if she has seven or more mansion counters on her, remove them all and draw seven cards.","k":"U","v":3,"a":"Peter Paul Rubens 138.jpg","rel":[]},{"n":"St. Anthony of Padua","c":"1U","t":"Legendary Creature — Human Monk Doctor","p":"1/2","r":"r","x":"Finder of Lost Things — When St. Anthony of Padua enters the battlefield, return target artifact or enchantment card from your graveyard to your hand.","k":"U","v":2,"a":"San Antonio de Padua con Niño (Murillo).jpg","rel":[]},{"n":"St. Thérèse of Lisieux","c":"U","t":"Legendary Creature — Human Nun Doctor","p":"0/1","r":"r","x":"The Little Way — Whenever you cast a spell with mana value 1, put a +1/+1 counter on St. Thérèse of Lisieux.\nShower of Roses — When she dies, draw two cards.","k":"U","v":1,"a":"","rel":[]},{"n":"St. Catherine of Siena","c":"1U","t":"Legendary Creature — Human Nun Doctor","p":"2/1","r":"u","x":"When St. Catherine of Siena enters the battlefield, return target creature to its owner's hand.","k":"U","v":2,"a":"Giovanni Battista Tiepolo 096FXD.jpg","rel":[]},{"n":"St. Albert the Great","c":"2U","t":"Legendary Creature — Human Cleric Doctor","p":"2/2","r":"u","x":"Artifact spells you cast cost {1} less to cast.","k":"U","v":3,"a":"Alberto Magn (Alberto Magno) - Studiolo di Federico da Montefeltro.jpg","rel":[]},{"n":"St. Anselm of Canterbury","c":"1U","t":"Legendary Creature — Human Cleric Doctor","p":"1/2","r":"u","x":"When St. Anselm of Canterbury enters the battlefield, scry 2.","k":"U","v":2,"a":"Anselm übergibt Mathilde sein Werk.jpg","rel":[]},{"n":"St. Bonaventure, Seraphic Doctor","c":"2U","t":"Legendary Creature — Human Monk Doctor","p":"2/2","r":"u","x":"Flying\nWhenever St. Bonaventure, Seraphic Doctor deals combat damage to a player, draw a card.","k":"U","v":3,"a":"François, Claude (dit Frère Luc) - Saint Bonaventure.jpg","rel":[]},{"n":"St. Francis de Sales","c":"2U","t":"Legendary Creature — Human Cleric Doctor","p":"2/2","r":"u","x":"Gentle Persuasion — {U}, {T}: Target creature gets -2/-0 until end of turn.","k":"U","v":3,"a":"Franz von Sales Heimsuchung.jpg","rel":[]},{"n":"St. Bede the Venerable","c":"2U","t":"Legendary Creature — Human Monk Doctor","p":"2/2","r":"c","x":"When St. Bede the Venerable enters the battlefield, look at the top three cards of your library. Put one back and the rest on the bottom in any order.","k":"U","v":3,"a":"Bede dictating to a scribe.JPG","rel":[]},{"n":"Scriptorium Monk","c":"1U","t":"Creature — Human Monk","p":"1/1","r":"c","x":"{1}{U}, {T}: Draw a card, then discard a card.","k":"U","v":2,"a":"","rel":[]},{"n":"Seminarian","c":"U","t":"Creature — Human","p":"1/1","r":"c","x":"When Seminarian enters the battlefield, scry 1.","k":"U","v":1,"a":"","rel":[]},{"n":"Ecumenical Council","c":"3UU","t":"Sorcery","p":"","r":"r","x":"Draw two cards, then draw a card for each legendary creature you control.","k":"U","v":5,"a":"","rel":[]},{"n":"Nicene Creed","c":"1U","t":"Enchantment","p":"","r":"r","x":"As Nicene Creed enters the battlefield, choose a card name.\nSpells with the chosen name can't be cast.","k":"U","v":2,"a":"","rel":[]},{"n":"Anathema Sit","c":"UU","t":"Instant","p":"","r":"c","x":"Counter target spell.","k":"U","v":2,"a":"Anthonis van Dyck 005.jpg","rel":[]},{"n":"Dogmatic Definition","c":"2U","t":"Instant","p":"","r":"u","x":"Counter target noncreature spell. Draw a card.","k":"U","v":3,"a":"Andrea di bonaiuto, cappellone degli spagnoli 08.jpg","rel":[]},{"n":"Lectio Divina","c":"U","t":"Sorcery","p":"","r":"c","x":"Scry 2, then draw a card.","k":"U","v":1,"a":"Ognissanti, ghirlandaio, san girolamo.JPG","rel":[]},{"n":"Exile to Patmos","c":"1U","t":"Instant","p":"","r":"c","x":"Return target nonland permanent to its owner's hand.","k":"U","v":2,"a":"Master of the Rotterdam Saint John on Patmos 001.jpg","rel":[]},{"n":"Transubstantiation","c":"1U","t":"Instant","p":"","r":"u","x":"Until end of turn, target creature has base power and toughness 5/5. (The substance changes; the appearances remain.)","k":"U","v":2,"a":"Jacopo Tintoretto - The Last Supper - WGA22649.jpg","rel":[]},{"n":"St. Dismas, the Good Thief","c":"B","t":"Legendary Creature — Human Rogue","p":"1/1","r":"r","x":"This Day in Paradise — When St. Dismas, the Good Thief dies, exile him. You gain 3 life and draw a card.","k":"B","v":1,"a":"","rel":[]},{"n":"St. Longinus, Centurion of the Lance","c":"2B","t":"Legendary Creature — Human Soldier","p":"3/2","r":"r","x":"Deathtouch\nWhenever St. Longinus, Centurion of the Lance deals combat damage to a player, you gain 2 life.","k":"B","v":3,"a":"","rel":[]},{"n":"St. Matthew, the Tax Collector","c":"1B","t":"Legendary Creature — Human Apostle","p":"2/1","r":"r","x":"When St. Matthew, the Tax Collector enters the battlefield, each opponent loses 1 life and you create an Alms token.\nLeave the Counting Table — {T}, Sacrifice an Alms: Draw a card.","k":"B","v":2,"a":"","rel":["Alms"]},{"n":"St. Mary of Egypt","c":"1B","t":"Legendary Creature — Human Hermit","p":"1/3","r":"u","x":"Penance — At the beginning of your upkeep, you may pay 1 life. If you do, put a +1/+1 counter on St. Mary of Egypt.","k":"B","v":2,"a":"","rel":[]},{"n":"St. Camillus de Lellis","c":"2B","t":"Legendary Creature — Human Cleric","p":"2/3","r":"u","x":"Lifelink\nWhenever another creature you control dies, you gain 1 life.","k":"B","v":3,"a":"Saint Camille de Lellis se livre aux soins des infirmes.gif","rel":[]},{"n":"St. Margaret of Cortona","c":"2B","t":"Legendary Creature — Human","p":"2/2","r":"c","x":"When St. Margaret of Cortona enters the battlefield, return target creature card with mana value 2 or less from your graveyard to your hand.","k":"B","v":3,"a":"","rel":[]},{"n":"Angel of the Passover","c":"3BB","t":"Creature — Angel","p":"4/4","r":"r","x":"Flying, deathtouch\nWhen Angel of the Passover enters the battlefield, destroy target creature that isn't enchanted.","k":"B","v":5,"a":"Foster Bible Pictures 0062-1 The Angel of Death and the First Passover.jpg","rel":[]},{"n":"Catacomb Fossor","c":"3B","t":"Creature — Human","p":"2/2","r":"c","x":"When Catacomb Fossor enters the battlefield, return target creature card from your graveyard to your hand.","k":"B","v":4,"a":"","rel":[]},{"n":"Poor Soul","c":"1B","t":"Creature — Spirit","p":"2/1","r":"c","x":"Flying\nPoor Soul can't block.\n{3}{W}, Exile Poor Soul: You gain 4 life.","k":"B","v":2,"a":"Las Ánimas del Purgatorio, Alonso Cano.jpg","rel":[]},{"n":"Penitent Pilgrim","c":"B","t":"Creature — Human Pilgrim","p":"1/1","r":"c","x":"When Penitent Pilgrim dies, you gain 2 life.","k":"B","v":1,"a":"Pietro Bellotti - Old Pilgrim.jpg","rel":[]},{"n":"Flagellant","c":"1B","t":"Creature — Human","p":"3/1","r":"c","x":"At the beginning of your upkeep, you lose 1 life.","k":"B","v":2,"a":"Francisco de Goya y Lucientes 025.jpg","rel":[]},{"n":"The Tempter","c":"2B","t":"Legendary Creature — Demon","p":"3/3","r":"u","x":"Whenever The Tempter deals combat damage to a player, that player discards a card.","k":"B","v":3,"a":"Duccio - The Temptation on the Mount.jpg","rel":[]},{"n":"Legion","c":"4BB","t":"Legendary Creature — Demon","p":"6/6","r":"r","x":"Flying, trample\nAt the beginning of your upkeep, sacrifice another creature. If you can't, Legion deals 6 damage to you.","k":"B","v":6,"a":"The Miracle of the Gadarene Swine - Google Art Project.jpg","rel":[]},{"n":"Memento Mori","c":"B","t":"Instant","p":"","r":"c","x":"Target creature gets -2/-2 until end of turn.","k":"B","v":1,"a":"Philippe de Champaigne Still-Life with a Skull.JPG","rel":[]},{"n":"Hour of Death","c":"1BB","t":"Instant — Last Thing","p":"","r":"u","x":"Destroy target creature.","k":"B","v":3,"a":"Hieronymus Bosch - Death and the Miser - Google Art Project.jpg","rel":[]},{"n":"Particular Judgment","c":"2B","t":"Sorcery — Last Thing","p":"","r":"u","x":"Target opponent sacrifices a creature. You gain life equal to that creature's toughness.","k":"B","v":3,"a":"Das Jüngste Gericht (Memling).jpg","rel":[]},{"n":"Gehenna","c":"3BB","t":"Enchantment — Last Thing","p":"","r":"r","x":"Creature cards in graveyards can't leave the graveyard.\nWhenever a creature dies, its controller loses 1 life.","k":"B","v":5,"a":"Jheronimus Bosch Fall of the Damned.jpg","rel":[]},{"n":"Fires of Purgatory","c":"1B","t":"Enchantment","p":"","r":"r","x":"If a nontoken creature you control would die, exile it instead.\n{3}, Pay 2 life: Return a creature card exiled with Fires of Purgatory to the battlefield. Activate only as a sorcery.","k":"B","v":2,"a":"Carracci-Purgatory.jpg","rel":[]},{"n":"Sacrament of Reconciliation","c":"B","t":"Instant — Sacrament","p":"","r":"u","x":"Discard any number of cards, then draw that many cards. You gain 1 life for each card discarded this way.","k":"B","v":1,"a":"Artgate Fondazione Cariplo - Molteni Giuseppe, La confessione.jpg","rel":[]},{"n":"Ash Wednesday","c":"2B","t":"Sorcery","p":"","r":"u","x":"Each player sacrifices a creature. (Remember that you are dust.)","k":"B","v":3,"a":"Fałat Julian, Popielec.jpg","rel":[]},{"n":"Dies Irae","c":"3BB","t":"Sorcery","p":"","r":"r","x":"Destroy all creatures.","k":"B","v":5,"a":"Stefan Lochner - Last Judgement - circa 1435.jpg","rel":[]},{"n":"Requiem Mass","c":"2B","t":"Sorcery","p":"","r":"c","x":"Return up to two target creature cards from your graveyard to your hand.","k":"B","v":3,"a":"Les funérailles d Étienne Chevalier (cropped) (cropped).jpg","rel":[]},{"n":"Elijah, Prophet of Fire","c":"2RR","t":"Legendary Creature — Human Prophet","p":"3/3","r":"m","x":"Fire from Heaven — {R}{R}, {T}: Elijah, Prophet of Fire deals 3 damage to target creature.\nChariot of Fire — If Elijah would die, return him to his owner's hand instead.","k":"R","v":4,"a":"Iliya prorok ikona Pskov.jpg","rel":[]},{"n":"St. John the Baptist","c":"1R","t":"Legendary Creature — Human Prophet Martyr","p":"2/1","r":"r","x":"Haste\nPrepare the Way — Legendary creature spells you cast cost {1} less to cast.","k":"R","v":2,"a":"Leonardo da Vinci - Saint John the Baptist C2RMF retouched.jpg","rel":[]},{"n":"St. Francis Xavier","c":"2R","t":"Legendary Creature — Human Cleric","p":"2/2","r":"r","x":"Haste\nWhenever St. Francis Xavier attacks, create a 1/1 white Human Pilgrim creature token.","k":"R","v":3,"a":"Andrea Pozzo - Saint Francis Xavier - WGA18362.jpg","rel":["Pilgrim"]},{"n":"St. Patrick, Apostle of Ireland","c":"2R","t":"Legendary Creature — Human Cleric","p":"2/3","r":"r","x":"When St. Patrick, Apostle of Ireland enters the battlefield, destroy all Snakes. Then he deals 1 damage to each creature your opponents control.","k":"R","v":3,"a":"","rel":[]},{"n":"St. James the Greater","c":"2R","t":"Legendary Creature — Human Apostle Martyr","p":"3/2","r":"r","x":"First strike\nSon of Thunder — Pilgrims you control get +1/+0 and have haste.","k":"R","v":3,"a":"Rembrandt - Sankt Jakobus der Ältere.jpg","rel":[]},{"n":"Judas Maccabeus, the Hammer","c":"2RR","t":"Legendary Creature — Human Warrior","p":"4/3","r":"r","x":"Haste\nWhenever Judas Maccabeus, the Hammer attacks, other attacking creatures get +1/+0 until end of turn.","k":"R","v":4,"a":"145.Judas Maccabeus before the Army of Nicanor.jpg","rel":[]},{"n":"Seraph of the Burning Coal","c":"3RR","t":"Creature — Angel","p":"4/4","r":"r","x":"Flying\nWhen Seraph of the Burning Coal enters the battlefield, it deals 3 damage to any target.","k":"R","v":5,"a":"Seraphim - Petites Heures de Jean de Berry.jpg","rel":[]},{"n":"St. Boniface, Apostle of the Germans","c":"2R","t":"Legendary Creature — Human Cleric Martyr","p":"3/2","r":"u","x":"Fell the Oak — When St. Boniface, Apostle of the Germans enters the battlefield, destroy target artifact.","k":"R","v":3,"a":"St Boniface - Baptising-Martyrdom - Sacramentary of Fulda - 11Century.jpg","rel":[]},{"n":"St. Catherine of Alexandria","c":"1R","t":"Legendary Creature — Human Martyr","p":"2/2","r":"u","x":"Breaking Wheel — Whenever St. Catherine of Alexandria becomes the target of a spell or ability an opponent controls, she deals 2 damage to that player.","k":"R","v":2,"a":"Caravaggio - Saint Catherine of Alexandria - Google Art Project.jpg","rel":[]},{"n":"St. Barbara, Patroness of Artillery","c":"2R","t":"Legendary Creature — Human Martyr","p":"2/2","r":"u","x":"{2}{R}, {T}: St. Barbara, Patroness of Artillery deals 2 damage to any target.","k":"R","v":3,"a":"Lucas Cranach d.Ä. - Die heilige Barbara in einer bewaldeten Landschaft.jpg","rel":[]},{"n":"St. Philip Neri","c":"1R","t":"Legendary Creature — Human Cleric","p":"2/1","r":"c","x":"Holy Mirth — Whenever St. Philip Neri attacks, target creature can't block this turn.","k":"R","v":2,"a":"Guido Reni - St Filippo Neri in Ecstasy - WGA19295.jpg","rel":[]},{"n":"Jesuit Missionary","c":"1R","t":"Creature — Human Cleric","p":"2/1","r":"c","x":"Haste","k":"R","v":2,"a":"José de Ribera - Portrait of a Jesuit Missionary - WGA19384.jpg","rel":[]},{"n":"Zealous Preacher","c":"R","t":"Creature — Human Cleric","p":"1/1","r":"c","x":"{R}: Zealous Preacher gets +1/+0 until end of turn.","k":"R","v":1,"a":"St Bernardino preaching in the Campo.Sano di Pietro.jpg","rel":[]},{"n":"Knight of Malta","c":"2R","t":"Creature — Human Knight","p":"3/2","r":"c","x":"Menace","k":"R","v":3,"a":"Antonio Martelli, Cavaliere di Malta - Caravaggio.JPG","rel":[]},{"n":"Pentecost","c":"2RR","t":"Sorcery","p":"","r":"r","x":"Until end of turn, creatures you control get +2/+1 and gain haste. Draw a card for each Apostle you control.","k":"R","v":4,"a":"El Greco - The Pentecost - WGA10533.jpg","rel":[]},{"n":"Tongues of Fire","c":"R","t":"Instant","p":"","r":"c","x":"Tongues of Fire deals 2 damage to any target.","k":"R","v":1,"a":"Tiziano Pentecostés.jpg","rel":[]},{"n":"Fire from Heaven","c":"3R","t":"Sorcery","p":"","r":"u","x":"Fire from Heaven deals 4 damage to target creature and 2 damage to that creature's controller.","k":"R","v":4,"a":"","rel":[]},{"n":"Cleansing of the Temple","c":"1R","t":"Instant","p":"","r":"u","x":"Destroy target artifact and all Alms tokens.","k":"R","v":2,"a":"El Greco - The Purification of the Temple - WGA10541.jpg","rel":[]},{"n":"Road to Damascus","c":"1R","t":"Instant","p":"","r":"u","x":"Gain control of target creature until end of turn. Untap it. Until end of turn, it gains haste and is white.","k":"R","v":2,"a":"Caravaggio-The Conversion on the Way to Damascus.jpg","rel":[]},{"n":"Burning Bush","c":"1R","t":"Enchantment","p":"","r":"u","x":"At the beginning of your upkeep, Burning Bush deals 1 damage to any target. (It burns and is not consumed.)","k":"R","v":2,"a":"Bouts moses.jpg","rel":[]},{"n":"Sacrament of Confirmation","c":"1R","t":"Enchantment — Aura Sacrament","p":"","r":"c","x":"Enchant creature\nEnchanted creature gets +2/+1 and has haste.","k":"R","v":2,"a":"Seven Sacraments - Confirmation II (1645) Nicolas Poussin.jpg","rel":[]},{"n":"Missionary Journey","c":"1R","t":"Sorcery","p":"","r":"c","x":"Discard a card, then draw two cards.","k":"R","v":2,"a":"Saint Paul preaching in Athens, after Raphael MET DP872698.jpg","rel":[]},{"n":"St. Francis of Assisi","c":"1GG","t":"Legendary Creature — Human Monk","p":"2/3","r":"m","x":"When St. Francis of Assisi enters the battlefield, create a 2/2 green Wolf creature token named Brother Wolf and a 1/1 green Bird creature token with flying named Songbird.\nCanticle — Non-Human creatures you control get +1/+1.","k":"G","v":3,"a":"Francis of Assisi - Cimabue.jpg","rel":["Brother Wolf","Songbird"]},{"n":"St. Anthony the Great","c":"2G","t":"Legendary Creature — Human Hermit","p":"2/4","r":"r","x":"Hexproof\nSolitude — At the beginning of your upkeep, if you control no other creatures, put a +1/+1 counter on St. Anthony the Great.","k":"G","v":3,"a":"The Temptation of St Anthony (Bosch).jpg","rel":[]},{"n":"St. Clare of Assisi","c":"1G","t":"Legendary Creature — Human Nun","p":"1/3","r":"r","x":"Creatures attacking you get -1/-0.","k":"G","v":2,"a":"","rel":[]},{"n":"St. Isidore the Farmer","c":"1G","t":"Legendary Creature — Human Peasant","p":"1/2","r":"r","x":"You may play an additional land on each of your turns.\nAngels you control have \"{T}: Add {G}.\"","k":"G","v":2,"a":"","rel":[]},{"n":"St. Kateri Tekakwitha","c":"1G","t":"Legendary Creature — Human","p":"2/2","r":"r","x":"Whenever a land enters the battlefield under your control, put a +1/+1 counter on St. Kateri Tekakwitha.","k":"G","v":2,"a":"","rel":[]},{"n":"St. Christopher, Bearer of Christ","c":"3G","t":"Legendary Creature — Giant Martyr","p":"4/4","r":"r","x":"Ferry — {T}: Target creature with power 2 or less can't be blocked this turn.","k":"G","v":4,"a":"","rel":[]},{"n":"St. Brigid of Kildare","c":"1G","t":"Legendary Creature — Human Nun","p":"1/2","r":"r","x":"{2}, {T}: Create a Blessed Bread token. (It's an artifact with \"{2}, {T}, Sacrifice this artifact: You gain 3 life.\")","k":"G","v":2,"a":"","rel":["Blessed Bread"]},{"n":"St. Hubert, Patron of Hunters","c":"3G","t":"Legendary Creature — Human Cleric","p":"3/2","r":"u","x":"When St. Hubert, Patron of Hunters enters the battlefield, create a 3/3 green Elk creature token named Stag of the Vision.","k":"G","v":4,"a":"","rel":["Stag of the Vision"]},{"n":"St. Kevin of Glendalough","c":"1G","t":"Legendary Creature — Human Hermit","p":"1/2","r":"u","x":"{T}: Add {G}.","k":"G","v":2,"a":"","rel":[]},{"n":"St. Rose of Lima","c":"1G","t":"Legendary Creature — Human","p":"1/1","r":"u","x":"When St. Rose of Lima enters the battlefield, search your library for a basic land card, reveal it, put it into your hand, then shuffle.","k":"G","v":2,"a":"","rel":[]},{"n":"St. Simeon Stylites","c":"1G","t":"Legendary Creature — Human Hermit","p":"0/5","r":"u","x":"Defender, reach, hexproof","k":"G","v":2,"a":"","rel":[]},{"n":"Wolf of Gubbio","c":"2G","t":"Legendary Creature — Wolf","p":"4/2","r":"u","x":"Trample\nAs long as you control a Monk, Wolf of Gubbio gets +0/+2 and has vigilance.","k":"G","v":3,"a":"","rel":[]},{"n":"St. Fiacre, Patron of Gardeners","c":"G","t":"Legendary Creature — Human Hermit","p":"0/2","r":"c","x":"{T}: Add {G}.","k":"G","v":1,"a":"","rel":[]},{"n":"St. Paul the First Hermit","c":"2G","t":"Legendary Creature — Human Hermit","p":"1/4","r":"c","x":"Raven's Bread — At the beginning of your upkeep, you gain 1 life.","k":"G","v":3,"a":"Jusepe de Ribera - Saint Paul the Hermit - Walters 37278.jpg","rel":[]},{"n":"St. Roch","c":"1G","t":"Legendary Creature — Human Pilgrim","p":"2/1","r":"c","x":"When St. Roch enters the battlefield, create a 1/1 green Dog creature token named Faithful Dog.","k":"G","v":2,"a":"Pittoni, Giambattista - Saint Roch - 1727.jpg","rel":["Faithful Dog"]},{"n":"Franciscan Friar","c":"1G","t":"Creature — Human Monk","p":"2/2","r":"c","x":"When Franciscan Friar dies, put a +1/+1 counter on target creature you control.","k":"G","v":2,"a":"Francisco de Zurbarán (1651-1653) San Diego de Alcalá.png","rel":[]},{"n":"Desert Hermit","c":"G","t":"Creature — Human Hermit","p":"1/1","r":"c","x":"Solitude — Desert Hermit gets +2/+2 as long as you control no other creatures.","k":"G","v":1,"a":"David Teniers (II) - Landsape with an hermit.jpg","rel":[]},{"n":"Lion of St. Jerome","c":"3G","t":"Creature — Cat","p":"4/3","r":"c","x":"Trample","k":"G","v":4,"a":"Vittore carpaccio, San Girolamo e il leone nel convento 02.jpg","rel":[]},{"n":"Canticle of the Sun","c":"2G","t":"Enchantment","p":"","r":"r","x":"Lands you control have \"{T}: Add one mana of any color.\"\nCreatures you control get +0/+1.","k":"G","v":3,"a":"Giovanni Bellini St Francis in Ecstasy.jpg","rel":[]},{"n":"Loaves and Fishes","c":"3GG","t":"Sorcery","p":"","r":"r","x":"For each token you control, create a token that's a copy of it.","k":"G","v":5,"a":"Juan de Flandes, 'Multiplicación de los panes y los peces', Palacio Real de Madrid.png","rel":[]},{"n":"Forty Days in the Desert","c":"2G","t":"Sorcery","p":"","r":"u","x":"Search your library for up to two basic land cards. Put one onto the battlefield tapped and the other into your hand, then shuffle.","k":"G","v":3,"a":"Ivan Kramskoy - Христос в пустыне - Google Art Project.jpg","rel":[]},{"n":"Sermon to the Birds","c":"1G","t":"Sorcery","p":"","r":"c","x":"Create two 1/1 green Bird creature tokens with flying named Songbird.","k":"G","v":2,"a":"Giotto di Bondone - Legend of St Francis - 15. Sermon to the Birds - WGA09139.jpg","rel":["Songbird"]},{"n":"Manna from Heaven","c":"G","t":"Instant","p":"","r":"c","x":"Create two Blessed Bread tokens.","k":"G","v":1,"a":"Gathering of the Manna.jpg","rel":["Blessed Bread"]},{"n":"Mary, Queen of All Saints","c":"2WU","t":"Legendary Creature — Human","p":"3/5","r":"m","x":"Protection from black\nOther legendary creatures you control get +1/+1.\nIntercession — {T}: Prevent all damage that would be dealt to target creature this turn.","k":"WU","v":4,"a":"Fra' Angelico - Incoronazione della Vergine - Google Art Project.jpg","rel":[]},{"n":"St. Joseph, Terror of Demons","c":"1GW","t":"Legendary Creature — Human Artificer","p":"3/3","r":"m","x":"Vigilance\nDemons can't attack you.\nGuardian — {T}: Another target legendary creature you control gains hexproof and indestructible until end of turn.","k":"WG","v":3,"a":"Guido Reni - Saint Joseph and the Christ Child - Google Art Project.jpg","rel":[]},{"n":"St. Paul, Apostle to the Gentiles","c":"1RW","t":"Legendary Creature — Human Apostle Martyr","p":"3/2","r":"m","x":"Epistles — Whenever you cast a noncreature spell, create a 1/1 white Human Pilgrim creature token.","k":"WR","v":3,"a":"El Greco - St. Paul.jpg","rel":["Pilgrim"]},{"n":"St. John the Evangelist","c":"1WU","t":"Legendary Creature — Human Apostle","p":"2/3","r":"r","x":"Flying\nRevelation — At the beginning of your upkeep, look at the top card of your library. You may put it on the bottom.","k":"WU","v":3,"a":"Master of the Rotterdam Saint John on Patmos 001.jpg","rel":[]},{"n":"St. Gabriel, Herald of the Annunciation","c":"2WU","t":"Legendary Creature — Angel","p":"3/3","r":"r","x":"Flash\nFlying\nWhen St. Gabriel, Herald of the Annunciation enters the battlefield, search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.","k":"WU","v":4,"a":"Luca Signorelli - The Archangel Gabriel - Walters 37520.jpg","rel":[]},{"n":"St. Raphael, Healer and Guide","c":"2GW","t":"Legendary Creature — Angel","p":"3/4","r":"r","x":"Flying\nWhen St. Raphael, Healer and Guide enters the battlefield, you gain 4 life.\n{T}: Untap another target creature.","k":"WG","v":4,"a":"Titian - L'arcangelo Raffaele e Tobiolo.jpg","rel":[]},{"n":"St. Mary Magdalene","c":"1WB","t":"Legendary Creature — Human","p":"2/2","r":"r","x":"Lifelink\nWitness — Whenever a creature enters the battlefield from a graveyard, draw a card.","k":"WB","v":3,"a":"Titian - The penitent magdalene (1565).jpg","rel":[]},{"n":"St. John of the Cross","c":"1UB","t":"Legendary Creature — Human Monk Doctor","p":"1/4","r":"r","x":"Dark Night of the Soul — At the beginning of your upkeep, if you have no cards in hand, draw two cards.","k":"UB","v":3,"a":"Diego de Sanabria - Saint John of the Cross - Google Art Project.jpg","rel":[]},{"n":"St. Ignatius of Loyola","c":"1UR","t":"Legendary Creature — Human Soldier Cleric","p":"3/2","r":"r","x":"Spiritual Exercises — Whenever you cast an instant or sorcery spell, scry 1.\nOther Clerics you control have haste.","k":"UR","v":3,"a":"St Ignatius of Loyola (1491-1556) Founder of the Jesuits.jpg","rel":[]},{"n":"St. Joan of Arc","c":"1RW","t":"Legendary Creature — Human Knight Martyr","p":"3/2","r":"r","x":"First strike, haste\nWhenever St. Joan of Arc attacks, other attacking creatures get +1/+0 until end of turn.","k":"WR","v":3,"a":"Dante Gabriel Rossetti - Joan of Arc (1882).jpg","rel":[]},{"n":"St. Hildegard of Bingen","c":"1GU","t":"Legendary Creature — Human Nun Doctor","p":"1/3","r":"r","x":"Viriditas — {T}: Add {G} or {U}.\nWhenever you cast an enchantment spell, draw a card.","k":"UG","v":3,"a":"Hildegard von Bingen Liber Divinorum Operum.jpg","rel":[]},{"n":"St. Gregory the Great","c":"2WU","t":"Legendary Creature — Human Cleric Doctor","p":"2/4","r":"r","x":"Other Clerics and Monks you control get +1/+1.\n{W}{U}, {T}: Draw a card.","k":"WU","v":4,"a":"Pedro Berruguete - Saint Gregory the Pope - Google Art Project.jpg","rel":[]},{"n":"St. Dominic, Hound of the Lord","c":"1RW","t":"Legendary Creature — Human Monk","p":"2/3","r":"r","x":"Whenever you cast an instant or sorcery spell, St. Dominic, Hound of the Lord deals 1 damage to target opponent or Demon.","k":"WR","v":3,"a":"Ambrosius Benson - Santo Domingo de Guzman, Museo del Prado, Madrid.jpg","rel":[]},{"n":"St. Padre Pio","c":"2WB","t":"Legendary Creature — Human Monk","p":"2/4","r":"r","x":"Stigmata — Whenever St. Padre Pio is dealt damage, you gain that much life.\nBilocation — St. Padre Pio can block an additional creature each combat.","k":"WB","v":4,"a":"","rel":[]},{"n":"St. Martin de Porres","c":"GW","t":"Legendary Creature — Human Monk","p":"1/2","r":"u","x":"{T}: You gain 1 life.\nNon-Human creature tokens you control have lifelink.","k":"WG","v":2,"a":"","rel":[]},{"n":"Sacrament of Holy Orders","c":"WU","t":"Enchantment — Aura Sacrament","p":"","r":"u","x":"Enchant creature\nEnchanted creature gets +1/+2, is a Cleric in addition to its other types, and has \"{T}: You gain 1 life.\"","k":"WU","v":2,"a":"Seven Sacraments Rogier.jpg","rel":[]},{"n":"Sacrament of Matrimony","c":"GW","t":"Enchantment — Sacrament","p":"","r":"u","x":"As Sacrament of Matrimony enters the battlefield, choose two creatures you control.\nAs long as both chosen creatures are on the battlefield, each gets +1/+1 and has lifelink.","k":"WG","v":2,"a":"Raffaello - Spozalizio - Web Gallery of Art.jpg","rel":[]},{"n":"Ark of the Covenant","c":"5","t":"Legendary Artifact","p":"","r":"m","x":"Legendary creatures you control get +1/+1.\nWhenever a creature an opponent controls deals combat damage to you, destroy that creature.","k":"","v":5,"a":"Benjamin West - Joshua passing the River Jordan with the Ark of the Covenant - Google Art Project.jpg","rel":[]},{"n":"Keys of the Kingdom","c":"3","t":"Legendary Artifact","p":"","r":"r","x":"{2}, {T}: Choose one —\n• Target creature can't block this turn.\n• Untap target creature.","k":"","v":3,"a":"Entrega de las llaves a San Pedro (Perugino).jpg","rel":[]},{"n":"Reliquary of the True Cross","c":"4","t":"Legendary Artifact","p":"","r":"r","x":"Whenever a legendary creature you control dies, draw a card.","k":"","v":4,"a":"Reliquienkruz.jpg","rel":[]},{"n":"Sword of St. Michael","c":"3","t":"Legendary Artifact — Equipment","p":"","r":"r","x":"Equipped creature gets +2/+2 and has first strike and protection from Demons.\nEquip {2}","k":"","v":3,"a":"GuidoReni MichaelDefeatsSatan.jpg","rel":[]},{"n":"Monstrance","c":"3","t":"Artifact","p":"","r":"r","x":"Adoration — Tap an untapped creature you control: You gain 1 life.","k":"","v":3,"a":"","rel":[]},{"n":"Rosary","c":"1","t":"Artifact","p":"","r":"u","x":"{1}, {T}: Put a bead counter on Rosary.\nRemove five bead counters from Rosary: You gain 5 life and draw a card.","k":"","v":1,"a":"Rosary MET DP302526.jpg","rel":[]},{"n":"Thurible","c":"2","t":"Artifact","p":"","r":"u","x":"{T}: Add {C}.\nWhenever you cast an enchantment spell, you gain 1 life.","k":"","v":2,"a":"German - Censer - Walters 57699 - View B.jpg","rel":[]},{"n":"Chalice and Paten","c":"2","t":"Artifact","p":"","r":"u","x":"{T}: Add one mana of any color.","k":"","v":2,"a":"Chalice, Paten and Straw MET.jpg","rel":[]},{"n":"Brown Scapular","c":"1","t":"Artifact — Equipment","p":"","r":"u","x":"When equipped creature dies, return that card to its owner's hand.\nEquip {2}","k":"","v":1,"a":"Scuola Grande dei Carmini (Venice) - Sala capitolare - Madonna del carmelo che dà lo scapolare a san Simone Stock - Giambattista Tiepolo.jpg","rel":[]},{"n":"Illuminated Gospel","c":"3","t":"Artifact","p":"","r":"u","x":"{2}, {T}: Draw a card.","k":"","v":3,"a":"KellsFol292rIncipJohn.jpg","rel":[]},{"n":"Crosier","c":"2","t":"Artifact — Equipment","p":"","r":"c","x":"Equipped creature gets +1/+1 and is a Cleric in addition to its other types.\nEquip {1}","k":"","v":2,"a":"","rel":[]},{"n":"Miraculous Medal","c":"2","t":"Artifact — Equipment","p":"","r":"c","x":"Equipped creature gets +0/+2 and has ward {1}.\nEquip {1}","k":"","v":2,"a":"","rel":[]},{"n":"Holy Water Font","c":"1","t":"Artifact","p":"","r":"c","x":"{T}, Sacrifice Holy Water Font: Choose one —\n• Destroy target Demon or Spirit.\n• You gain 3 life.","k":"","v":1,"a":"","rel":[]},{"n":"St. Peter's Basilica","c":"","t":"Legendary Land","p":"","r":"r","x":"{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast legendary spells.","k":"","v":0,"a":"St-peters-basilica-interior-pannini-1731.jpg","rel":[]},{"n":"Shrine of Lourdes","c":"","t":"Land","p":"","r":"u","x":"{T}: Add {C}.\n{2}, {T}: You gain 1 life.","k":"","v":0,"a":"","rel":[]},{"n":"University of Paris","c":"","t":"Land","p":"","r":"u","x":"University of Paris enters the battlefield tapped.\n{T}: Add {W} or {U}.","k":"","v":0,"a":"","rel":[]},{"n":"Roman Catacombs","c":"","t":"Land","p":"","r":"u","x":"Roman Catacombs enters the battlefield tapped.\n{T}: Add {W} or {B}.","k":"","v":0,"a":"","rel":[]},{"n":"Camino de Santiago","c":"","t":"Land","p":"","r":"u","x":"Camino de Santiago enters the battlefield tapped.\n{T}: Add {R} or {W}.","k":"","v":0,"a":"","rel":[]},{"n":"Monte Cassino","c":"","t":"Land","p":"","r":"u","x":"Monte Cassino enters the battlefield tapped.\n{T}: Add {G} or {W}.","k":"","v":0,"a":"","rel":[]},{"n":"Mount Carmel","c":"","t":"Land","p":"","r":"u","x":"Mount Carmel enters the battlefield tapped.\n{T}: Add {U} or {B}.","k":"","v":0,"a":"","rel":[]},{"n":"La Verna","c":"","t":"Land","p":"","r":"u","x":"La Verna enters the battlefield tapped.\n{T}: Add {R} or {G}.","k":"","v":0,"a":"","rel":[]},{"n":"Plains","c":"","t":"Basic Land — Plains","p":"","r":"c","x":"({T}: Add {W}.)","k":"","v":0,"a":"","rel":[]},{"n":"Island","c":"","t":"Basic Land — Island","p":"","r":"c","x":"({T}: Add {U}.)","k":"","v":0,"a":"","rel":[]},{"n":"Swamp","c":"","t":"Basic Land — Swamp","p":"","r":"c","x":"({T}: Add {B}.)","k":"","v":0,"a":"","rel":[]},{"n":"Mountain","c":"","t":"Basic Land — Mountain","p":"","r":"c","x":"({T}: Add {R}.)","k":"","v":0,"a":"Albert Bierstadt - A Storm in the Rocky Mountains, Mt. Rosalie - Google Art Project.jpg","rel":[]},{"n":"Forest","c":"","t":"Basic Land — Forest","p":"","r":"c","x":"({T}: Add {G}.)","k":"","v":0,"a":"Shishkin, Ivan - Morning in a Pine Forest.jpg","rel":[]},{"n":"God the Father, Creator","c":"WUBRG","t":"Legendary Enchantment — God","p":"","r":"m","x":"Hexproof, indestructible\nLet There Be Light — Lands you control have \"{T}: Add one mana of any color.\"\nAt the beginning of your upkeep, choose one —\n• Create a 1/1 white Human Pilgrim creature token.\n• Draw a card.\n• You gain 3 life.","k":"WUBRG","v":5,"a":"Cima da Conegliano, God the Father.jpg","rel":["Pilgrim"]},{"n":"Jesus Christ, Son of God","c":"2WW","t":"Legendary Creature — God Human","p":"4/4","r":"m","x":"Lifelink, protection from Demons\nOther creatures you control get +1/+1.\nResurrection — When Jesus Christ, Son of God dies, exile him with three day counters on him. At the beginning of your upkeep, remove a day counter from him. When the last is removed, return him to the battlefield and return all creature cards from your graveyard to your hand.","k":"W","v":4,"a":"Spas vsederzhitel sinay.jpg","rel":[]},{"n":"The Holy Spirit, Paraclete","c":"2WU","t":"Legendary Creature — God Spirit","p":"2/2","r":"m","x":"Flying, hexproof, indestructible\nGifts of the Spirit — Other creatures you control have vigilance and lifelink.","k":"WU","v":4,"a":"","rel":[]},{"n":"The Most Holy Trinity","c":"WWW","t":"Legendary Enchantment","p":"","r":"m","x":"Creatures you control have protection from Demons.\nAs long as you control three Gods, creatures you control get +3/+3.","k":"W","v":3,"a":"La Trinidad (El Greco, 1577-1579).jpg","rel":[]},{"n":"St. Andrew, the First-Called","c":"1U","t":"Legendary Creature — Human Apostle Martyr","p":"2/2","r":"r","x":"Fisher of Men — When St. Andrew, the First-Called enters the battlefield, search your library for an Apostle card, reveal it, put it into your hand, then shuffle.","k":"U","v":2,"a":"San Andres Ribera (Prado).jpg","rel":[]},{"n":"St. Thomas, the Doubter","c":"1U","t":"Legendary Creature — Human Apostle Martyr","p":"2/2","r":"r","x":"Unless I See — {1}{U}, {T}: Counter target spell unless its controller reveals their hand.","k":"U","v":2,"a":"The Incredulity of Saint Thomas-Caravaggio (1601-2).jpg","rel":[]},{"n":"St. Jude Thaddeus","c":"1W","t":"Legendary Creature — Human Apostle Martyr","p":"2/2","r":"r","x":"Patron of Lost Causes — As long as your life total is 5 or less, creatures you control get +2/+2.","k":"W","v":2,"a":"Anthony van Dyck - The Apostle Judas Thaddeus 20455.jpg","rel":[]},{"n":"St. Philip the Apostle","c":"1W","t":"Legendary Creature — Human Apostle Martyr","p":"2/2","r":"u","x":"Come and See — When St. Philip the Apostle enters the battlefield, look at the top four cards of your library. You may reveal a legendary creature card from among them and put it into your hand. Put the rest on the bottom in any order.","k":"W","v":2,"a":"Rubens apostel philippus.jpg","rel":[]},{"n":"St. Bartholomew","c":"1G","t":"Legendary Creature — Human Apostle Martyr","p":"2/2","r":"u","x":"Hexproof from black\nWhen St. Bartholomew dies, put two +1/+1 counters on target creature you control.","k":"G","v":2,"a":"Rembrandt Harmensz. van Rijn (Dutch - St. Bartholomew) - Google Art Project.jpg","rel":[]},{"n":"St. Simon the Zealot","c":"1R","t":"Legendary Creature — Human Apostle Martyr","p":"2/2","r":"u","x":"First strike\nZeal — Whenever St. Simon the Zealot attacks, he gets +2/+0 until end of turn.","k":"R","v":2,"a":"Rubens apostel simon.jpg","rel":[]},{"n":"St. Matthias, Chosen by Lot","c":"1W","t":"Legendary Creature — Human Apostle Martyr","p":"2/2","r":"u","x":"Whenever another Apostle you control dies, you may return St. Matthias, Chosen by Lot from your graveyard to the battlefield.","k":"W","v":2,"a":"","rel":[]},{"n":"St. James the Less","c":"W","t":"Legendary Creature — Human Apostle Martyr","p":"1/2","r":"c","x":"Vigilance\nOther Apostles you control get +0/+1.","k":"W","v":1,"a":"El Greco - St. James the Lesser - Cathedral of Toledo - 1.jpg","rel":[]},{"n":"Judas Iscariot","c":"1B","t":"Legendary Creature — Human Apostle Rogue","p":"2/2","r":"r","x":"Thirty Pieces of Silver — Sacrifice another creature: Create three Alms tokens.\nAt the beginning of your end step, if you control three or more Alms, sacrifice Judas Iscariot.","k":"B","v":2,"a":"Giotto - Scrovegni - -31- - Kiss of Judas.jpg","rel":["Alms"]},{"n":"Our Lady of Guadalupe","c":"1GW","t":"Legendary Enchantment — Apparition","p":"","r":"r","x":"Creatures you control have protection from Snakes and from Demons.\nWhenever a nontoken creature enters the battlefield under your control, create a 1/1 white Human Pilgrim creature token.","k":"WG","v":3,"a":"Our Lady of Guadalupe - Cabrera.jpg","rel":["Pilgrim"]},{"n":"Our Lady of Sorrows","c":"1WB","t":"Legendary Enchantment","p":"","r":"r","x":"Whenever a creature you control dies, put a sorrow counter on Our Lady of Sorrows.\nRemove seven sorrow counters from Our Lady of Sorrows: Return all creature cards from your graveyard to your hand.","k":"WB","v":3,"a":"Mater Dolorosa by Titian.jpg","rel":[]},{"n":"Our Lady of Fatima","c":"1WU","t":"Legendary Enchantment — Apparition","p":"","r":"r","x":"At the beginning of your upkeep, scry 1.\nWhenever you cast your second spell each turn, you gain 2 life.","k":"WU","v":3,"a":"","rel":[]},{"n":"St. Anne, Mother of Mary","c":"1W","t":"Legendary Creature — Human","p":"1/3","r":"u","x":"{T}: Add {W}. Spend this mana only to cast legendary creature spells.","k":"W","v":2,"a":"La Tour (d'après) - L'éducation de la Vierge, Louvre.jpg","rel":[]},{"n":"Moses, the Lawgiver","c":"2WU","t":"Legendary Creature — Human Prophet","p":"3/4","r":"m","x":"Part the Sea — {3}{U}, {T}: Creatures you control can't be blocked this turn.\nThe Law — Each player can't cast more than two spells each turn.","k":"WU","v":4,"a":"Rembrandt - Moses with the Ten Commandments - Google Art Project.jpg","rel":[]},{"n":"King David","c":"1RW","t":"Legendary Creature — Human Noble Warrior","p":"3/2","r":"r","x":"Sling — {T}: King David deals 3 damage to target creature with power 4 or greater.\nPsalmist — Whenever you cast an enchantment spell, you gain 1 life.","k":"WR","v":3,"a":"Rubens and Jan Boeckhorst - King David playing the Harp.jpg","rel":[]},{"n":"St. Polycarp of Smyrna","c":"3W","t":"Legendary Creature — Human Cleric Martyr","p":"2/5","r":"c","x":"When St. Polycarp of Smyrna dies, you gain 4 life.","k":"W","v":4,"a":"Burghers michael saintpolycarp.jpg","rel":[]},{"n":"St. Thomas Becket","c":"2W","t":"Legendary Creature — Human Cleric Martyr","p":"2/3","r":"u","x":"When St. Thomas Becket dies, destroy target artifact or enchantment.","k":"W","v":3,"a":"Thomas Becket Murder.JPG","rel":[]},{"n":"Litany of the Saints","c":"2WW","t":"Sorcery","p":"","r":"r","x":"You gain 2 life for each legendary creature you control. Then put a +1/+1 counter on each legendary creature you control.","k":"W","v":4,"a":"Albrecht Dürer - Adoration of the Trinity (Landauer Altar) - Google Art Project.jpg","rel":[]},{"n":"St. Isidore of Seville","c":"1U","t":"Legendary Creature — Human Cleric Doctor","p":"1/3","r":"u","x":"Etymologies — {T}: Choose a card name, then reveal the top card of your library. If it has that name, put it into your hand.","k":"U","v":2,"a":"Isidor von Sevilla.jpeg","rel":[]},{"n":"St. Cyril of Alexandria","c":"3U","t":"Legendary Creature — Human Cleric Doctor","p":"3/3","r":"u","x":"Flash\nWhen St. Cyril of Alexandria enters the battlefield, counter target spell unless its controller pays {2}.","k":"U","v":4,"a":"","rel":[]},{"n":"St. Brendan the Navigator","c":"3U","t":"Legendary Creature — Human Monk","p":"3/3","r":"c","x":"Islandwalk\nWhen St. Brendan the Navigator enters the battlefield, scry 1.","k":"U","v":4,"a":"","rel":[]},{"n":"St. Benedict Joseph Labre","c":"B","t":"Legendary Creature — Human Pilgrim","p":"0/2","r":"c","x":"Whenever you discard a card, put a +1/+1 counter on St. Benedict Joseph Labre.","k":"B","v":1,"a":"","rel":[]},{"n":"St. Pelagia the Penitent","c":"B","t":"Legendary Creature — Human Hermit","p":"1/1","r":"c","x":"When St. Pelagia the Penitent enters the battlefield, you may discard a card. If you do, draw a card.","k":"B","v":1,"a":"","rel":[]},{"n":"Capital Vice","c":"1B","t":"Enchantment — Aura","p":"","r":"c","x":"Enchant creature\nEnchanted creature gets +2/+0.\nAt the beginning of the upkeep of enchanted creature's controller, that player loses 1 life.","k":"B","v":2,"a":"Hieronymus Bosch- The Seven Deadly Sins and the Four Last Things.JPG","rel":[]},{"n":"St. Florian","c":"1R","t":"Legendary Creature — Human Soldier Martyr","p":"2/2","r":"c","x":"Prevent all damage that red sources would deal to St. Florian.","k":"R","v":2,"a":"Albrecht Altdorfer - congedo di San Floriano.jpg","rel":[]},{"n":"St. Vincent Ferrer","c":"3R","t":"Legendary Creature — Human Monk","p":"3/3","r":"u","x":"Whenever you cast an instant or sorcery spell, St. Vincent Ferrer gets +2/+0 and gains first strike until end of turn.","k":"R","v":4,"a":"Joan de Joanes - St Vincent Ferrer - WGA12062.jpg","rel":[]},{"n":"Trumpets of Jericho","c":"2R","t":"Sorcery","p":"","r":"u","x":"Destroy all creatures with defender. Creatures can't block this turn.","k":"R","v":3,"a":"Tissot The Seven Trumpets of Jericho.jpg","rel":[]},{"n":"St. Gall","c":"2G","t":"Legendary Creature — Human Monk Hermit","p":"2/2","r":"u","x":"When St. Gall enters the battlefield, create a 2/2 green Bear creature token named Bear of St. Gall.","k":"G","v":3,"a":"Gallus Haselzweig.jpg","rel":["Bear of St. Gall"]},{"n":"St. Giles","c":"2G","t":"Legendary Creature — Human Hermit","p":"2/3","r":"c","x":"{1}{G}, {T}: Target creature gets +2/+2 until end of turn.","k":"G","v":3,"a":"","rel":[]},{"n":"St. Cuthbert of Lindisfarne","c":"2G","t":"Legendary Creature — Human Monk Hermit","p":"2/3","r":"u","x":"Creature tokens you control have hexproof.","k":"G","v":3,"a":"St-Cuthbert-Incorrupt.png","rel":[]},{"n":"Mustard Seed","c":"G","t":"Enchantment — Aura","p":"","r":"u","x":"Enchant creature\nAt the beginning of your upkeep, put a +1/+1 counter on enchanted creature.","k":"G","v":1,"a":"Teachings of Jesus 5 of 40. parable of the mustard seed. Jan Luyken etching. Bowyer Bible.gif","rel":[]},{"n":"St. Louis IX, Crusader King","c":"2RW","t":"Legendary Creature — Human Noble Knight","p":"3/4","r":"u","x":"Vigilance\nOther Knights you control get +1/+1.","k":"WR","v":4,"a":"Saint Louis IX by El Greco.jpg","rel":[]},{"n":"St. Thomas More","c":"1WB","t":"Legendary Creature — Human Advisor Martyr","p":"2/3","r":"r","x":"Hexproof\nWhen St. Thomas More dies, target opponent loses 3 life.","k":"WB","v":3,"a":"Hans Holbein, the Younger - Sir Thomas More - Google Art Project.jpg","rel":[]},{"n":"Angel of the Host","c":"","t":"Token Creature — Angel","p":"4/4","r":"t","x":"Flying","k":"W","v":0,"a":"Guariento di Arpo - Armed Angel (Principatus) - 1962.279 - Fogg Museum.jpg","tok":1},{"n":"Pilgrim","c":"","t":"Token Creature — Human Pilgrim","p":"1/1","r":"t","x":"","k":"W","v":0,"a":"Lucas van Leyden Resting Pilgrims.jpg","tok":1},{"n":"Lamb","c":"","t":"Token Creature — Sheep","p":"1/1","r":"t","x":"","k":"W","v":0,"a":"Agnus Dei, por Francisco de Zurbarán.jpg","tok":1},{"n":"Brother Wolf","c":"","t":"Token Creature — Wolf","p":"2/2","r":"t","x":"","k":"G","v":0,"a":"Sassetta, san francesco e il lupo.jpg","tok":1},{"n":"Songbird","c":"","t":"Token Creature — Bird","p":"1/1","r":"t","x":"Flying","k":"G","v":0,"a":"Fabritius-vink.jpg","tok":1},{"n":"Stag of the Vision","c":"","t":"Token Creature — Elk","p":"3/3","r":"t","x":"","k":"G","v":0,"a":"Jan Brueghel (I) - The Vision of St Hubert - WGA3589.jpg","tok":1},{"n":"Faithful Dog","c":"","t":"Token Creature — Dog","p":"1/1","r":"t","x":"","k":"G","v":0,"a":"A Distinguished Member of the Humane Society by Sir Edwin Landseer.jpg","tok":1},{"n":"Bear of St. Gall","c":"","t":"Token Creature — Bear","p":"2/2","r":"t","x":"","k":"G","v":0,"a":"Ursus arctos - 1700-1880 - Print - Iconographia Zoologica - Special Collections University of Amsterdam - (white background).jpg","tok":1},{"n":"Alms","c":"","t":"Token Artifact","p":"","r":"t","x":"{T}, Sacrifice this artifact: Add one mana of any color.","k":"","v":0,"a":"Giovanni Serodine Saint Lawrence Distributing Alms.jpg","tok":1},{"n":"Blessed Bread","c":"","t":"Token Artifact","p":"","r":"t","x":"{2}, {T}, Sacrifice this artifact: You gain 3 life.","k":"","v":0,"a":"George Flegel Still-Life with Bread and Confectionary.jpg","tok":1}];
+const DB = Object.fromEntries(CARDS.map(c => [c.n, c]));
+const BASIC = {W:"Plains", U:"Island", B:"Swamp", R:"Mountain", G:"Forest"};
+const COLN = {W:"White", U:"Blue", B:"Black", R:"Red", G:"Green"};
+const COLTHEME = {W:"martyrs and clergy", U:"Doctors of the Church", B:"penitents and the Last Things", R:"the zealous and missionaries", G:"hermits and Franciscans"};
+
+const S = {view:"home", players:[], turn:0, round:1, log:[], sheet:null, uid:1,
+  setup:{n:2, seats:[["Player 1","W","crusader"],["Player 2","B","abbot"],["Player 3","R","inquisitor"],["Player 4","G","mendicant"]].map(([name,cols,preset])=>({name,cols,kind:"human",preset,t:null}))},
+  browse:{q:"", col:"", type:"", back:"home"}};
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function frame(c){ if(/Land/.test(c.t.split("—")[0])) return "fL"; if(c.k.length>1) return "fM"; return "f"+(c.k||"N"); }
+function pips(cost){ if(!cost) return ""; const parts = cost.match(/\d+|[WUBRGC]/g)||[]; return '<span class="pips">'+parts.map(p=>`<span class="pip ${/[WUBRG]/.test(p)?p:""}">${p}</span>`).join("")+"</span>"; }
+function rules(x){ return esc(x).replace(/\{([^}]+)\}/g,(m,p)=> p==="T" ? '<span class="pip" title="tap">↻</span>' : `<span class="pip ${/^[WUBRG]$/.test(p)?p:""}">${p}</span>`); }
+function artUrl(c){ return c.a ? "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(c.a.replace(/ /g,"_"))+"?width=420" : ""; }
+function isType(c,t){ return c.t.split("—")[0].includes(t); }
+function log(msg){ (S.turnLog||(S.turnLog=[])).push(msg); S.log.unshift(`R${S.round} · ${msg}`); if(S.log.length>80) S.log.pop(); }
+function me(){ return S.players[S.turn]; }
+
+/* ---------- decks ---------- */
+function buildDeck(cols){
+  const ok = c => !c.tok && !isType(c,"Land") && (c.k==="" ? c.v<=3 : [...c.k].every(x=>cols.includes(x)));
+  const pool = CARDS.filter(ok);
+  const cre = shuffle(pool.filter(c=>isType(c,"Creature")));
+  const oth = shuffle(pool.filter(c=>!isType(c,"Creature")));
+  const pick = []; let big=0, art=0;
+  for(const c of cre){ if(pick.length>=15) break; if(c.v>=5){ if(big>=3) continue; big++; } pick.push(c); }
+  let n=0; for(const c of oth){ if(n>=8) break; if(c.k===""){ if(art>=3) continue; art++; } pick.push(c); n++; }
+  for(const c of [...cre,...oth]){ if(pick.length>=23) break; if(!pick.includes(c)) pick.push(c); }
+  const lands = [];
+  if(cols.length===2){
+    const dual = CARDS.find(c=>isType(c,"Land") && c.x.includes("{"+cols[0]+"}") && c.x.includes("{"+cols[1]+"}"));
+    if(dual) lands.push(dual.n, dual.n);
+    const rest = 17-lands.length;
+    for(let i=0;i<rest;i++) lands.push(BASIC[cols[i%2]]);
+  } else { for(let i=0;i<17;i++) lands.push(BASIC[cols[0]]); }
+  return shuffle([...pick.map(c=>c.n), ...lands]);
+}
+function inst(name, owner, tok){ return {id:S.uid++, n:name, owner, tapped:false, ctr:0, tok:!!tok, sick:false}; }
+
+/* ---------- game actions ---------- */
+function startGame(){
+  S.players = S.setup.seats.slice(0,S.setup.n).map((s,i)=>({name:s.name.trim()||("Player "+(i+1)), cols:s.cols, life:20, lib:[], hand:[], bf:[], gy:[], ex:[], lastHit:null,
+    ai: s.kind==="ai" ? {preset:s.preset, t:{...(s.t||PRESETS[s.preset].t)}} : null}));
+  S.players.forEach((p,i)=>{ const same=S.players.slice(0,i).filter(q=>q.name===p.name||q.name.startsWith(p.name+" ")).length; if(same) p.name+=" "+["II","III","IV"][same-1]; });
+  S.players.forEach((p,i)=>{ p.lib = buildDeck(p.cols).map(n=>inst(n,i)); draw(i,7,true); });
+  S.turn=0; S.round=1; S.log=[]; S.first=true; S.pend=null;
+  log("Game begins. Each player has 20 life and seven cards.");
+  enterTurn();
+}
+function draw(pi,n,quiet){ const p=S.players[pi]; let d=0; for(let i=0;i<n;i++){ const c=p.lib.shift(); if(!c) break; p.hand.push(c); d++; } if(!quiet) log(`${p.name} draws ${d===1?"a card":d+" cards"}${d<n?" (library is empty)":""}.`); return d; }
+function enterTurn(){
+  S.sheet=null; S.turnLog=[];
+  if(alive().length<=1){ S.view="over"; return render(); }
+  if(me().ai) return runAI();
+  if(S.players.filter(p=>!p.ai).length>1){ S.view="curtain"; return render(); }
+  beginTurn();
+}
+function upkeep(){
+  const p=me(); p.bf.forEach(c=>{ c.tapped=false; c.sick=false; });
+  if(S.first){ S.first=false; log(`${p.name} takes the first turn (no draw).`); }
+  else { log(`${p.name} begins the turn and untaps.`); draw(S.turn,1); }
+}
+function beginTurn(){ upkeep(); S.view="game"; render(); }
+function nextTurn(){
+  let t=S.turn; for(let i=0;i<S.players.length;i++){ t=(t+1)%S.players.length; if(t===0) S.round++; if(S.players[t].life>0) break; }
+  S.turn=t; enterTurn();
+}
+function endTurn(){ log(`${me().name} ends the turn.`); nextTurn(); }
+function find(id){ for(let pi=0;pi<S.players.length;pi++){ const p=S.players[pi]; for(const z of ["hand","bf","gy","ex","lib"]){ const i=p[z].findIndex(c=>c.id===id); if(i>=0) return {pi,z,i,c:p[z][i]}; } } return null; }
+const ZN = {hand:"hand", bf:"the battlefield", gy:"the graveyard", ex:"exile", lib:"the library"};
+function move(id, toZone, opt={}){
+  const f=find(id); if(!f) return; const c=f.c; S.players[f.pi][f.z].splice(f.i,1);
+  const dest = toZone==="bf" ? (opt.to ?? f.pi) : c.owner;
+  if(c.tok && toZone!=="bf"){ if(!opt.quiet) log(`${c.n} token leaves play.`); return; }
+  if(toZone!=="bf"){ c.tapped=false; c.ctr=0; } else if(f.z!=="bf") c.sick=true;
+  if(toZone==="lib" && !opt.bottom) S.players[dest].lib.unshift(c); else S.players[dest][toZone].push(c);
+  const hidden = (f.z==="hand"||f.z==="lib") && (toZone==="lib"||toZone==="hand");
+  if(!opt.quiet) log(`${me().name}: ${hidden?"a card":c.n} → ${S.players[dest].name}'s ${toZone==="lib"?(opt.bottom?"library bottom":"library top"):ZN[toZone].replace("the ","")}.`);
+}
+function token(name, pi){ const c=inst(name,pi,true); c.sick=true; S.players[pi].bf.push(c); log(`${S.players[pi].name} creates ${name}.`); }
+function life(pi,d){ const p=S.players[pi]; p.life+=d; log(`${p.name} ${d>0?"gains":"loses"} ${Math.abs(d)} life (${p.life}).`); if(p.life<=0) log(`${p.name} is defeated.`); }
+
+/* ---------- combat and computer players ---------- */
+const PRESETS = {
+  crusader:{name:"The Crusader", blurb:"Attacks early and often, and seldom holds anyone back.", t:{zeal:.9,prud:.15,amb:.35,wrath:.3}},
+  abbot:{name:"The Abbot", blurb:"Builds a wall and strikes only when it is safe.", t:{zeal:.25,prud:.9,amb:.65,wrath:.1}},
+  inquisitor:{name:"The Inquisitor", blurb:"Remembers who struck it and goes after them.", t:{zeal:.55,prud:.5,amb:.5,wrath:.95}},
+  mendicant:{name:"The Mendicant", blurb:"Spends every coin on cheap cards and swarms.", t:{zeal:.65,prud:.35,amb:.05,wrath:.2}},
+  scholar:{name:"The Scholar", blurb:"Saves its mana for the greatest card in hand.", t:{zeal:.4,prud:.6,amb:.95,wrath:.2}}
+};
+const TRAITS = [["zeal","Zeal","how readily it attacks"],["prud","Prudence","how many blockers it keeps home"],["amb","Ambition","dearest card first, or many cheap ones"],["wrath","Wrath","turns on whoever last attacked it"]];
+const KW = ["flying","first strike","vigilance","lifelink","deathtouch","trample","haste","defender","reach","menace","hexproof","flash","indestructible","islandwalk"];
+function kws(d){ if(d._k) return d._k; const s=new Set(); for(const line of d.x.split("\n")){ const parts=line.toLowerCase().split(/,\s*/).map(p=>p.trim()); if(parts.every(p=>KW.includes(p))) parts.forEach(p=>s.add(p)); } return d._k=s; }
+const has = (c,k) => kws(DB[c.n]).has(k);
+const isCre = c => isType(DB[c.n],"Creature");
+const pw = c => Math.max(0, +DB[c.n].p.split("/")[0] + c.ctr);
+const tf = c => +DB[c.n].p.split("/")[1] + c.ctr;
+const val = c => isCre(c) ? pw(c)+tf(c)+DB[c.n].v*0.5 : DB[c.n].v+1;
+const alive = () => S.players.filter(p=>p.life>0);
+const foes = pi => S.players.map((_,i)=>i).filter(i=>i!==pi && S.players[i].life>0);
+function canAttack(c){ return isCre(c) && !c.tapped && pw(c)>0 && !has(c,"defender") && (!c.sick || has(c,"haste")); }
+function canBlock(b,a){ return isCre(b) && !b.tapped && (!has(a,"flying") || has(b,"flying") || has(b,"reach")); }
+function kill(c){ move(c.id,"gy",{quiet:true}); }
+
+function resolveCombat(ai, di, pairs){
+  const A=S.players[ai], D=S.players[di], rep=[]; let toPlayer=0, gainA=0, gainD=0; const dead=[];
+  D.lastHit=ai;
+  for(const {a,b} of pairs){
+    if(!has(a,"vigilance")) a.tapped=true;
+    if(!b){ const n=pw(a); toPlayer+=n; if(has(a,"lifelink")) gainA+=n; rep.push(`${a.n} is not blocked and deals ${n} to ${D.name}.`); continue; }
+    let da=0, db=0, dtA=false, dtB=false;
+    const strikeA=()=>{ const p=pw(a); if(p<=0) return; let toB=p; if(has(a,"trample")){ const need=has(a,"deathtouch")?1:Math.max(0,tf(b)-db); toB=Math.min(p,need); toPlayer+=p-toB; } db+=toB; if(has(a,"deathtouch")&&toB>0) dtB=true; if(has(a,"lifelink")) gainA+=p; };
+    const strikeB=()=>{ const p=pw(b); if(p<=0) return; da+=p; if(has(b,"deathtouch")) dtA=true; if(has(b,"lifelink")) gainD+=p; };
+    const deadA=()=>!has(a,"indestructible") && (da>=tf(a) || (dtA&&da>0));
+    const deadB=()=>!has(b,"indestructible") && (db>=tf(b) || (dtB&&db>0));
+    const fa=has(a,"first strike"), fb=has(b,"first strike");
+    if(fa&&!fb){ strikeA(); if(!deadB()) strikeB(); }
+    else if(fb&&!fa){ strikeB(); if(!deadA()) strikeA(); }
+    else { strikeA(); strikeB(); }
+    const xa=deadA(), xb=deadB();
+    rep.push(`${a.n} (${pw(a)}/${tf(a)}) is blocked by ${b.n} (${pw(b)}/${tf(b)}): ${xa&&xb?"both die":xa?a.n+" dies":xb?b.n+" dies":"neither dies"}.`);
+    if(xa) dead.push(a); if(xb) dead.push(b);
+  }
+  rep.forEach(r=>log(r));
+  dead.forEach(kill);
+  if(toPlayer>0) life(di,-toPlayer);
+  if(gainA>0) life(ai,gainA);
+  if(gainD>0) life(di,gainD);
+  if(toPlayer>0) rep.push(`${D.name} takes ${toPlayer} and is at ${D.life}.`);
+  if(D.life<=0) rep.push(`${D.name} is defeated.`);
+  return rep;
+}
+
+function aiBlocks(di, attackers){
+  const D=S.players[di], t=D.ai.t, avail=D.bf.filter(c=>isCre(c)&&!c.tapped);
+  const pairs=attackers.map(a=>({a,b:null}));
+  const dies=(b,a)=>!has(b,"indestructible") && (pw(a)>=tf(b) || (has(a,"deathtouch")&&pw(a)>0));
+  const kills=(b,a)=>!has(a,"indestructible") && (pw(b)>=tf(a) || (has(b,"deathtouch")&&pw(b)>0)) && !(has(a,"first strike")&&!has(b,"first strike")&&dies(b,a));
+  const take=(pr,b)=>{ pr.b=b; avail.splice(avail.indexOf(b),1); };
+  for(const pr of [...pairs].sort((x,y)=>pw(y.a)-pw(x.a))){
+    const c=avail.filter(b=>canBlock(b,pr.a)).sort((x,y)=>val(x)-val(y));
+    let pick=c.find(b=>kills(b,pr.a)&&!dies(b,pr.a));
+    if(!pick && t.prud>0.3) pick=c.find(b=>!dies(b,pr.a));
+    if(!pick && t.prud>0.5) pick=c.find(b=>kills(b,pr.a)&&val(b)<=val(pr.a));
+    if(pick) take(pr,pick);
+  }
+  const incoming=()=>pairs.filter(x=>!x.b).reduce((s,x)=>s+pw(x.a),0);
+  while(incoming()>=D.life && avail.length){
+    const pr=pairs.filter(x=>!x.b && avail.some(b=>canBlock(b,x.a))).sort((x,y)=>pw(y.a)-pw(x.a))[0]; if(!pr) break;
+    take(pr, avail.filter(b=>canBlock(b,pr.a)).sort((x,y)=>val(x)-val(y))[0]);
+  }
+  return pairs;
+}
+
+function pickFoe(pi){
+  const P=S.players[pi], t=P.ai.t;
+  return foes(pi).map(i=>({i, s:(20-S.players[i].life)*(0.3+t.zeal) + (P.lastHit===i ? t.wrath*25 : 0) - S.players[i].bf.filter(isCre).length*(1-t.zeal) + Math.random()*4})).sort((a,b)=>b.s-a.s)[0]?.i;
+}
+function aiAttack(pi){
+  const P=S.players[pi], t=P.ai.t, di=pickFoe(pi); if(di===undefined) return null;
+  const D=S.players[di], can=P.bf.filter(canAttack); if(!can.length) return null;
+  const blockers=D.bf.filter(c=>isCre(c)&&!c.tapped);
+  const through=can.map(pw).sort((a,b)=>b-a).slice(blockers.length).reduce((s,n)=>s+n,0);
+  const allIn = through>=D.life;
+  const threat=foes(pi).reduce((s,i)=>s+S.players[i].bf.filter(isCre).reduce((q,c)=>q+pw(c),0),0);
+  const hold=Math.round(t.prud*Math.min(can.length, threat>=P.life ? can.length : Math.ceil(threat/3)));
+  const stay=new Set(can.filter(c=>!has(c,"vigilance")).sort((a,b)=>tf(b)-tf(a)).slice(0,hold));
+  const att=can.filter(c=>{ if(allIn) return true; if(stay.has(c)) return false;
+    const safe=!blockers.some(b=>canBlock(b,c) && (pw(b)>=tf(c) || has(b,"deathtouch")));
+    return safe || Math.random()<t.zeal*0.8; });
+  return att.length ? {di, att} : null;
+}
+
+/* lands and payment */
+function landCols(c){ const d=DB[c.n]; if(d._lc) return d._lc; const s=new Set(); for(const m of d.x.matchAll(/Add ([^.]*)\./g)) for(const k of m[1].matchAll(/\{([WUBRGC])\}/g)) s.add(k[1]); if(!s.size) s.add("C"); return d._lc=s; }
+function payPlan(P,cost){
+  const free=P.bf.filter(c=>isType(DB[c.n],"Land")&&!c.tapped).sort((a,b)=>landCols(a).size-landCols(b).size);
+  let generic=0; const use=[];
+  for(const p of (cost.match(/\d+|[WUBRG]/g)||[])){
+    if(/\d/.test(p)){ generic+=+p; continue; }
+    const i=free.findIndex(l=>landCols(l).has(p)); if(i<0) return null; use.push(free.splice(i,1)[0]);
+  }
+  if(free.length<generic) return null;
+  return use.concat(free.slice(0,generic));
+}
+
+/* the handful of card effects the computer knows how to carry out */
+const NUM={a:1,an:1,one:1,two:2,three:3};
+function clause(d){ if(isType(d,"Instant")||isType(d,"Sorcery")) return d.x; const m=d.x.match(/When [^\n]*? enters the battlefield, ([^\n]*)/); return m?m[1]:""; }
+function enemyCreatures(pi, f, targeted=true){ const out=[]; for(const i of foes(pi)) for(const c of S.players[i].bf) if(isCre(c) && (!targeted||!has(c,"hexproof")) && (!f||f(c))) out.push(c); return out.sort((a,b)=>val(b)-val(a)); }
+function effect(d, pi, run){
+  const P=S.players[pi], t=P.ai.t, x=clause(d); if(!x) return 0;
+  if(/gets? \+|gain control|counter target|can't block|additional cost|base power|with defender/i.test(x)) return 0;
+  let v=0, m; const say=s=>{ if(run) log(s); };
+  if(/destroy all creatures/i.test(x)){
+    const sum=q=>q.bf.filter(isCre).reduce((s,c)=>s+val(c),0), mine=sum(P), theirs=foes(pi).reduce((s,i)=>s+sum(S.players[i]),0);
+    if(theirs-mine>6){ v+=theirs-mine; if(run){ for(const q of S.players) for(const c of [...q.bf]) if(isCre(c)&&!has(c,"indestructible")) kill(c); say("Every creature is destroyed."); } }
+  }
+  if((m=x.match(/deals (\d+) damage to (any target|target creature)/i))){
+    const n=+m[1], tg=enemyCreatures(pi,c=>tf(c)<=n&&!has(c,"indestructible"))[0];
+    if(tg){ v+=val(tg)+2; if(run){ const own=find(tg.id).pi; say(`${d.n} deals ${n} damage to ${tg.n}, which dies.`); kill(tg); const m2=x.match(/and (\d+) damage to that creature's controller/); if(m2) life(own,-m2[1]); } }
+    else if(m[2].toLowerCase()==="any target"){ const o=pickFoe(pi); if(o!==undefined){ v+=n*(0.4+t.zeal); if(run){ say(`${d.n} deals ${n} damage to ${S.players[o].name}.`); life(o,-n); } } }
+  }
+  if((m=x.match(/deals (\d+) damage to each creature your opponents control/i))){
+    const tg=enemyCreatures(pi,c=>tf(c)<=+m[1]&&!has(c,"indestructible"),false); v+=tg.reduce((s,c)=>s+val(c),0);
+    if(run&&tg.length){ say(`${d.n} destroys ${tg.map(c=>c.n).join(", ")}.`); tg.forEach(kill); }
+  }
+  if((m=x.match(/destroy target ([^.\n]*)/i))){
+    const w=m[1].toLowerCase(); let tg;
+    if(/artifact|enchantment/.test(w) && !/creature/.test(w)){
+      const ok=c=>!isCre(c) && ((/artifact/.test(w)&&isType(DB[c.n],"Artifact")) || (/enchantment/.test(w)&&isType(DB[c.n],"Enchantment"))) && !has(c,"hexproof") && !has(c,"indestructible");
+      tg=foes(pi).flatMap(i=>S.players[i].bf.filter(ok)).sort((a,b)=>val(b)-val(a))[0];
+    } else tg=enemyCreatures(pi,c=>!has(c,"indestructible") && (!/demon or target black/.test(w) || /Demon/.test(DB[c.n].t) || DB[c.n].k.includes("B")))[0];
+    if(tg){ v+=val(tg)+2; if(run){ say(`${d.n} destroys ${tg.n}.`); kill(tg); } }
+  }
+  if(/return target (creature|nonland permanent) to its owner's hand/i.test(x)){
+    const tg=enemyCreatures(pi)[0]; if(tg){ v+=val(tg)*0.6; if(run){ say(`${d.n} returns ${tg.n} to its owner's hand.`); move(tg.id,"hand",{quiet:true}); } }
+  }
+  if((m=x.match(/target creature gets -(\d+)\/-(\d+)/i))){
+    const tg=enemyCreatures(pi,c=>tf(c)<=+m[2]&&!has(c,"indestructible"))[0]; if(tg){ v+=val(tg)+2; if(run){ say(`${d.n} shrinks ${tg.n}, which dies.`); kill(tg); } }
+  }
+  if((m=x.match(/(target opponent|each player) sacrifices a creature/i))){
+    const weakest=i=>S.players[i].bf.filter(isCre).sort((a,b)=>val(a)-val(b))[0];
+    const each=/each/i.test(m[1]), o=pickFoe(pi), who=each?[...foes(pi),pi]:(o===undefined?[]:[o]);
+    const vic=who.map(i=>({i,c:weakest(i)})).filter(q=>q.c);
+    const gain=vic.reduce((s,q)=>s+(q.i===pi?-val(q.c):val(q.c)),0);
+    if(gain>0){ v+=gain+1; if(run){ for(const q of vic){ say(`${S.players[q.i].name} sacrifices ${q.c.n}.`); if(/gain life equal to that creature's toughness/.test(x)&&q.i!==pi) life(pi,tf(q.c)); kill(q.c); } } }
+  }
+  if((m=x.match(/each opponent loses (\d+) life/i))){ v+=+m[1]*foes(pi).length*0.5; if(run) foes(pi).forEach(i=>life(i,-m[1])); }
+  if((m=x.match(/you gain (\d+) life/i))){ v+=+m[1]*(P.life<=10?0.6:0.25); if(run) life(pi,+m[1]); }
+  if((m=x.match(/draw (a|two|three|\d+) cards?/i))){ const n=NUM[m[1].toLowerCase()]||+m[1]; v+=n*1.6; if(run){ if(/^discard a card/i.test(x)&&P.hand.length){ const w=[...P.hand].sort((a,b)=>DB[b.n].v-DB[a.n].v)[0]; move(w.id,"gy",{quiet:true}); } draw(pi,n); } }
+  if(d.rel && d.rel.length && /create/i.test(x)){
+    const each=(d.rel.length===1 && /create two/i.test(x))?2:1; v+=2*each*d.rel.length;
+    if(run) for(const r of d.rel) for(let i=0;i<each;i++) token(r,pi);
+  }
+  if((m=x.match(/return (up to two )?target creature cards? [^.]*from your graveyard to your hand/i))){
+    const g=P.gy.filter(isCre).sort((a,b)=>val(b)-val(a)).slice(0,m[1]?2:1); v+=g.reduce((s,c)=>s+val(c)*0.5,0);
+    if(run) g.forEach(c=>{ say(`${P.name} returns ${c.n} from the graveyard to hand.`); move(c.id,"hand",{quiet:true}); });
+  }
+  if(/return target creature card from your graveyard to the battlefield/i.test(x)){
+    const c=P.gy.filter(isCre).sort((a,b)=>val(b)-val(a))[0]; if(c){ v+=val(c); if(run){ say(`${c.n} returns to the battlefield.`); move(c.id,"bf",{quiet:true}); } }
+  }
+  if((m=x.match(/search your library for (an?|up to two) ([^,.]*?) cards?\b/i))){
+    const w=m[2].toLowerCase();
+    const ok=c=>{ const q=DB[c.n]; return w.includes("basic land")?/Basic Land/.test(q.t): w.includes("legendary creature")?(/Legendary/.test(q.t)&&isType(q,"Creature")): q.t.toLowerCase().includes(w); };
+    const got=P.lib.filter(ok).sort((a,b)=>DB[b.n].v-DB[a.n].v).slice(0,/two/.test(m[1])?2:1); v+=got.length*1.5;
+    if(run){ got.forEach((c,i)=>{ if(i===0&&/onto the battlefield tapped/.test(x)){ move(c.id,"bf",{quiet:true}); c.tapped=true; } else move(c.id,"hand",{quiet:true}); }); if(got.length) say(`${P.name} searches the library and takes ${got.length===1?"a card":"two cards"}.`); shuffle(P.lib); }
+  }
+  return v;
+}
+
+function aiMain(pi){
+  const P=S.players[pi], t=P.ai.t;
+  const lands=P.hand.filter(c=>isType(DB[c.n],"Land"));
+  if(lands.length){
+    const have=new Set(); P.bf.forEach(c=>{ if(isType(DB[c.n],"Land")) landCols(c).forEach(k=>have.add(k)); });
+    const need=new Set(P.hand.flatMap(c=>[...DB[c.n].k]));
+    const slow=l=>/enters the battlefield tapped/.test(DB[l.n].x);
+    const pick=lands.find(l=>[...landCols(l)].some(k=>need.has(k)&&!have.has(k))) || lands.find(l=>!slow(l)) || lands[0];
+    move(pick.id,"bf",{quiet:true}); if(slow(pick)) pick.tapped=true; log(`${P.name} plays ${pick.n}.`);
+  }
+  for(let guard=0; guard<12; guard++){
+    let best=null;
+    for(const c of P.hand){
+      const d=DB[c.n]; if(isType(d,"Land")) continue;
+      const plan=payPlan(P,d.c); if(!plan) continue;
+      const spell=isType(d,"Instant")||isType(d,"Sorcery"); let base;
+      if(spell){ base=effect(d,pi,false); if(base<1.5) continue; }
+      else if(/Aura/.test(d.t)) continue;
+      else if(/Equipment/.test(d.t)) base=0.5;
+      else base=(d.p ? +d.p.split("/")[0] + +d.p.split("/")[1] : 2) + d.v*0.5 + effect(d,pi,false);
+      const s=t.amb*base + (1-t.amb)*3*base/(d.v+1) + Math.random()*0.3;
+      if(!best||s>best.s) best={c,d,plan,s,spell};
+    }
+    if(!best) break;
+    best.plan.forEach(l=>l.tapped=true);
+    log(`${P.name} casts ${best.d.n}.`);
+    move(best.c.id, best.spell?"gy":"bf", {quiet:true});
+    effect(best.d,pi,true);
+  }
+}
+function runAI(){
+  const pi=S.turn; S.view="ai"; upkeep(); aiMain(pi);
+  const a=aiAttack(pi);
+  if(a){
+    const D=S.players[a.di];
+    log(`${me().name} attacks ${D.name} with ${a.att.map(c=>c.n).join(", ")}.`);
+    if(D.ai) resolveCombat(pi,a.di,aiBlocks(a.di,a.att));
+    else { S.pend={ai:pi,di:a.di,att:a.att.map(c=>c.id),blocks:{}}; S.sheet={kind:"block"}; return render(); }
+  }
+  aiEnd();
+}
+function aiEnd(){
+  const P=me();
+  while(P.hand.length>7){ const w=[...P.hand].sort((a,b)=>DB[b.n].v-DB[a.n].v)[0]; move(w.id,"gy",{quiet:true}); log(`${P.name} discards a card.`); }
+  render();
+}
+
+/* ---------- views ---------- */
+function tile(c, o={}){
+  const d=DB[c.n||c]; const i=o.inst;
+  return `<button class="tile ${frame(d)} ${i&&i.tapped?"tapped":""} ${o.cls||""}" data-act="${o.act||"card"}" data-id="${i?i.id:""}" data-n="${esc(d.n)}" aria-label="${esc(d.n)}">
+    <span class="row spread" style="gap:2px;flex-wrap:nowrap;align-items:flex-start"><span class="tn">${esc(d.n)}</span></span>
+    <span>${pips(d.c)}</span><span class="tt">${esc(d.t.replace("Legendary ","").replace("Token ",""))}</span>
+    <span class="tx">${o.text===false?"":esc(d.x.split("\n")[0]).slice(0,60)}</span>
+    ${d.p?`<span class="pt">${i&&i.ctr?ptWith(d.p,i.ctr):d.p}</span>`:""}${i&&i.ctr?`<span class="ctr">${i.ctr>0?"+":""}${i.ctr}/${i.ctr>0?"+":""}${i.ctr}</span>`:""}</button>`;
+}
+function ptWith(pt,ctr){ const [a,b]=pt.split("/").map(Number); return (a+ctr)+"/"+(b+ctr); }
+function fullCard(d){
+  const u=artUrl(d);
+  return `<div class="card ${frame(d)}"><div class="hd"><span>${esc(d.n)}</span><span>${pips(d.c)}</span></div>
+  <div class="art">${u?`<img src="${esc(u)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('✠'))">`:"✠"}</div>
+  <div class="ty"><span>${esc(d.t)}</span><span>${({c:"Common",u:"Uncommon",r:"Rare",m:"Mythic",t:"Token"})[d.r]}</span></div>
+  <div class="tx">${rules(d.x)||'<span style="opacity:.6">No rules text.</span>'}</div>
+  ${d.p?`<div class="ft"><b>${d.p}</b></div>`:""}</div>`;
+}
+function vHome(){
+  const n=CARDS.filter(c=>!c.tok).length;
+  return `<div class="col" style="gap:6px"><h3>A hot-seat card table</h3><h1>Communion of Saints</h1>
+  <p class="mute">${n} cards of saints, angels, sacraments and holy places. Two to four seats, each a person or a computer with its own temperament. People share this device and pass it at the end of each turn.</p></div>
+  <div class="row"><button class="primary" data-act="go" data-v="setup">New game</button><button data-act="browse">Browse all cards</button></div>
+  <div class="panel"><h2>How it plays</h2><ul>
+  <li>Each player gets a 40-card deck built from the colours they choose, 20 life and seven cards.</li>
+  <li>The table moves the cards; the players keep the rules. Tap your lands, play your card, and adjust life yourselves, as at a real table.</li>
+  <li>Tap any card to read it and to move, tap or put counters on it.</li>
+  <li>Use Attack to fight. The table works out blocks and damage from power, toughness, counters and keywords; all other card text is yours to apply.</li>
+  <li>Computer players pay mana, cast what they can, attack and block. They carry out simple effects themselves and leave the subtler text alone.</li>
+  <li>Reduce every other player to 0 life to win.</li></ul></div>
+  <div class="panel"><h2>The five colours</h2>${Object.keys(COLN).map(k=>`<div class="row" style="flex-wrap:nowrap"><span class="pip ${k}">${k}</span><span><b>${COLN[k]}</b> <span class="mute">${COLTHEME[k]}</span></span></div>`).join("")}</div>`;
+}
+function vSetup(){
+  const st=S.setup;
+  return `<div class="row spread"><h1>New game</h1><button data-act="go" data-v="home">Back</button></div>
+  <div class="panel"><h2>Players</h2><div class="chips">${[2,3,4].map(n=>`<button class="chip ${st.n===n?"on":""}" data-act="np" data-n="${n}">${n} players</button>`).join("")}</div></div>
+  ${st.seats.slice(0,st.n).map((s,i)=>`<div class="panel"><div class="row"><label for="nm${i}" class="mute">Seat ${i+1}</label><input id="nm${i}" data-seat="${i}" value="${esc(s.name)}" maxlength="18" style="flex:1">
+  <button class="chip small ${s.kind!=="ai"?"on":""}" data-act="kind" data-seat="${i}" data-k="human">Person</button><button class="chip small ${s.kind==="ai"?"on":""}" data-act="kind" data-seat="${i}" data-k="ai">Computer</button></div>
+  ${s.kind==="ai"?`<div class="chips">${Object.entries(PRESETS).map(([k,p])=>`<button class="chip small ${s.preset===k?"on":""}" data-act="preset" data-seat="${i}" data-k="${k}">${p.name}</button>`).join("")}</div>
+  <p class="mute">${PRESETS[s.preset].blurb}</p>
+  ${TRAITS.map(([k,l,h])=>`<div class="trait"><label for="tr${i}${k}"><b>${l}</b> <span class="mute">${h}</span></label><input type="range" id="tr${i}${k}" min="0" max="100" value="${Math.round((s.t||PRESETS[s.preset].t)[k]*100)}" data-tr="${i}:${k}"></div>`).join("")}`:""}
+  <div class="chips">${Object.keys(COLN).map(k=>`<button class="chip ${s.cols.includes(k)?"on":""}" data-act="col" data-seat="${i}" data-k="${k}">${COLN[k]}</button>`).join("")}</div>
+  <p class="mute">${[...s.cols].map(k=>COLTHEME[k]).join(" and ")}. Choose one or two colours.</p></div>`).join("")}
+  <div class="row"><button class="primary" data-act="start">Deal the cards</button></div>`;
+}
+function vCurtain(){
+  const p=me();
+  return `<div class="curtain"><h3>Round ${S.round}</h3><h1>Pass the device to ${esc(p.name)}</h1>
+  <p class="mute">Everyone else, look away. ${esc(p.name)}'s hand is shown next.</p>
+  <button class="primary" data-act="begin">I am ${esc(p.name)}. Begin my turn</button></div>`;
+}
+function playerHead(p,pi,mine){
+  return `<div class="row spread"><div class="row"><h2>${esc(p.name)}</h2>${p.ai?'<span class="mute">computer</span>':""}${p.life<=0?'<span class="rub">defeated</span>':""}</div>
+  <div class="row" style="flex-wrap:nowrap"><button class="small" data-act="life" data-p="${pi}" data-d="-1" aria-label="Lose 1 life">−</button><span class="life num">${p.life}</span><button class="small" data-act="life" data-p="${pi}" data-d="1" aria-label="Gain 1 life">+</button></div></div>
+  <div class="row mute num" style="font-size:16px"><span>Hand ${p.hand.length}</span><span>Library ${p.lib.length}</span>
+  <button class="small" data-act="zone" data-p="${pi}" data-z="gy">Graveyard ${p.gy.length}</button><button class="small" data-act="zone" data-p="${pi}" data-z="ex">Exile ${p.ex.length}</button></div>`;
+}
+function field(p){
+  const lands=p.bf.filter(c=>isType(DB[c.n],"Land")), rest=p.bf.filter(c=>!isType(DB[c.n],"Land"));
+  if(!p.bf.length) return `<p class="mute">Nothing on the battlefield.</p>`;
+  return (rest.length?`<div class="strip">${rest.map(c=>tile(c,{inst:c})).join("")}</div>`:"")+(lands.length?`<div class="strip">${lands.map(c=>tile(c,{inst:c,text:false})).join("")}</div>`:"");
+}
+function vGame(){
+  const p=me(), pi=S.turn;
+  const others=S.players.map((o,i)=>i===pi?"":`<div class="panel ${o.life<=0?"dead":""}">${playerHead(o,i)}${field(o)}</div>`).join("");
+  return `<div class="row spread"><h3>Round ${S.round} · ${esc(p.name)}'s turn</h3><div class="row"><button class="small" data-act="browse">Cards</button><button class="small" data-act="showlog">Log</button><button class="small danger" data-act="quit">Quit</button></div></div>
+  ${alive().length<=1?`<div class="panel"><h2>${esc((alive()[0]||p).name)} wins</h2><button class="primary" data-act="end">See the result</button></div>`:""}
+  ${others}
+  <div class="panel you">${playerHead(p,pi,true)}<div class="zonehd"><h3>Your battlefield</h3><button class="small" data-act="untap">Untap all</button></div>${field(p)}</div>
+  <div class="col"><div class="zonehd"><h3>Your hand</h3><span class="mute">Tap a card to play it</span></div>
+  ${p.hand.length?`<div class="strip">${p.hand.map(c=>tile(c,{inst:c})).join("")}</div>`:`<p class="mute">Your hand is empty.</p>`}</div>
+  <div class="bar"><button data-act="draw">Draw</button><button data-act="attack">Attack</button><button data-act="tokens">Token</button><button data-act="library">Library</button><button data-act="mull">Mulligan</button><button class="primary" data-act="end">End turn</button></div>`;
+}
+function vAi(){
+  const p=me(), over=alive().length<=1;
+  return `<div class="row spread"><h3>Round ${S.round} · computer's turn</h3><div class="row"><button class="small" data-act="browse">Cards</button><button class="small" data-act="showlog">Log</button><button class="small danger" data-act="quit">Quit</button></div></div>
+  <div class="panel you"><h2>${esc(p.name)}</h2><p class="mute">${esc(PRESETS[p.ai.preset].blurb)}</p><div class="log">${S.turnLog.map(l=>`<span>${esc(l)}</span>`).join("")}</div></div>
+  ${S.players.map((o,i)=>`<div class="panel ${o.life<=0?"dead":""}">${playerHead(o,i)}${field(o)}</div>`).join("")}
+  <div class="bar"><button class="primary" data-act="aicont">${over?"See the result":"Continue"}</button></div>`;
+}
+function vOver(){
+  const w=alive()[0];
+  return `<div class="curtain"><h3>After ${S.round} ${S.round===1?"round":"rounds"}</h3><h1>${w?esc(w.name)+" wins":"No one is left standing"}</h1>
+  <div class="row"><button class="primary" data-act="go" data-v="setup">New game</button><button data-act="showlog">Read the log</button></div></div>`;
+}
+function vBrowse(){
+  const b=S.browse; const q=b.q.toLowerCase();
+  const list=CARDS.filter(c=>(!q||(c.n+" "+c.t+" "+c.x).toLowerCase().includes(q)) && (!b.col||(b.col==="M"?c.k.length>1:b.col==="N"?c.k==="":c.k===b.col)) && (!b.type||(b.type==="Token"?c.tok:(!c.tok&&isType(c,b.type)))));
+  return `<div class="row spread"><h1>All cards</h1><button data-act="go" data-v="${b.back}">Back</button></div>
+  <div class="row"><input id="q" type="search" placeholder="Search name, type or rules" value="${esc(b.q)}" style="flex:1" aria-label="Search cards">
+  <select id="ty" aria-label="Card type">${["","Creature","Instant","Sorcery","Enchantment","Artifact","Land","Token"].map(t=>`<option value="${t}" ${b.type===t?"selected":""}>${t||"Every type"}</option>`).join("")}</select></div>
+  <div class="chips">${[["","All"],["W","White"],["U","Blue"],["B","Black"],["R","Red"],["G","Green"],["M","Gold"],["N","Colourless"]].map(([k,l])=>`<button class="chip small ${b.col===k?"on":""}" data-act="bcol" data-k="${k}">${l}</button>`).join("")}</div>
+  <p class="mute num" id="count">${list.length} of ${CARDS.length} shown</p>
+  <div class="wrapgrid" id="grid">${list.map(c=>tile(c,{act:"view"})).join("")}</div>`;
+}
+
+/* ---------- sheets ---------- */
+function sheetCard(id){
+  const f=find(id); if(!f) return ""; const d=DB[f.c.n], c=f.c, own=S.players[f.pi], mine=f.pi===S.turn;
+  const A=(act,label,cls="",extra="")=>`<button class="${cls}" data-act="${act}" data-id="${id}" ${extra}>${label}</button>`;
+  let acts=[];
+  if(f.z==="hand"){
+    const spell=isType(d,"Instant")||isType(d,"Sorcery");
+    acts.push(spell?A("mv","Cast, then to graveyard","primary",'data-z="gy"'):A("mv",isType(d,"Land")?"Play land":"Play to battlefield","primary",'data-z="bf"'));
+    if(spell) acts.push(A("mv","Put on battlefield","",'data-z="bf"'));
+    acts.push(A("mv","Discard","",'data-z="gy"'),A("mv","Exile","",'data-z="ex"'),A("mv","Top of library","",'data-z="lib"'),A("mv","Bottom of library","",'data-z="lib" data-b="1"'));
+  } else if(f.z==="bf"){
+    acts.push(A("tap",c.tapped?"Untap":"Tap","primary"),A("ctr","Add +1/+1 counter","",'data-d="1"'),A("ctr","Add −1/−1 counter","",'data-d="-1"'));
+    (d.rel||[]).forEach(t=>acts.push(`<button data-act="mk" data-n="${esc(t)}" data-p="${f.pi}">Create ${esc(t)}</button>`));
+    acts.push(A("mv","To graveyard","",'data-z="gy"'),A("mv","Exile","",'data-z="ex"'),A("mv","Return to hand","",'data-z="hand"'),A("mv","Top of library","",'data-z="lib"'));
+    if(!mine) acts.push(A("ctl","Take control","",`data-p="${S.turn}"`));
+    else if(c.owner!==f.pi) acts.push(A("ctl","Give back to owner","",`data-p="${c.owner}"`));
+  } else {
+    acts.push(A("mv","Return to hand","primary",'data-z="hand"'),A("mv","Put on battlefield","",'data-z="bf"'));
+    if(f.z!=="gy") acts.push(A("mv","To graveyard","",'data-z="gy"'));
+    if(f.z!=="ex") acts.push(A("mv","Exile","",'data-z="ex"'));
+    acts.push(A("mv","Top of library","",'data-z="lib"'),A("mv","Bottom of library","",'data-z="lib" data-b="1"'));
+  }
+  return `<div class="row spread"><h3>${esc(own.name)} · ${ZN[f.z].replace("the ","")}${c.ctr?` · ${c.ctr>0?"+":""}${c.ctr} counters`:""}</h3><button class="small" data-act="close">Close</button></div>${fullCard(d)}<div class="acts">${acts.join("")}</div>`;
+}
+function sheetView(n){ return `<div class="row spread"><h3>Card</h3><button class="small" data-act="close">Close</button></div>${fullCard(DB[n])}`; }
+function sheetZone(pi,z){ const p=S.players[pi]; return `<div class="row spread"><h2>${esc(p.name)}'s ${z==="gy"?"graveyard":"exile"}</h2><button class="small" data-act="close">Close</button></div>${p[z].length?`<div class="wrapgrid">${p[z].map(c=>tile(c,{inst:c})).join("")}</div>`:`<p class="mute">Empty.</p>`}`; }
+function sheetTokens(){ return `<div class="row spread"><h2>Create a token</h2><button class="small" data-act="close">Close</button></div><div class="wrapgrid">${CARDS.filter(c=>c.tok).map(c=>tile(c,{act:"mk"})).join("")}</div>`; }
+function sheetLibrary(){
+  const p=me(); const L=S.sheet;
+  let body="";
+  if(L.mode==="top") body=`<h3>Top ${Math.min(3,p.lib.length)} cards, top first</h3><div class="wrapgrid">${p.lib.slice(0,3).map(c=>tile(c,{inst:c})).join("")}</div>`;
+  if(L.mode==="search") body=`<h3>Whole library. It is shuffled when you close this.</h3><div class="wrapgrid">${[...p.lib].sort((a,b)=>a.n.localeCompare(b.n)).map(c=>tile(c,{inst:c})).join("")}</div>`;
+  return `<div class="row spread"><h2>Your library · ${p.lib.length}</h2><button class="small" data-act="closelib">Close</button></div>
+  <div class="acts"><button data-act="lib" data-m="top">Look at top three</button><button data-act="lib" data-m="search">Search library</button><button data-act="shuf">Shuffle</button></div>${body}`;
+}
+function sheetAttack(){
+  const sh=S.sheet, p=me(), opp=foes(S.turn); if(!opp.includes(sh.di)) sh.di=opp[0];
+  const can=p.bf.filter(canAttack);
+  return `<div class="row spread"><h2>Declare attackers</h2><button class="small" data-act="close">Cancel</button></div>
+  ${opp.length>1?`<div class="chips">${opp.map(i=>`<button class="chip ${sh.di===i?"on":""}" data-act="atkdef" data-p="${i}">Attack ${esc(S.players[i].name)}</button>`).join("")}</div>`:opp.length?`<p class="mute">Attacking ${esc(S.players[opp[0]].name)}.</p>`:""}
+  ${can.length&&opp.length?`<div class="wrapgrid">${can.map(c=>tile(c,{inst:c,act:"atksel",cls:sh.sel.includes(c.id)?"sel":""})).join("")}</div><p class="mute">Tap each creature that attacks. A creature that arrived this turn cannot attack unless it has haste.</p>`:`<p class="mute">You have no creature able to attack.</p>`}
+  <div class="acts"><button class="primary" data-act="atkgo" ${sh.sel.length?"":"disabled"}>Attack with ${sh.sel.length}</button></div>`;
+}
+function sheetBlock(){
+  const pd=S.pend; if(!pd) return ""; const A=S.players[pd.ai], D=S.players[pd.di], mine=D.bf.filter(c=>isCre(c)&&!c.tapped);
+  return `${S.players.filter(p=>!p.ai).length>1?`<h3>Pass the device to ${esc(D.name)}</h3>`:""}<h2>${esc(A.name)} attacks ${esc(D.name)}</h2>
+  <p class="mute">Choose a blocker for each attacker, or let it through. A creature can block one attacker.</p>
+  ${pd.att.map(id=>{ const a=find(id).c, opts=mine.filter(b=>canBlock(b,a));
+    return `<div class="panel inner"><div class="row spread"><b>${esc(a.n)} ${pw(a)}/${tf(a)}</b><span class="mute">${[...kws(DB[a.n])].join(", ")}</span></div>
+    <select data-att="${id}" id="bl${id}" aria-label="Blocker for ${esc(a.n)}"><option value="">No block</option>${opts.map(b=>`<option value="${b.id}" ${pd.blocks[id]==b.id?"selected":""}>${esc(b.n)} ${pw(b)}/${tf(b)}</option>`).join("")}</select></div>`; }).join("")}
+  <div class="acts"><button class="primary" data-act="blockgo">Resolve combat</button></div>`;
+}
+function sheetReport(){ return `<h2>Combat</h2><div class="log">${S.sheet.lines.map(l=>`<span>${esc(l)}</span>`).join("")}</div><div class="acts"><button class="primary" data-act="close">${esc(S.sheet.label||"Close")}</button></div>`; }
+function sheetLog(){ return `<div class="row spread"><h2>Game log</h2><button class="small" data-act="close">Close</button></div><div class="log">${S.log.map(l=>`<span>${esc(l)}</span>`).join("")}</div>`; }
+function sheetConfirm(){ return `<h2>${esc(S.sheet.title)}</h2><p class="mute">${esc(S.sheet.text)}</p><div class="acts"><button class="danger" data-act="${S.sheet.yes}">${esc(S.sheet.label)}</button><button data-act="close">Cancel</button></div>`; }
+
+function render(){
+  const v={home:vHome,setup:vSetup,curtain:vCurtain,game:vGame,browse:vBrowse,ai:vAi,over:vOver}[S.view];
+  document.getElementById("app").innerHTML=v();
+  const sh=S.sheet, el=document.getElementById("sheet");
+  if(!sh){ el.innerHTML=""; return; }
+  const inner={card:()=>sheetCard(sh.id),view:()=>sheetView(sh.n),zone:()=>sheetZone(sh.p,sh.z),tokens:sheetTokens,library:sheetLibrary,log:sheetLog,confirm:sheetConfirm,attack:sheetAttack,block:sheetBlock,report:sheetReport}[sh.kind]();
+  if(!inner){ S.sheet=null; el.innerHTML=""; return; }
+  el.innerHTML=`<div class="sheetbg ${sh.solid?"solid":""}" data-act="bg"><div class="sheet" role="dialog" aria-modal="true">${inner}</div></div>`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e=>{
+  const t=e.target.closest("[data-act]"); if(!t) return;
+  const a=t.dataset.act, d=t.dataset;
+  if(a==="bg"){ if(e.target!==t || S.sheet.kind==="block") return; if(S.sheet&&S.sheet.kind==="library"&&S.sheet.mode==="search"){ shuffle(me().lib); log(`${me().name} shuffles.`);} S.sheet=null; return render(); }
+  switch(a){
+    case "go": S.view=d.v; S.sheet=null; break;
+    case "browse": S.browse.back = S.view==="browse" ? S.browse.back : S.view; S.view="browse"; S.sheet=null; break;
+    case "np": S.setup.n=+d.n; break;
+    case "col": { const s=S.setup.seats[+d.seat]; if(s.cols.includes(d.k)){ if(s.cols.length>1) s.cols=s.cols.replace(d.k,""); } else s.cols=(s.cols.length>=2?s.cols.slice(1):s.cols)+d.k; s.cols=[..."WUBRG"].filter(k=>s.cols.includes(k)).join(""); break; }
+    case "start": return startGame();
+    case "begin": return beginTurn();
+    case "end": return endTurn();
+    case "life": life(+d.p,+d.d); break;
+    case "draw": draw(S.turn,1); break;
+    case "untap": me().bf.forEach(c=>c.tapped=false); log(`${me().name} untaps everything.`); break;
+    case "mull": S.sheet={kind:"confirm",title:"Mulligan?",text:"Your hand is shuffled into your library and you draw seven new cards.",yes:"mullyes",label:"Shuffle and redraw"}; break;
+    case "mullyes": { const p=me(); p.lib.push(...p.hand); p.hand=[]; shuffle(p.lib); draw(S.turn,7,true); log(`${p.name} takes a mulligan.`); S.sheet=null; break; }
+    case "quit": S.sheet={kind:"confirm",title:"Quit this game?",text:"The game is not saved.",yes:"quityes",label:"Quit to the title page"}; break;
+    case "quityes": S.sheet=null; S.view="home"; break;
+    case "card": if(d.id) S.sheet={kind:"card",id:+d.id,ret:S.sheet&&S.sheet.kind!=="card"?S.sheet:null}; break;
+    case "view": S.sheet={kind:"view",n:d.n}; break;
+    case "zone": S.sheet={kind:"zone",p:+d.p,z:d.z}; break;
+    case "tokens": S.sheet={kind:"tokens"}; break;
+    case "mk": token(d.n, d.p!==undefined?+d.p:S.turn); S.sheet=null; break;
+    case "library": S.sheet={kind:"library",mode:""}; break;
+    case "lib": S.sheet={kind:"library",mode:d.m}; if(d.m==="top") log(`${me().name} looks at the top of the library.`); else log(`${me().name} searches the library.`); break;
+    case "shuf": shuffle(me().lib); log(`${me().name} shuffles.`); S.sheet={kind:"library",mode:""}; break;
+    case "closelib": if(S.sheet.mode==="search"){ shuffle(me().lib); log(`${me().name} shuffles.`);} S.sheet=null; break;
+    case "showlog": S.sheet={kind:"log"}; break;
+    case "close": S.sheet = S.sheet&&S.sheet.ret ? S.sheet.ret : null; break;
+    case "tap": { const f=find(+d.id); f.c.tapped=!f.c.tapped; log(`${me().name} ${f.c.tapped?"taps":"untaps"} ${f.c.n}.`); S.sheet=null; break; }
+    case "ctr": { const f=find(+d.id); f.c.ctr+=+d.d; log(`${f.c.n} gets a ${+d.d>0?"+1/+1":"−1/−1"} counter.`); break; }
+    case "mv": { const ret=S.sheet&&S.sheet.ret; move(+d.id,d.z,{bottom:!!d.b}); S.sheet=ret||null; break; }
+    case "ctl": { const f=find(+d.id); S.players[f.pi].bf.splice(f.i,1); S.players[+d.p].bf.push(f.c); log(`${S.players[+d.p].name} takes control of ${f.c.n}.`); S.sheet=null; break; }
+    case "bcol": S.browse.col=d.k; break;
+    case "kind": { const s=S.setup.seats[+d.seat], isPreset=Object.values(PRESETS).some(p=>p.name===s.name); s.kind=d.k;
+      if(d.k==="ai"){ s.t={...PRESETS[s.preset].t}; if(/^Player \d$/.test(s.name)||isPreset) s.name=PRESETS[s.preset].name; }
+      else if(isPreset) s.name="Player "+(+d.seat+1); break; }
+    case "preset": { const s=S.setup.seats[+d.seat]; if(Object.values(PRESETS).some(p=>p.name===s.name)) s.name=PRESETS[d.k].name; s.preset=d.k; s.t={...PRESETS[d.k].t}; break; }
+    case "aicont": return nextTurn();
+    case "attack": S.sheet={kind:"attack",di:null,sel:[]}; break;
+    case "atkdef": S.sheet.di=+d.p; break;
+    case "atksel": { const sel=S.sheet.sel, id=+d.id, i=sel.indexOf(id); if(i>=0) sel.splice(i,1); else sel.push(id); break; }
+    case "atkgo": { const sh=S.sheet; if(!sh.sel.length) break; const att=sh.sel.map(id=>find(id).c), D=S.players[sh.di];
+      log(`${me().name} attacks ${D.name} with ${att.map(c=>c.n).join(", ")}.`);
+      if(D.ai) S.sheet={kind:"report",lines:resolveCombat(S.turn,sh.di,aiBlocks(sh.di,att))};
+      else { S.pend={ai:S.turn,di:sh.di,att:sh.sel.slice(),blocks:{}}; S.sheet={kind:"block",solid:true}; }
+      break; }
+    case "blockgo": { const pd=S.pend, used=new Set();
+      const pairs=pd.att.map(id=>{ const a=find(id).c; let b=null; const bid=pd.blocks[id]; if(bid&&!used.has(+bid)){ const f=find(+bid); if(f&&f.z==="bf"&&f.pi===pd.di){ b=f.c; used.add(+bid); } } return {a,b}; });
+      const lines=resolveCombat(pd.ai,pd.di,pairs), byAI=!!S.players[pd.ai].ai; S.pend=null;
+      S.sheet={kind:"report",lines,solid:!byAI,label:byAI?"Close":"Hand the device back to "+S.players[S.turn].name};
+      if(byAI) return aiEnd(); break; }
+  }
+  render();
+});
+document.addEventListener("input", e=>{
+  const t=e.target;
+  if(t.dataset.seat!==undefined && t.tagName==="INPUT"){ S.setup.seats[+t.dataset.seat].name=t.value; return; }
+  if(t.dataset.tr){ const [i,k]=t.dataset.tr.split(":"); const s=S.setup.seats[+i]; if(!s.t) s.t={...PRESETS[s.preset].t}; s.t[k]=+t.value/100; return; }
+  if(t.dataset.att){ if(S.pend) S.pend.blocks[t.dataset.att]=t.value; return; }
+  if(t.id==="q"||t.id==="ty"){ if(t.id==="q") S.browse.q=t.value; else S.browse.type=t.value; const pos=t.selectionStart; render(); if(t.id==="q"){ const q=document.getElementById("q"); q.focus(); try{ q.setSelectionRange(pos,pos); }catch(_){} } }
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && S.sheet && S.sheet.kind!=="block"){ S.sheet=null; render(); } });
+render();
+</script>
+</body>
+</html>
