@@ -1,0 +1,20 @@
+# Deployed by /opt/scripts/deploy.sh on the hub. Secrets (Google client id, SES keys) come from
+# Secrets Manager apps/communion-of-saints/env, which deploy.sh exports before `compose up`.
+services:
+  app:
+    build: .
+    container_name: communion-of-saints
+    restart: unless-stopped
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: "0"
+    environment:
+      PUBLIC_URL: https://communion-of-saints.apps.precogsoftwareservices.com
+      MAIL_FROM: "Communion of Saints <noreply@precogsoftwareservices.com>"
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      SES_ACCESS_KEY_ID: ${SES_ACCESS_KEY_ID:-}
+      SES_SECRET_ACCESS_KEY: ${SES_SECRET_ACCESS_KEY:-}
+      SES_REGION: us-west-2
+    volumes:
+      - cos-data:/data
+volumes:
+  cos-data:
